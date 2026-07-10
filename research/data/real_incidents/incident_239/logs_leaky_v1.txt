@@ -1,0 +1,13 @@
+2017-10-10 14:30:00, INFO, pgpool-II, [node1], received failover request from pgbouncer
+2017-10-10 14:30:01, WARNING, corosync, [node1], resource 'pgpool-II' failed to become primary due to lack of quorum
+2017-10-10 14:30:02, INFO, pgpool-II, [node2], received failover request from pgbouncer
+2017-10-10 14:30:03, WARNING, corosync, [node1], resource 'pgpool-II' still failed to become primary due to lack of quorum
+2017-10-10 14:32:00, INFO, pgbouncer, [node2], sending failover request to PostgreSQL cluster
+2017-10-10 14:32:01, INFO, corosync, [node2], resource 'pgpool-II' became primary due to quorum from node2
+2017-10-10 14:32:02, WARNING, pgpool-II, [node1], synchronous replica lost connection due to disk failure on primary array
+2017-10-10 14:32:03, INFO, corosync, [node1], resource 'pgpool-II' still failed to become primary due to quorum loss from node1
+2017-10-10 14:34:00, WARNING, pgbouncer, [node2], failing over to PostgreSQL cluster failed due to minus-infinity colocation rule on VIP
+2017-10-10 14:35:00, INFO, corosync, [node2], resource 'pgpool-II' became primary and took API and dashboard down
+2017-10-10 14:40:00, WARNING, pgbouncer, [node1], unable to reconnect to PostgreSQL cluster due to failed failover
+2017-10-10 14:45:00, INFO, corosync, [node1], resource 'pgpool-II' still failed to become primary and quorum was lost from node1
+2017-10-10 14:50:00, WARNING, pgbouncer, [node1], unable to send failover request to PostgreSQL cluster due to minus-infinity colocation rule on VIP

@@ -1,0 +1,10 @@
+{
+  "incident_id": "204",
+  "source": "https://srvaroa.github.io/kubernetes/migration/latency/dns/java/aws/microservices/2019/10/22/kubernetes-added-a-0-to-my-latency.html",
+  "root_cause": "KIAM issued pods AWS credentials with a 15-minute lifetime while the AWS Java SDK force-refreshes any credential with less than 15 minutes to expiry, so every request triggered a synchronous credential refresh against the metadata proxy, roughly 10x-ing request latency after migration to Kubernetes.",
+  "root_cause_timestamp": "2019-10-22T00:00:00Z",
+  "category": "Cloud",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "graph-rca"
+name = "logchain"
 version = "0.1.0"
-description = "Graph-based root cause analysis with FastAPI backend and React frontend."
+description = "Chain-based root cause analysis with FastAPI backend and React frontend."
 requires-python = ">=3.11,<3.14"
 dependencies = [
   "fastapi==0.115.0",

@@ -1,0 +1,4 @@
+# Honeycomb: mysterious Kafka broker I/O from tiered-storage metadata (2024)
+Root Cause: After upgrading to Confluent Platform 7.6.0, Kafka tier-partition state files accumulated metadata for ~6 million expired/deleted segments with no cleanup mechanism enabled; brokers continuously re-read these hundreds-of-megabyte .tierstate files during normal operation, generating ~54,000 unexplained IOPS and 20-minute broker startups until the tier-state cleanup setting was enabled.
+Evidence: broker INFO logs for tier partition state migration, SystemTap output showing repeated reads of 00000000000000000000.tierstate.mutable, and the cleanup log line removing 1,292,021 segment references.
+Source: https://www.honeycomb.io/blog/investigating-kafka-tiered-storage (logs copied verbatim from the published post)

@@ -1,0 +1,13 @@
+2021-11-08T17:45:00+0000 INFO  [postgres]  [job-distribution]  [schema_change]  Applying database schema change
+2021-11-08T18:50:00+0000 ERROR [postgres] [job-distribution] [schema_change] Schema validation failed: incompatible data types found in in-flight work
+2021-11-08T18:50:01+0000 DEBUG [postgres] [job-distribution] [schema_change] Checking for compatibility with new schema version 2.3.5
+2021-11-08T18:51:00+0000 INFO [postgres] [job-distribution] [rollback] Rolling back database to previous version (v2.3.4)
+2021-11-08T18:52:30+0000 ERROR [postgres] [job-distribution] [schema_change] Rollback failed due to partially written rows
+2021-11-08T18:53:00+0000 INFO [postgres] [job-distribution] [manual_build] Manually deployed build with updated schema
+2021-11-08T19:00:30+0000 DEBUG [postgres] [job-distribution] [schema_change] Checking for compatibility with new schema version 2.3.5 on manually deployed build
+2021-11-08T19:02:00+0000 INFO [postgres] [job-distribution] [schema_change] Applying database schema change ( manual override )
+2021-11-08T19:10:00+0000 DEBUG [postgres] [job-distribution] [status_update] Updating status of stuck jobs to 'running'
+2021-11-08T19:21:00+0000 INFO [postgres] [job-distribution] [status_update] All stuck jobs now running
+2021-11-08T19:30:00+0000 DEBUG [postgres] [job-distribution] [status_update] Updating status of completed jobs to 'success'
+2021-11-08T19:40:00+0000 INFO [postgres] [job-distribution] [status_update] All jobs now complete
+2021-11-08T19:43:00+0000 INFO [postgres] [job-distribution] [status_update] Last stuck job resolved

@@ -1,0 +1,10 @@
+{
+  "incident_id": "244",
+  "source": "https://pckt.blog/b/jcalabro/april-2026-outage-post-mortem-219ebg2",
+  "root_cause": "The GetPostRecord endpoint spawned an unbounded goroutine per record (no errgroup limit); large batches created 15,000-20,000 concurrent connections whose TIME_WAIT sockets exhausted ephemeral TCP ports, so memcached dials failed with 'bind: address already in use' and the service spiraled through excessive logging, GC pressure, and OOM kills.",
+  "root_cause_timestamp": "2026-04-03T22:16:07Z",
+  "category": "Software",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

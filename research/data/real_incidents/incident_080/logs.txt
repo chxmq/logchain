@@ -1,19 +1,19 @@
-2023-10-15T14:30:00Z [WARN] api-gateway: Increased latency detected for request processing duration=2.5s trace_id=req-561802  
-2023-10-15T14:30:30Z [ERROR] ec2-instance: Connection timeout to load balancer error_code=ETIMEDOUT trace_id=req-1058cf  
-2023-10-15T14:31:00Z [CRITICAL] rds-database: High connection queue depth connections=1200 trace_id=req-561802  
-2023-10-15T14:31:15Z [ERROR] s3-bucket: Failed to retrieve object http_status_code=503 trace_id=req-b9738a  
-2023-10-15T14:31:30Z [WARN] api-gateway: Retrying request attempt=2 duration=3.2s trace_id=req-561802  
-2023-10-15T14:31:45Z [ERROR] ec2-instance: Connection refused to service error_code=ECONNREFUSED trace_id=req-00f3bf  
-2023-10-15T14:32:00Z [CRITICAL] rds-database: Database connection failure error_code=ECOMM trace_id=req-1058cf  
-2023-10-15T14:32:15Z [ERROR] s3-bucket: Failed to upload file http_status_code=504 trace_id=req-b9738a  
-2023-10-15T14:32:30Z [WARN] api-gateway: Increased latency detected for request processing duration=3.8s trace_id=req-561802  
-2023-10-15T14:33:00Z [ERROR] ec2-instance: Connection timeout to load balancer error_code=ETIMEDOUT trace_id=req-62558e  
-2023-10-15T14:33:15Z [CRITICAL] rds-database: High connection queue depth connections=1400 trace_id=req-561802  
-2023-10-15T14:33:30Z [ERROR] s3-bucket: Failed to retrieve object http_status_code=503 trace_id=req-00f3bf  
-2023-10-15T14:34:00Z [WARN] api-gateway: Retrying request attempt=3 duration=4.5s trace_id=req-561802  
-2023-10-15T14:34:15Z [ERROR] ec2-instance: Connection refused to service error_code=ECONNREFUSED trace_id=req-96e7be  
-2023-10-15T14:34:30Z [CRITICAL] rds-database: Database connection failure error_code=ECOMM trace_id=req-b9738a  
-2023-10-15T14:34:45Z [ERROR] s3-bucket: Failed to upload file http_status_code=504 trace_id=req-62558e  
-2023-10-15T14:35:00Z [WARN] api-gateway: Increased latency detected for request processing duration=5.1s trace_id=req-561802  
-2023-10-15T14:35:15Z [ERROR] ec2-instance: Connection timeout to load balancer error_code=ETIMEDOUT trace_id=req-d23752  
-2023-10-15T14:36:00Z [CRITICAL] rds-database: High connection queue depth connections=1600 trace_id=req-561802
+2023-10-15T14:30:00Z [WARN] api-gateway: Increased latency detected for request processing duration=2.5s trace_id=req-49ca9f  
+2023-10-15T14:30:30Z [ERROR] ec2-instance: Connection timeout to load balancer error_code=ETIMEDOUT trace_id=req-eefe86  
+2023-10-15T14:31:00Z [CRITICAL] rds-database: High connection queue depth connections=1200 trace_id=req-49ca9f  
+2023-10-15T14:31:15Z [ERROR] s3-bucket: Failed to retrieve object http_status_code=503 trace_id=req-b29cd3  
+2023-10-15T14:31:30Z [WARN] api-gateway: Retrying request attempt=2 duration=3.2s trace_id=req-49ca9f  
+2023-10-15T14:31:45Z [ERROR] ec2-instance: Connection refused to service error_code=ECONNREFUSED trace_id=req-85ee90  
+2023-10-15T14:32:00Z [CRITICAL] rds-database: Database connection failure error_code=ECOMM trace_id=req-eefe86  
+2023-10-15T14:32:15Z [ERROR] s3-bucket: Failed to upload file http_status_code=504 trace_id=req-b29cd3  
+2023-10-15T14:32:30Z [WARN] api-gateway: Increased latency detected for request processing duration=3.8s trace_id=req-49ca9f  
+2023-10-15T14:33:00Z [ERROR] ec2-instance: Connection timeout to load balancer error_code=ETIMEDOUT trace_id=req-cefc10  
+2023-10-15T14:33:15Z [CRITICAL] rds-database: High connection queue depth connections=1400 trace_id=req-49ca9f  
+2023-10-15T14:33:30Z [ERROR] s3-bucket: Failed to retrieve object http_status_code=503 trace_id=req-85ee90  
+2023-10-15T14:34:00Z [WARN] api-gateway: Retrying request attempt=3 duration=4.5s trace_id=req-49ca9f  
+2023-10-15T14:34:15Z [ERROR] ec2-instance: Connection refused to service error_code=ECONNREFUSED trace_id=req-e4d851  
+2023-10-15T14:34:30Z [CRITICAL] rds-database: Database connection failure error_code=ECOMM trace_id=req-b29cd3  
+2023-10-15T14:34:45Z [ERROR] s3-bucket: Failed to upload file http_status_code=504 trace_id=req-cefc10  
+2023-10-15T14:35:00Z [WARN] api-gateway: Increased latency detected for request processing duration=5.1s trace_id=req-49ca9f  
+2023-10-15T14:35:15Z [ERROR] ec2-instance: Connection timeout to load balancer error_code=ETIMEDOUT trace_id=req-e8662b  
+2023-10-15T14:36:00Z [CRITICAL] rds-database: High connection queue depth connections=1600 trace_id=req-49ca9f

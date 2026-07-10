@@ -1,0 +1,10 @@
+{
+  "incident_id": "249",
+  "source": "https://ayende.com/blog/194785-B/postmortem-partial-ravendb-cloud-outage",
+  "root_cause": "A ca-certificates security update removed the expiring Let's Encrypt DST Root CA X3 from system stores ahead of its actual expiry, while RavenDB's four-year-old resilience mechanism had cached the old certificate chain in its .NET X509 store; instances kept serving the stale, now-untrusted chain, so client connections across RavenDB Cloud failed certificate validation.",
+  "root_cause_timestamp": "2021-09-30T00:00:00Z",
+  "category": "Security",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

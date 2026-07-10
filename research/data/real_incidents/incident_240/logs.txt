@@ -1,0 +1,46 @@
+DEBU [CLIENT]    Device Trust: device authentication failed error:[
+ERROR REPORT:
+Original Error: *native.statusError device key not found, was the device enrolled?
+Stack Trace:
+        github.com/gravitational/teleport/lib/devicetrust/native/device_darwin.go:134 github.com/gravitational/teleport/lib/devicetrust/native.getDeviceCredential
+        github.com/gravitational/teleport/lib/devicetrust/native/api.go:40 github.com/gravitational/teleport/lib/devicetrust/native.GetDeviceCredential
+        github.com/gravitational/teleport/lib/devicetrust/authn/authn.go:54 github.com/gravitational/teleport/lib/devicetrust/authn.RunCeremony
+        github.com/gravitational/teleport/lib/client/api.go:3106 github.com/gravitational/teleport/lib/client.(*TeleportClient).DeviceLogin
+        github.com/gravitational/teleport/lib/client/api.go:3060 github.com/gravitational/teleport/lib/client.(*TeleportClient).AttemptDeviceLogin
+        github.com/gravitational/teleport/lib/client/api.go:544 github.com/gravitational/teleport/lib/client.RetryWithRelogin
+        github.com/gravitational/teleport/tool/tsh/tsh.go:2865 main.onSSH.func1
+        github.com/gravitational/teleport/tool/tsh/tsh.go:2778 main.retryWithAccessRequest
+        github.com/gravitational/teleport/tool/tsh/tsh.go:2864 main.onSSH
+        github.com/gravitational/teleport/tool/tsh/tsh.go:1064 main.Run
+        github.com/gravitational/teleport/tool/tsh/tsh.go:475 main.main
+        runtime/proc.go:250 runtime.main
+        runtime/asm_arm64.s:1172 runtime.goexit
+User Message: device key not found, was the device enrolled?] client/api.go:3066
+DEBU [KEYSTORE]  Teleport TLS certificate valid until "2023-02-14 14:05:19 +0000 UTC". client/client_store.go:89
+DEBU [KEYSTORE]  Teleport TLS certificate valid until "2023-02-14 14:05:19 +0000 UTC". client/client_store.go:89
+INFO [CLIENT]    Connecting to proxy=teleport.gprd.gitlab.net:3023 login="-teleport-nologin-9bcf7219-f7ee-475f-9c43-dfa85894ad2b" client/api.go:2811
+DEBU [HTTP:PROX] No proxy set in environment, returning direct dialer. proxy/proxy.go:301
+DEBU [KEYSTORE]  Teleport TLS certificate valid until "2023-02-14 14:05:19 +0000 UTC". client/client_store.go:89
+DEBU [KEYAGENT]  <SNIPPED>
+DEBU [KEYAGENT]  Validated host teleport.gprd.gitlab.net:3023. client/keyagent.go:373
+INFO [CLIENT]    Successful auth with proxy teleport.gprd.gitlab.net:3023. client/api.go:2820
+DEBU [KEYSTORE]  Teleport TLS certificate valid until "2023-02-14 14:05:19 +0000 UTC". client/client_store.go:89
+DEBU [CLIENT]    Client  is connecting to auth server on cluster "gprd-teleport-cluster". client/client.go:1352
+
+ERROR REPORT:
+Original Error: *trace.BadParameterError failed to get cluster details
+Stack Trace:
+        github.com/gravitational/teleport/lib/client/client.go:1337 github.com/gravitational/teleport/lib/client.(*ProxyClient).clusterDetails
+        github.com/gravitational/teleport/lib/client/api.go:1430 github.com/gravitational/teleport/lib/client.(*TeleportClient).ConnectToNode
+        github.com/gravitational/teleport/lib/client/api.go:1510 github.com/gravitational/teleport/lib/client.(*TeleportClient).runShellOrCommandOnSingleNode
+        github.com/gravitational/teleport/lib/client/api.go:1393 github.com/gravitational/teleport/lib/client.(*TeleportClient).SSH
+        github.com/gravitational/teleport/tool/tsh/tsh.go:2866 main.onSSH.func1.1
+        github.com/gravitational/teleport/lib/client/api.go:554 github.com/gravitational/teleport/lib/client.RetryWithRelogin
+        github.com/gravitational/teleport/tool/tsh/tsh.go:2865 main.onSSH.func1
+        github.com/gravitational/teleport/tool/tsh/tsh.go:2778 main.retryWithAccessRequest
+        github.com/gravitational/teleport/tool/tsh/tsh.go:2864 main.onSSH
+        github.com/gravitational/teleport/tool/tsh/tsh.go:1064 main.Run
+        github.com/gravitational/teleport/tool/tsh/tsh.go:475 main.main
+        runtime/proc.go:250 runtime.main
+        runtime/asm_arm64.s:1172 runtime.goexit
+User Message: failed to get cluster details

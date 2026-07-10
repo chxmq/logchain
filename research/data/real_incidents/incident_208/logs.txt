@@ -1,0 +1,49 @@
+[Mon Jul 14 19:59:42 2014] [error] [client 83.206.173.212] File does not exist: /var/www/planet/en/webavis
+ [Mon Jul 14 19:59:43 2014] [error] [client 83.206.173.212] File does not exist: /var/www/planet/en/webmail
+ [Mon Jul 14 19:59:43 2014] [error] [client 83.206.173.212] File does not exist: /var/www/planet/en/webnews
+ [Mon Jul 14 19:59:43 2014] [error] [client 83.206.173.212] File does not exist: /var/www/planet/en/webroot
+ [Mon Jul 14 19:59:44 2014] [error] [client 83.206.173.212] File does not exist: /var/www/planet/en/webyep-system
+
+[2014-07-14 19:50:31.068] [ERROR] console - Error: Failed assertion: Can't have op.lines of 2 in attribution lines at Object.error
+ (/usr/share/etherpad-lite/src/static/js/Changeset.js:39:11)
+ [2014-07-14 19:50:31.068] [INFO] console - graceful shutdown...
+ RESTART!
+ start...
+ [...]
+ [2014-07-14 19:53:43.458] [INFO] console - graceful shutdown...
+ RESTART!
+ start...
+
+Apache error log:
+ [Mon Jul 14 19:53:46 2014] [error] [client 76.254.63.162] (20014)Internal
+ error: proxy: error reading status line from remote server 127.0.0.1:9001
+ [Mon Jul 14 19:53:46 2014] [error] [client 76.254.63.162] proxy: Error
+ reading from remote server returned by /p/SULfinalisationengineering
+ [Mon Jul 14 19:53:46 2014] [error] [client 140.221.131.106] (20014)Internal
+ error: proxy: error reading status line from remote server 127.0.0.1:9001,
+ referer: https://etherpad.wikimedia.org/p/Reproducibility_Workshop
+
+[2014-07-14 19:53:43.458] [ERROR] console - Error: Failed assertion: Can't
+ have op.lines of 2 in attribution lines
+     at Object.error
+ (/usr/share/etherpad-lite/src/static/js/Changeset.js:39:11)
+     at Object.assert
+ (/usr/share/etherpad-lite/src/static/js/Changeset.js:53:13)
+     at outputMutOp
+ (/usr/share/etherpad-lite/src/static/js/Changeset.js:1167:15)
+     at Object.exports.mutateAttributionLines
+ (/usr/share/etherpad-lite/src/static/js/Changeset.js:1213:9)
+     at async.series.callback.forwardsChangesets
+ (/usr/share/etherpad-lite/src/node/handler/PadMessageHandler.js:1392:19)
+     at async.series.results
+ (/usr/share/etherpad-lite/src/node_modules/async/lib/async.js:486:21)
+     at _asyncMap
+ (/usr/share/etherpad-lite/src/node_modules/async/lib/async.js:185:13)
+     at async.forEachSeries.iterate
+ (/usr/share/etherpad-lite/src/node_modules/async/lib/async.js:108:13)
+     at async.forEachSeries.iterate
+ (/usr/share/etherpad-lite/src/node_modules/async/lib/async.js:119:25)
+     at _asyncMap
+ (/usr/share/etherpad-lite/src/node_modules/async/lib/async.js:187:17)
+ [2014-07-14 19:53:43.458] [INFO] console - graceful shutdown...
+ RESTART!

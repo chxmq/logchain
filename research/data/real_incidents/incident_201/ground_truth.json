@@ -1,0 +1,10 @@
+{
+  "incident_id": "201",
+  "source": "https://medium.com/techmindtickle/intermittent-delays-in-kubernetes-e9de8239e2fa",
+  "root_cause": "A kernel conntrack race condition during DNAT of parallel A and AAAA DNS queries sent from the same socket caused one query's response to be dropped, forcing the resolver into 5-second timeout retries that surfaced as intermittent multi-second service delays.",
+  "root_cause_timestamp": "2019-08-06T18:09:09Z",
+  "category": "Network",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

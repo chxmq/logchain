@@ -27,7 +27,7 @@ except ImportError:
 
 HERE = Path(__file__).parent
 EVAL_DIR = HERE / "human_eval"
-EXP08_DIR = HERE.parent / "experiments" / "08_rag_real_world" / "data"
+EXP08_DIR = HERE.parent / "experiments" / "rag_real_world" / "data"
 CATEGORIES = (0, 1, 2)
 
 

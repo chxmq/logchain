@@ -1,19 +1,19 @@
-1990-02-16T03:45:23Z [ERROR] switch-responder: Failed to connect to peer switch retry=1 trace_id=req-165d8e
-1990-02-16T03:46:07Z [WARN] call-router: High latency detected on trunk 345 latency=800ms trace_id=req-6ae9d8
-1990-02-16T03:47:12Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-165d8e
-1990-02-16T03:48:22Z [CRITICAL] call-router: Service unavailable on trunk 789 status_code=503 trace_id=req-6ae9d8
-1990-02-16T03:49:01Z [ERROR] switch-responder: Failed to connect to peer switch retry=2 trace_id=req-33fc86
-1990-02-16T03:50:15Z [WARN] call-router: Queue depth exceeded limit queue_depth=1200 trace_id=req-647a97
-1990-02-16T03:51:07Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-33fc86
-1990-02-16T03:52:21Z [CRITICAL] call-router: Service unavailable on trunk 234 status_code=503 trace_id=req-647a97
-1990-02-16T03:53:12Z [ERROR] switch-responder: Failed to connect to peer switch retry=3 trace_id=req-165d8e
-1990-02-16T03:54:37Z [WARN] call-router: High latency detected on trunk 678 latency=950ms trace_id=req-6ae9d8
-1990-02-16T03:55:22Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-33fc86
-1990-02-16T03:56:42Z [CRITICAL] call-router: Service unavailable on trunk 890 status_code=503 trace_id=req-647a97
-1990-02-16T03:57:08Z [ERROR] switch-responder: Failed to connect to peer switch retry=4 trace_id=req-165d8e
-1990-02-16T03:58:33Z [WARN] call-router: Queue depth exceeded limit queue_depth=1300 trace_id=req-6ae9d8
-1990-02-16T03:59:17Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-33fc86
-1990-02-16T04:00:38Z [CRITICAL] call-router: Service unavailable on trunk 123 status_code=503 trace_id=req-647a97
-1990-02-16T04:01:24Z [ERROR] switch-responder: Failed to connect to peer switch retry=5 trace_id=req-165d8e
-1990-02-16T04:02:48Z [WARN] call-router: High latency detected on trunk 456 latency=1000ms trace_id=req-6ae9d8
-1990-02-16T04:03:32Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-33fc86
+1990-02-16T03:45:23Z [ERROR] switch-responder: Failed to connect to peer switch retry=1 trace_id=req-d7c0ba
+1990-02-16T03:46:07Z [WARN] call-router: High latency detected on trunk 345 latency=800ms trace_id=req-7252b5
+1990-02-16T03:47:12Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-d7c0ba
+1990-02-16T03:48:22Z [CRITICAL] call-router: Service unavailable on trunk 789 status_code=503 trace_id=req-7252b5
+1990-02-16T03:49:01Z [ERROR] switch-responder: Failed to connect to peer switch retry=2 trace_id=req-b7b2a4
+1990-02-16T03:50:15Z [WARN] call-router: Queue depth exceeded limit queue_depth=1200 trace_id=req-0782d6
+1990-02-16T03:51:07Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-b7b2a4
+1990-02-16T03:52:21Z [CRITICAL] call-router: Service unavailable on trunk 234 status_code=503 trace_id=req-0782d6
+1990-02-16T03:53:12Z [ERROR] switch-responder: Failed to connect to peer switch retry=3 trace_id=req-d7c0ba
+1990-02-16T03:54:37Z [WARN] call-router: High latency detected on trunk 678 latency=950ms trace_id=req-7252b5
+1990-02-16T03:55:22Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-b7b2a4
+1990-02-16T03:56:42Z [CRITICAL] call-router: Service unavailable on trunk 890 status_code=503 trace_id=req-0782d6
+1990-02-16T03:57:08Z [ERROR] switch-responder: Failed to connect to peer switch retry=4 trace_id=req-d7c0ba
+1990-02-16T03:58:33Z [WARN] call-router: Queue depth exceeded limit queue_depth=1300 trace_id=req-7252b5
+1990-02-16T03:59:17Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-b7b2a4
+1990-02-16T04:00:38Z [CRITICAL] call-router: Service unavailable on trunk 123 status_code=503 trace_id=req-0782d6
+1990-02-16T04:01:24Z [ERROR] switch-responder: Failed to connect to peer switch retry=5 trace_id=req-d7c0ba
+1990-02-16T04:02:48Z [WARN] call-router: High latency detected on trunk 456 latency=1000ms trace_id=req-7252b5
+1990-02-16T04:03:32Z [ERROR] switch-responder: Timeout while processing quickfire message timeout=5s trace_id=req-b7b2a4

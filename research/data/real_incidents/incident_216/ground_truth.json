@@ -1,0 +1,10 @@
+{
+  "incident_id": "216",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2024-09-28_cr2-eqsin_down",
+  "root_cause": "Core router cr2-eqsin went down due to hardware failure (disk 0); recovery was prolonged because the router came back with a very outdated configuration loaded from the past, requiring the site to stay depooled until the config was restored.",
+  "root_cause_timestamp": "2024-09-28T20:24:00Z",
+  "category": "Infrastructure",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

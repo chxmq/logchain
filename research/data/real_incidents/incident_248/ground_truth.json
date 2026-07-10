@@ -1,0 +1,10 @@
+{
+  "incident_id": "248",
+  "source": "https://slack.engineering/were-all-just-looking-for-connection/",
+  "root_cause": "AWS database proxies close connections 24 hours after creation regardless of activity, and Slack's asyncio MySQL client detected closure only via StreamWriter.is_closing() -- which stays false on a remote-initiated close -- instead of StreamReader.at_eof(); queries then reused dead connections and failed with EOFError across the fleet.",
+  "root_cause_timestamp": "2024-07-01T00:00:00Z",
+  "category": "Software",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

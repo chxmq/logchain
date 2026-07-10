@@ -20,7 +20,7 @@ export function Layout({ children }: LayoutProps) {
                 <span className="terminal-text">SYSTEM ONLINE</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold tracking-wider text-green-50 animate-glow uppercase">
-                GRAPH-RCA
+                LOGCHAIN
               </h1>
               <p className="text-green-300 mt-2 text-sm md:text-base font-mono">
                 &gt; Root Cause Analysis Engine v1.0

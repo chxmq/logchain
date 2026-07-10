@@ -2,7 +2,7 @@
 
 Thank you for helping evaluate automated incident-analysis outputs. This
 takes about 45–60 minutes. Your ratings will be used in aggregate in an
-academic paper; no personal information beyond the role/experience fields
+academic research; no personal information beyond the role/experience fields
 below will be published.
 
 ## What you are rating

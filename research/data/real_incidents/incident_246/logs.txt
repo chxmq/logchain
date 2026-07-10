@@ -1,0 +1,18 @@
+/dev/sdg # 2Tb "new" drive
+/dev/sdh # 2Tb "new" drive
+
+[novix@alice]: ~>$ df -h
+Filesystem                Size  Used Avail Use% Mounted on
+dev                        63G     0   63G   0% /dev
+run                        63G  1.7G   62G   3% /run
+/dev/sda3                 228G  149G   68G  69% /
+tmpfs                      63G  808K   63G   1% /dev/shm
+tmpfs                      63G   11G   53G  16% /tmp
+/dev/sdb1                 234G  4.6G  218G   3% /home
+/dev/sda1                1022M  288K 1022M   1% /boot/EFI
+data/novix                482G  6.5G  475G   2% /home/novix
+data                      477G  1.5G  475G   1% /data
+data/mastodon-home        643G  168G  475G  27% /var/lib/mastodon
+data/mastodon-postgresql  568G   93G  475G  17% /var/lib/postgres/data
+data/mastodon-storage     1.4T  929G  475G  67% /var/lib/mastodon/public/system
+tmpfs                      10G  7.5G  2.6G  75% /var/log

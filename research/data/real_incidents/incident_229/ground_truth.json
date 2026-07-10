@@ -1,0 +1,10 @@
+{
+  "incident_id": "229",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/1174",
+  "root_cause": "A GCP host error caused the hypervisor under Gitaly storage node file-09-stor-gprd to fail; the VM was automatically restarted by the platform, giving ~10 minutes of Gitaly unavailability for repositories on that shard.",
+  "root_cause_timestamp": "2019-09-20T04:13:00Z",
+  "category": "Infrastructure",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

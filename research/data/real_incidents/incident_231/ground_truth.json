@@ -1,0 +1,10 @@
+{
+  "incident_id": "231",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/2457",
+  "root_cause": "A batch of git processes on Gitaly node file-42, each holding 200 MB to 2 GB of memory, saturated the node's memory and CPU; the kernel OOM killer terminated processes (including some unrelated ones) until pressure receded.",
+  "root_cause_timestamp": "2020-07-27T00:00:00Z",
+  "category": "Memory",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

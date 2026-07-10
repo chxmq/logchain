@@ -10,7 +10,7 @@ export function StepTabs({ tabs }: StepTabsProps) {
 
   return (
     <div className="space-y-6">
-      <div role="tablist" aria-label="Graph RCA steps" className="flex gap-3 overflow-x-auto pb-2">
+      <div role="tablist" aria-label="LogChain steps" className="flex gap-3 overflow-x-auto pb-2">
         {tabs.map((tab) => {
           const isActive = tab.id === active;
           return (

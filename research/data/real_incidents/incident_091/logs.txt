@@ -1,19 +1,19 @@
-2023-10-05T22:14:32Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-5984b3  
-2023-10-05T22:14:33Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-5984b3  
-2023-10-05T22:14:38Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-5984b3  
-2023-10-05T22:15:01Z [CRITICAL] database-service: Connection pool exhausted active_connections=100 max_connections=100 trace_id=req-14f7d9  
-2023-10-05T22:15:05Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-14f7d9  
-2023-10-05T22:15:10Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-14f7d9  
-2023-10-05T22:15:15Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-14f7d9  
-2023-10-05T22:16:02Z [CRITICAL] database-service: Connection pool exhausted active_connections=100 max_connections=100 trace_id=req-b8eef7  
-2023-10-05T22:16:07Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-b8eef7  
-2023-10-05T22:16:12Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-b8eef7  
-2023-10-05T22:16:17Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-b8eef7  
-2023-10-05T22:17:09Z [CRITICAL] database-service: Connection pool exhausted active_connections=100 max_connections=100 trace_id=req-a1401d  
-2023-10-05T22:17:14Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-a1401d  
-2023-10-05T22:17:19Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-a1401d  
-2023-10-05T22:17:24Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-a1401d  
-2023-10-05T22:18:26Z [CRITICAL] database-service: Connection pool exhausted active_connections=100 max_connections=100 trace_id=req-c8cadc  
-2023-10-05T22:18:31Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-c8cadc  
-2023-10-05T22:18:36Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-c8cadc  
-2023-10-05T22:18:41Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-c8cadc
+2023-10-05T22:14:32Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-df666c  
+2023-10-05T22:14:33Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-df666c  
+2023-10-05T22:14:38Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-df666c  
+2023-10-05T22:15:01Z [CRITICAL] database-service: Connection pool exhausted active_connections=100 max_connections=100 trace_id=req-099ef1  
+2023-10-05T22:15:05Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-099ef1  
+2023-10-05T22:15:10Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-099ef1  
+2023-10-05T22:15:15Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-099ef1  
+2023-10-05T22:16:02Z [CRITICAL] database-service: Connection pool exhausted active_connections=100 max_connections=100 trace_id=req-70c5e0  
+2023-10-05T22:16:07Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-70c5e0  
+2023-10-05T22:16:12Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-70c5e0  
+2023-10-05T22:16:17Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-70c5e0  
+2023-10-05T22:17:09Z [CRITICAL] database-service: Connection pool exhausted active_connections=100 max_connections=100 trace_id=req-3764fd  
+2023-10-05T22:17:14Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-3764fd  
+2023-10-05T22:17:19Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-3764fd  
+2023-10-05T22:17:24Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-3764fd  
+2023-10-05T22:18:26Z [CRITICAL] database-service: Connection pool exhausted active_connections=100 max_connections=100 trace_id=req-da220b  
+2023-10-05T22:18:31Z [ERROR] api-gateway: Failed to retrieve user profile status_code=500 trace_id=req-da220b  
+2023-10-05T22:18:36Z [WARN] database-service: Connection timeout for query execution duration_ms=6000 trace_id=req-da220b  
+2023-10-05T22:18:41Z [ERROR] api-gateway: Request failed after retries max_retries=3 trace_id=req-da220b

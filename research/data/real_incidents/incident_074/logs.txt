@@ -1,20 +1,20 @@
-2023-10-15T14:20:00Z [WARN] s3-storage-service: High queue depth detected in region us-east-1 queue_depth=1200 trace_id=req-a539a5  
-2023-10-15T14:21:15Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-008d68  
-2023-10-15T14:21:30Z [CRITICAL] s3-storage-service: Failed to process batch of items in us-east-1 error_code=EINTERNAL trace_id=req-a539a5  
-2023-10-15T14:22:45Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 503 retry_count=2 trace_id=req-b8dd48  
-2023-10-15T14:23:00Z [WARN] s3-storage-service: Latency increased in region us-east-1 latency_ms=8000 trace_id=req-008d68  
-2023-10-15T14:24:15Z [ERROR] s3-storage-service: Error during batch processing error_code=EINTERNAL retry_count=1 trace_id=req-a539a5  
-2023-10-15T14:25:30Z [CRITICAL] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-203bd1  
-2023-10-15T14:26:45Z [ERROR] s3-storage-service: Batch processing failure in us-east-1 error_code=EINTERNAL retry_count=2 trace_id=req-008d68  
-2023-10-15T14:27:00Z [WARN] s3-storage-service: High queue depth detected in region us-west-2 queue_depth=950 trace_id=req-53f0a7  
-2023-10-15T14:28:15Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 503 retry_count=3 trace_id=req-b8dd48  
-2023-10-15T14:29:30Z [CRITICAL] s3-storage-service: Failed to process batch of items in us-west-2 error_code=EINTERNAL trace_id=req-53f0a7  
-2023-10-15T14:30:45Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-203bd1  
-2023-10-15T14:32:00Z [WARN] s3-storage-service: Latency increased in region us-west-2 latency_ms=7800 trace_id=req-53f0a7  
-2023-10-15T14:33:15Z [ERROR] s3-storage-service: Error during batch processing error_code=EINTERNAL retry_count=3 trace_id=req-a539a5  
-2023-10-15T14:34:30Z [CRITICAL] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-902a22  
-2023-10-15T14:35:45Z [ERROR] s3-storage-service: Batch processing failure in us-west-2 error_code=EINTERNAL retry_count=4 trace_id=req-53f0a7  
-2023-10-15T14:37:00Z [WARN] s3-storage-service: High queue depth detected in region eu-central-1 queue_depth=1000 trace_id=req-e61c9c  
-2023-10-15T14:38:15Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 503 retry_count=4 trace_id=req-902a22  
-2023-10-15T14:39:30Z [CRITICAL] s3-storage-service: Failed to process batch of items in eu-central-1 error_code=EINTERNAL trace_id=req-e61c9c  
-2023-10-15T14:40:45Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-203bd1
+2023-10-15T14:20:00Z [WARN] s3-storage-service: High queue depth detected in region us-east-1 queue_depth=1200 trace_id=req-45f45e  
+2023-10-15T14:21:15Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-699b95  
+2023-10-15T14:21:30Z [CRITICAL] s3-storage-service: Failed to process batch of items in us-east-1 error_code=EINTERNAL trace_id=req-45f45e  
+2023-10-15T14:22:45Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 503 retry_count=2 trace_id=req-30e3cc  
+2023-10-15T14:23:00Z [WARN] s3-storage-service: Latency increased in region us-east-1 latency_ms=8000 trace_id=req-699b95  
+2023-10-15T14:24:15Z [ERROR] s3-storage-service: Error during batch processing error_code=EINTERNAL retry_count=1 trace_id=req-45f45e  
+2023-10-15T14:25:30Z [CRITICAL] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-ad25e6  
+2023-10-15T14:26:45Z [ERROR] s3-storage-service: Batch processing failure in us-east-1 error_code=EINTERNAL retry_count=2 trace_id=req-699b95  
+2023-10-15T14:27:00Z [WARN] s3-storage-service: High queue depth detected in region us-west-2 queue_depth=950 trace_id=req-86ff10  
+2023-10-15T14:28:15Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 503 retry_count=3 trace_id=req-30e3cc  
+2023-10-15T14:29:30Z [CRITICAL] s3-storage-service: Failed to process batch of items in us-west-2 error_code=EINTERNAL trace_id=req-86ff10  
+2023-10-15T14:30:45Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-ad25e6  
+2023-10-15T14:32:00Z [WARN] s3-storage-service: Latency increased in region us-west-2 latency_ms=7800 trace_id=req-86ff10  
+2023-10-15T14:33:15Z [ERROR] s3-storage-service: Error during batch processing error_code=EINTERNAL retry_count=3 trace_id=req-45f45e  
+2023-10-15T14:34:30Z [CRITICAL] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-e43e78  
+2023-10-15T14:35:45Z [ERROR] s3-storage-service: Batch processing failure in us-west-2 error_code=EINTERNAL retry_count=4 trace_id=req-86ff10  
+2023-10-15T14:37:00Z [WARN] s3-storage-service: High queue depth detected in region eu-central-1 queue_depth=1000 trace_id=req-8e5536  
+2023-10-15T14:38:15Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 503 retry_count=4 trace_id=req-e43e78  
+2023-10-15T14:39:30Z [CRITICAL] s3-storage-service: Failed to process batch of items in eu-central-1 error_code=EINTERNAL trace_id=req-8e5536  
+2023-10-15T14:40:45Z [ERROR] s3-api-gateway: Client request failed with HTTP status code 504 timeout_ms=60000 trace_id=req-ad25e6

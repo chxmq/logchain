@@ -1,16 +1,16 @@
-2023-10-15T14:29:00Z [WARN] azure-api-gateway: Failed to establish SSL connection with backend service error="x509: certificate is not valid for any names" trace_id=req-74ce62
-2023-10-15T14:29:01Z [ERROR] azure-storage-service: HTTPS request failed status_code=403 message="SSL handshake failure" trace_id=req-aa2f10
-2023-10-15T14:29:05Z [CRITICAL] azure-auth-service: Authentication failed for user request_id=rq-73c30e error="SSL connection error" trace_id=req-74ce62
-2023-10-15T14:29:06Z [ERROR] azure-api-gateway: Backend service unreachable error="context deadline exceeded" trace_id=req-aa2f10
-2023-10-15T14:29:08Z [WARN] azure-load-balancer: Increased retry attempts for failed requests count=3 service-name=api-gateway trace_id=req-9236eb
-2023-10-15T14:29:10Z [ERROR] azure-database-service: Connection refused error="TLS handshake timeout" trace_id=req-67c55e
-2023-10-15T14:29:12Z [CRITICAL] azure-storage-service: Critical failure in data retrieval status_code=500 message="SSL certificate validation failed" trace_id=req-9236eb
-2023-10-15T14:29:15Z [ERROR] azure-api-gateway: SSL handshake error for client connection error="x509: certificate signed by unknown authority" trace_id=req-74ce62
-2023-10-15T14:29:18Z [WARN] azure-load-balancer: High queue depth detected service-name=storage-service queue_depth=120 trace_id=req-67c55e
-2023-10-15T14:29:20Z [ERROR] azure-auth-service: Authentication request failed for user request_id=rq-16cb63 error="SSL certificate expired" trace_id=req-aa2f10
-2023-10-15T14:29:22Z [CRITICAL] azure-database-service: Database connection failed status_code=500 message="SSL certificate validation error" trace_id=req-9236eb
-2023-10-15T14:29:25Z [WARN] azure-api-gateway: Increased latency for client requests avg_latency_ms=1200 service-name=api-gateway trace_id=req-74ce62
-2023-10-15T14:29:28Z [ERROR] azure-storage-service: Failed to write data status_code=500 message="SSL certificate error" trace_id=req-67c55e
-2023-10-15T14:29:30Z [CRITICAL] azure-auth-service: Multiple failed authentication attempts count=5 service-name=auth-service trace_id=req-74ce62
-2023-10-15T14:29:35Z [ERROR] azure-database-service: Transaction failure error="SSL certificate validation failed" trace_id=req-aa2f10
-2023-10-15T14:29:38Z [WARN] azure-load-balancer: Service health check failed service-name=database-service status_code=503 trace_id=req-9236eb
+2023-10-15T14:29:00Z [WARN] azure-api-gateway: Failed to establish SSL connection with backend service error="x509: certificate is not valid for any names" trace_id=req-575abe
+2023-10-15T14:29:01Z [ERROR] azure-storage-service: HTTPS request failed status_code=403 message="SSL handshake failure" trace_id=req-2cd8fa
+2023-10-15T14:29:05Z [CRITICAL] azure-auth-service: Authentication failed for user request_id=rq-e33f20 error="SSL connection error" trace_id=req-575abe
+2023-10-15T14:29:06Z [ERROR] azure-api-gateway: Backend service unreachable error="context deadline exceeded" trace_id=req-2cd8fa
+2023-10-15T14:29:08Z [WARN] azure-load-balancer: Increased retry attempts for failed requests count=3 service-name=api-gateway trace_id=req-663839
+2023-10-15T14:29:10Z [ERROR] azure-database-service: Connection refused error="TLS handshake timeout" trace_id=req-1fdbc9
+2023-10-15T14:29:12Z [CRITICAL] azure-storage-service: Critical failure in data retrieval status_code=500 message="SSL certificate validation failed" trace_id=req-663839
+2023-10-15T14:29:15Z [ERROR] azure-api-gateway: SSL handshake error for client connection error="x509: certificate signed by unknown authority" trace_id=req-575abe
+2023-10-15T14:29:18Z [WARN] azure-load-balancer: High queue depth detected service-name=storage-service queue_depth=120 trace_id=req-1fdbc9
+2023-10-15T14:29:20Z [ERROR] azure-auth-service: Authentication request failed for user request_id=rq-423068 error="SSL certificate expired" trace_id=req-2cd8fa
+2023-10-15T14:29:22Z [CRITICAL] azure-database-service: Database connection failed status_code=500 message="SSL certificate validation error" trace_id=req-663839
+2023-10-15T14:29:25Z [WARN] azure-api-gateway: Increased latency for client requests avg_latency_ms=1200 service-name=api-gateway trace_id=req-575abe
+2023-10-15T14:29:28Z [ERROR] azure-storage-service: Failed to write data status_code=500 message="SSL certificate error" trace_id=req-1fdbc9
+2023-10-15T14:29:30Z [CRITICAL] azure-auth-service: Multiple failed authentication attempts count=5 service-name=auth-service trace_id=req-575abe
+2023-10-15T14:29:35Z [ERROR] azure-database-service: Transaction failure error="SSL certificate validation failed" trace_id=req-2cd8fa
+2023-10-15T14:29:38Z [WARN] azure-load-balancer: Service health check failed service-name=database-service status_code=503 trace_id=req-663839

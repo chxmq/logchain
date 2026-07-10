@@ -1,0 +1,40 @@
+(gdb) thread apply all py-bt
+
+Thread 18 (Thread 0x7f406e435700 (LWP 2053)):
+Traceback (most recent call first):
+  Waiting for the GIL
+  File "/usr/lib/python2.7/threading.py", line 359, in wait
+    _sleep(delay)
+  File "/usr/lib/python2.7/dist-packages/kafka/coordinator/base.py", line 965, in _run_once
+    self.coordinator._lock.wait(self.coordinator.config['retry_backoff_ms'] / 1000)
+  File "/usr/lib/python2.7/dist-packages/kafka/coordinator/base.py", line 910, in run
+    self._run_once()
+  File "/usr/lib/python2.7/threading.py", line 801, in __bootstrap_inner
+    self.run()
+  File "/usr/lib/python2.7/threading.py", line 774, in __bootstrap
+    self.__bootstrap_inner()
+
+Thread 17 (Thread 0x7f406effd700 (LWP 2052)):
+Traceback (most recent call first):
+
+[..]
+
+Thread 2 (Thread 0x7f40a683a700 (LWP 2037)):
+Traceback (most recent call first):
+
+Thread 1 (Thread 0x7f40acdd2700 (LWP 2032)):
+Traceback (most recent call first):
+  File "/usr/lib/python2.7/dist-packages/ua_parser/user_agent_parser.py", line 51, in Parse
+    match = self.user_agent_re.search(user_agent_string)
+  File "/usr/lib/python2.7/dist-packages/ua_parser/user_agent_parser.py", line 252, in ParseUserAgent
+    family, v1, v2, v3 = uaParser.Parse(user_agent_string)
+  File "/usr/lib/python2.7/dist-packages/ua_parser/user_agent_parser.py", line 225, in Parse
+    'user_agent': ParseUserAgent(user_agent_string, **jsParseBits),
+  File "/srv/deployment/eventlogging/analytics/eventlogging/utils.py", line 405, in parse_ua
+    parsed_ua = user_agent_parser.Parse(user_agent)
+  File "/srv/deployment/eventlogging/analytics/eventlogging/parse.py", line 236, in <dictcomp>
+    if k != 'capsule' and k not in capsule.keys()
+  File "/srv/deployment/eventlogging/analytics/eventlogging/parse.py", line 232, in parse
+    k: f(matches[k]) for k, f in caster_dict.items()
+  File "/srv/deployment/eventlogging/analytics/bin/eventlogging-processor", line 129, in <module>
+    event = parser.parse(raw_event)

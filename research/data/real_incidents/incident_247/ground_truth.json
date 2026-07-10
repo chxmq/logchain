@@ -1,0 +1,10 @@
+{
+  "incident_id": "247",
+  "source": "https://medium.com/pinterest-engineering/finding-zombies-in-our-systems-a-real-world-story-of-cpu-bottlenecks-ea4722e552eb",
+  "root_cause": "The AWS Deep Learning AMI auto-started an Amazon ECS agent that Pinterest's Kubernetes platform never configured; it crash-looped on every restart and leaked a memory cgroup each time (~68,000 zombie memcgs vs 240 real), inflating the kernel's mem_cgroup_nr_lru_pages() cost until kubelet and the ENA network driver were CPU-starved, resetting NICs and crashing long-running GPU training jobs.",
+  "root_cause_timestamp": "2025-01-01T00:00:00Z",
+  "category": "Infrastructure",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

@@ -1,16 +1,16 @@
 2024-07-19T04:09:00Z [ERROR] api-gateway: HTTP 503 error received from backend service req-7a64a8
-2024-07-19T04:09:05Z [WARN] event-collector: Latency spike detected, response time exceeded 30s trace_id=req-9aa1e4
-2024-07-19T04:09:10Z [ERROR] backend-service: Connection timeout to C-00000291*.sys service trace_id=req-9aa1e4
-2024-07-19T04:09:15Z [CRITICAL] health-checks: Service unresponsive, failed to respond within 5 retries trace_id=req-b91a44
+2024-07-19T04:09:05Z [WARN] event-collector: Latency spike detected, response time exceeded 30s trace_id=req-d126e4
+2024-07-19T04:09:10Z [ERROR] backend-service: Connection timeout to C-00000291*.sys service trace_id=req-d126e4
+2024-07-19T04:09:15Z [CRITICAL] health-checks: Service unresponsive, failed to respond within 5 retries trace_id=req-1571fa
 2024-07-19T04:09:20Z [ERROR] api-gateway: HTTP 503 error received from backend service req-6a7d
-2024-07-19T04:09:25Z [WARN] event-collector: Latency spike detected, response time exceeded 30s trace_id=req-63a510
-2024-07-19T04:09:30Z [ERROR] backend-service: Connection timeout to C-00000291*.sys service trace_id=req-63a510
-2024-07-19T04:09:35Z [CRITICAL] health-checks: Service unresponsive, failed to respond within 5 retries trace_id=req-de1512
+2024-07-19T04:09:25Z [WARN] event-collector: Latency spike detected, response time exceeded 30s trace_id=req-28d3f3
+2024-07-19T04:09:30Z [ERROR] backend-service: Connection timeout to C-00000291*.sys service trace_id=req-28d3f3
+2024-07-19T04:09:35Z [CRITICAL] health-checks: Service unresponsive, failed to respond within 5 retries trace_id=req-3235c5
 2024-07-19T04:09:40Z [ERROR] api-gateway: HTTP 503 error received from backend service req-8c9e
-2024-07-19T04:09:45Z [WARN] event-collector: Latency spike detected, response time exceeded 30s trace_id=req-d1d457
-2024-07-19T04:09:50Z [ERROR] backend-service: Connection timeout to C-00000291*.sys service trace_id=req-d1d457
-2024-07-19T04:09:55Z [CRITICAL] health-checks: Service unresponsive, failed to respond within 5 retries trace_id=req-eced8f
+2024-07-19T04:09:45Z [WARN] event-collector: Latency spike detected, response time exceeded 30s trace_id=req-ae9e73
+2024-07-19T04:09:50Z [ERROR] backend-service: Connection timeout to C-00000291*.sys service trace_id=req-ae9e73
+2024-07-19T04:09:55Z [CRITICAL] health-checks: Service unresponsive, failed to respond within 5 retries trace_id=req-945e7c
 2024-07-19T04:10:00Z [ERROR] api-gateway: HTTP 503 error received from backend service req-ba2c
-2024-07-19T04:10:05Z [WARN] event-collector: Latency spike detected, response time exceeded 30s trace_id=req-b631be
-2024-07-19T04:10:10Z [ERROR] backend-service: Connection timeout to C-00000291*.sys service trace_id=req-b631be
-2024-07-19T04:10:15Z [CRITICAL] health-checks: Service unresponsive, failed to respond within 5 retries trace_id=req-0cbf96
+2024-07-19T04:10:05Z [WARN] event-collector: Latency spike detected, response time exceeded 30s trace_id=req-5c9b1b
+2024-07-19T04:10:10Z [ERROR] backend-service: Connection timeout to C-00000291*.sys service trace_id=req-5c9b1b
+2024-07-19T04:10:15Z [CRITICAL] health-checks: Service unresponsive, failed to respond within 5 retries trace_id=req-dfc7bc

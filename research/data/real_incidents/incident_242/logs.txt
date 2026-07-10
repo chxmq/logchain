@@ -1,0 +1,5 @@
+INFO: task kworker/13:0:834409 blocked for more than 11 seconds.
+ 	Tainted: G      	O   	6.6.39-cloudflare-2024.7.3 #1
+"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+task:kworker/13:0	state:D stack:0 	pid:834409 ppid:2   flags:0x00004000
+Workqueue: xfs-sync/dm-6 xfs_log_worker

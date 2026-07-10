@@ -1,0 +1,10 @@
+{
+  "incident_id": "227",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/684",
+  "root_cause": "During a registry deployment, node registry-04 failed to drain from the HAProxy load balancer; the deploy tooling continued after its drain timeout expired, restarting the node while it still had live traffic and producing a spike of registry errors.",
+  "root_cause_timestamp": "2019-02-12T14:50:00Z",
+  "category": "CI-CD",
+  "severity": "Low",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

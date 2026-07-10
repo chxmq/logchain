@@ -1,0 +1,10 @@
+{
+  "incident_id": "217",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2022-04-26_cr2-eqord_down",
+  "root_cause": "A fiber cut took down the Telia transport from eqord to eqiad on April 25; a scheduled Telia maintenance at 05:00 the next morning then took down the remaining eqord transports (to codfw and ulsfo), leaving the eqord network equipment entirely unreachable. No end-user impact: traffic naturally routed to codfw and ulsfo directly.",
+  "root_cause_timestamp": "2022-04-25T17:32:42Z",
+  "category": "Network",
+  "severity": "Low",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

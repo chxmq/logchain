@@ -1,18 +1,18 @@
-2022-10-14T06:30:00Z [WARN] write-api-frontend: High latency detected for request processing duration=5s trace_id=req-6d7b90  
-2022-10-14T06:30:05Z [ERROR] bigquery-storage-writeapi: Error in handling write request error_code=503 trace_id=req-6d7b90  
-2022-10-14T06:30:10Z [WARN] write-api-frontend: Request queue depth exceeded threshold size=2000 trace_id=req-ad1d0a  
-2022-10-14T06:30:15Z [ERROR] bigquery-storage-writeapi: Retry attempt failed after 3 retries error_code=408 trace_id=req-ad1d0a  
-2022-10-14T06:30:20Z [CRITICAL] write-api-frontend: Service overload detected request_count=5000 trace_id=req-1a0227  
-2022-10-14T06:30:25Z [ERROR] bigquery-storage-writeapi: Failed to process write request error_code=500 trace_id=req-1a0227  
-2022-10-14T06:30:30Z [WARN] write-api-frontend: High latency detected for request processing duration=8s trace_id=req-638353  
-2022-10-14T06:30:35Z [ERROR] bigquery-storage-writeapi: Error in handling write request error_code=503 trace_id=req-638353  
-2022-10-14T06:30:40Z [CRITICAL] write-api-frontend: Service overload detected request_count=6000 trace_id=req-f177f5  
-2022-10-14T06:30:45Z [ERROR] bigquery-storage-writeapi: Failed to process write request error_code=500 trace_id=req-f177f5  
-2022-10-14T06:30:50Z [WARN] write-api-frontend: Request queue depth exceeded threshold size=3000 trace_id=req-98484f  
-2022-10-14T06:30:55Z [ERROR] bigquery-storage-writeapi: Retry attempt failed after 3 retries error_code=408 trace_id=req-98484f  
-2022-10-14T06:31:00Z [CRITICAL] write-api-frontend: Service overload detected request_count=7000 trace_id=req-70b50d  
-2022-10-14T06:31:05Z [ERROR] bigquery-storage-writeapi: Failed to process write request error_code=500 trace_id=req-70b50d  
-2022-10-14T06:31:10Z [WARN] health-checker: Health check failed for service status_code=503 trace_id=req-c4fb0e  
-2022-10-14T06:31:15Z [ERROR] bigquery-storage-writeapi: Error in handling write request error_code=503 trace_id=req-391a44  
-2022-10-14T06:31:20Z [CRITICAL] write-api-frontend: Service overload detected request_count=8000 trace_id=req-391a44  
-2022-10-14T06:31:25Z [ERROR] bigquery-storage-writeapi: Failed to process write request error_code=500 trace_id=req-391a44
+2022-10-14T06:30:00Z [WARN] write-api-frontend: High latency detected for request processing duration=5s trace_id=req-75dd14  
+2022-10-14T06:30:05Z [ERROR] bigquery-storage-writeapi: Error in handling write request error_code=503 trace_id=req-75dd14  
+2022-10-14T06:30:10Z [WARN] write-api-frontend: Request queue depth exceeded threshold size=2000 trace_id=req-9052b7  
+2022-10-14T06:30:15Z [ERROR] bigquery-storage-writeapi: Retry attempt failed after 3 retries error_code=408 trace_id=req-9052b7  
+2022-10-14T06:30:20Z [CRITICAL] write-api-frontend: Service overload detected request_count=5000 trace_id=req-d98198  
+2022-10-14T06:30:25Z [ERROR] bigquery-storage-writeapi: Failed to process write request error_code=500 trace_id=req-d98198  
+2022-10-14T06:30:30Z [WARN] write-api-frontend: High latency detected for request processing duration=8s trace_id=req-0f4706  
+2022-10-14T06:30:35Z [ERROR] bigquery-storage-writeapi: Error in handling write request error_code=503 trace_id=req-0f4706  
+2022-10-14T06:30:40Z [CRITICAL] write-api-frontend: Service overload detected request_count=6000 trace_id=req-43e7fd  
+2022-10-14T06:30:45Z [ERROR] bigquery-storage-writeapi: Failed to process write request error_code=500 trace_id=req-43e7fd  
+2022-10-14T06:30:50Z [WARN] write-api-frontend: Request queue depth exceeded threshold size=3000 trace_id=req-db42c2  
+2022-10-14T06:30:55Z [ERROR] bigquery-storage-writeapi: Retry attempt failed after 3 retries error_code=408 trace_id=req-db42c2  
+2022-10-14T06:31:00Z [CRITICAL] write-api-frontend: Service overload detected request_count=7000 trace_id=req-8165f1  
+2022-10-14T06:31:05Z [ERROR] bigquery-storage-writeapi: Failed to process write request error_code=500 trace_id=req-8165f1  
+2022-10-14T06:31:10Z [WARN] health-checker: Health check failed for service status_code=503 trace_id=req-3f9a27  
+2022-10-14T06:31:15Z [ERROR] bigquery-storage-writeapi: Error in handling write request error_code=503 trace_id=req-9780b6  
+2022-10-14T06:31:20Z [CRITICAL] write-api-frontend: Service overload detected request_count=8000 trace_id=req-9780b6  
+2022-10-14T06:31:25Z [ERROR] bigquery-storage-writeapi: Failed to process write request error_code=500 trace_id=req-9780b6

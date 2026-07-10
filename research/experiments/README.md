@@ -1,42 +1,41 @@
-# GraphRCA Experiments
+# LogChain Experiments
 
-Each folder contains `run_experiment.py` + `data/` with results.
+Each folder contains `run_experiment.py` + `data/` outputs. Every reported
+number traces to one of these scripts and is reproducible by rerunning it.
+Retired experiments live in the repo-root `archive/experiments/` (see its
+README for why).
 
-## Run All Experiments
+## Run
 
 ```bash
-python research/run_all.py
+python research/run_all.py            # everything, in order
+cd research/experiments/multi_judge_validation && python run_experiment.py --judge all
 ```
 
-## Experiments
+## Experiments → findings
 
-| # | Folder | Experiment | Paper Claim |
-|---|--------|------------|-------------|
-| 01 | `01_batch_inference/` | Batch Processing | 5.7× throughput speedup (batch 32) |
-| 02 | `02_scalability/` | Correlation Graph Scalability | O(n) linear graph construction over parsed log entries |
-| 03 | `03_baseline_comparison/` | RCA Baseline | GraphRCA vs Simple LLM on 200 incidents |
-| 04 | `04_doc_ablation/` | Documentation Ablation | +4.8pp with documentation |
-| 05 | `05_noise_sensitivity/` | Noise Sensitivity | 95%→65% retrieval at 5× noise |
-| 06 | `06_parser_accuracy/` | Parser Accuracy | 99.6% BGL, 99.2% HDFS (LogHub) |
-| 07 | `07_multi_judge_validation/` | Multi-Judge RCA | 77.3-84.9% across 3 LLM judges |
-| 08 | `08_rag_real_world/` | RAG Evaluation | RAG paradox: -14.4pp degradation |
-| 09 | `09_latency_profiling/` | Latency Breakdown | LLM parsing 89.2% of total time |
+| Folder | Experiment | What it measures |
+|--------|------------|------------------|
+| `batch_inference/` | Batch parsing throughput | Throughput scaling across batch sizes |
+| `noise_sensitivity/` | KB noise / retrieval under contamination | Self-retrieval accuracy under decoy contamination; whether retrieval evaluation itself is leakage-sensitive |
+| `parser_accuracy/` | Full-coverage parsing quality (`bertscore_eval.py`) | BERTScore F1 against LogHub BGL+HDFS, every parsed entry |
+| `multi_judge_validation/` | Honest RCA accuracy, 3 judge families | Mean similarity, inter-judge agreement, real-log vs symptom-only stratification |
+| `rag_real_world/` | Zero-shot vs pipeline vs RAG | Pipeline vs larger zero-shot models; retrieval-augmentation effect on RCA accuracy |
+| `latency_profiling/` | End-to-end latency breakdown | Where wall-clock time goes across pipeline stages |
+| `rcaeval/` | Real-log structural validation (no LLM) | Exact-match localization accuracy on the public RCAEval benchmark, by fault class |
+| `positive_control/` | Leakage positive control | Score inflation between answer-leaking and symptom-only logs on identical incidents |
+| `cross_family/` | Second-order (stylistic) leakage control | Same-family vs cross-family log generation, checked for a residual leakage signal |
 
 ## Dataset
 
-- **200 real-world incidents** from 50+ companies (GitHub, Cloudflare, AWS, Google, etc.)
-- **LogHub benchmarks**: BGL (2000 logs), HDFS (2000 logs)
-
-## Quick Start
-
-```bash
-cd experiments/01_batch_inference
-python run_experiment.py
-```
+- `research/data/real_incidents/` — real production incidents from public
+  postmortems (real-log stratum grows via the miners in `research/tools/`;
+  target 250 total / 50 real-log)
+- `research/data/loghub/` — BGL + HDFS samples (2000 lines each)
+- `research/data/rcaeval/` — RCAEval RE datasets (re-download via Zenodo, see its README)
 
 ## Requirements
 
-- Python 3.13
-- `pip install ollama chromadb pydantic`
-- Ollama running with `llama3.2:3b` and `qwen3:32b` (for judging)
-
+Python 3.12+, `uv`; Ollama (local or `OLLAMA_HOST` to Modal) with
+`llama3.2:3b` (+ `qwen3:32b` for the qwen judge); `OPENAI_API_KEY` /
+`GROQ_API_KEY` in `.env` for the gpt/groq judges.

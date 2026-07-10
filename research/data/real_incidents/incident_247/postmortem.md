@@ -1,0 +1,4 @@
+# Pinterest: zombie memory cgroups starve CPU and reset NICs (2025)
+Root Cause: The AWS Deep Learning AMI auto-started an Amazon ECS agent that Pinterest's Kubernetes platform never configured; it crash-looped on every restart and leaked a memory cgroup each time (~68,000 zombie memcgs vs 240 real), inflating the kernel's mem_cgroup_nr_lru_pages() cost until kubelet and the ENA network driver were CPU-starved, resetting NICs and crashing long-running GPU training jobs.
+Evidence: ENA kernel log 'TX q 5 is paused for too long' with device reset, /proc/cgroups showing 68,680 tracked memory cgroups vs 240 actual, and docker ps showing the crash-looping amazon-ecs-agent container seconds after restart.
+Source: https://medium.com/pinterest-engineering/finding-zombies-in-our-systems-a-real-world-story-of-cpu-bottlenecks-ea4722e552eb (logs copied verbatim from the published post)

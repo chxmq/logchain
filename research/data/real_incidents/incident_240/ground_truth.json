@@ -1,0 +1,10 @@
+{
+  "incident_id": "240",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/8395",
+  "root_cause": "Engineers could not connect to the production rails read-only console because Teleport client (tsh) v12 and above enabled the Device Trust feature, which was incompatible with the server-side Teleport deployment; downgrading the client restored access.",
+  "root_cause_timestamp": "2023-02-14T00:00:00Z",
+  "category": "Software",
+  "severity": "Low",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

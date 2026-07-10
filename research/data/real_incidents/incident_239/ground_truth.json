@@ -1,0 +1,10 @@
+{
+  "incident_id": "239",
+  "source": "https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/",
+  "root_cause": "Three simultaneous conditions broke automated failover of the primary PostgreSQL cluster: Pacemaker's default-resource-stickiness setting, a minus-infinity colocation rule that kept the backup VIP off the primary, and a crash of a Postgres subprocess on the synchronous replica just as the primary's disk array failed -- so Pacemaker could not elect a new primary despite a healthy synchronous replica, taking the API and dashboard down until manual intervention.",
+  "root_cause_timestamp": "2017-10-10T00:00:00Z",
+  "category": "Database",
+  "severity": "High",
+  "logs_available": false,
+  "root_cause_in_logs": false
+}

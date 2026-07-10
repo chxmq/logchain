@@ -1,0 +1,10 @@
+{
+  "incident_id": "238",
+  "source": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
+  "root_cause": "A database schema change rolled out to the PostgreSQL database behind CircleCI's job-distribution service was not backwards compatible: new work used the new data type while in-flight work used the old one, failing the distributor's strict schema validation; the immediate rollback then made rows written in the interim unreadable, so customer jobs stayed stuck in a not-running state from 18:50 to 19:43 UTC until a manually deployed build ignored the problematic field.",
+  "root_cause_timestamp": "2021-11-08T18:50:00Z",
+  "category": "Database",
+  "severity": "High",
+  "logs_available": false,
+  "root_cause_in_logs": false
+}

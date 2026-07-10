@@ -1,0 +1,46 @@
+<icinga-wm> PROBLEM - Host cp2031 is DOWN: PING CRITICAL - Packet loss = 100%
+<icinga-wm> PROBLEM - Host ms-be2046 is DOWN: PING CRITICAL - Packet loss =
+<icinga-wm> PROBLEM - Host elastic2041 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - Host kafka-logging2002 is DOWN: PING CRITICAL - Packet
+	    loss = 100%
+<icinga-wm> PROBLEM - Host mc2043 is DOWN: PING CRITICAL - Packet loss = 100%
+<icinga-wm> PROBLEM - Host thanos-fe2002 is DOWN: PING CRITICAL - Packet loss
+	    = 100%
+<icinga-wm> PROBLEM - Host elastic2063 is DOWN: PING CRITICAL - Packet loss =
+	    100%  [08:19]
+<icinga-wm> PROBLEM - Host cp2032 is DOWN: PING CRITICAL - Packet loss = 100%
+<icinga-wm> PROBLEM - Host elastic2064 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - Host elastic2057 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - Host lvs2008 is DOWN: PING CRITICAL - Packet loss = 100%
+<icinga-wm> PROBLEM - Host elastic2077 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - Host elastic2078 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - Host mc2042 is DOWN: PING CRITICAL - Packet loss = 100%
+<icinga-wm> PROBLEM - Host ms-fe2010 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - Host ms-be2041 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - Host ml-cache2002 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - Host elastic2042 is DOWN: PING CRITICAL - Packet loss =
+	    100%
+<icinga-wm> PROBLEM - BGP status on cr1-codfw is CRITICAL: BGP CRITICAL -
+	    AS64600/IPv4: Connect - PyBal
+	    https://wikitech.wikimedia.org/wiki/Network_monitoring%23BGP_status
+<icinga-wm> PROBLEM - Router interfaces on cr1-codfw is CRITICAL: CRITICAL:
+	    host 208.80.153.192, interfaces up: 127, down: 2, dormant: 0,
+	    excluded: 0, unused: 0:
+	    https://wikitech.wikimedia.org/wiki/Network_monitoring%23Router_interface_down
+<icinga-wm> PROBLEM - Juniper virtual chassis ports on asw-b-codfw is
+	    CRITICAL: CRIT: Down: 7 Unknown: 0
+	    https://wikitech.wikimedia.org/wiki/Network_monitoring%23VCP_status
+<icinga-wm> PROBLEM - BGP status on cr2-codfw is CRITICAL: BGP CRITICAL -
+	    AS64600/IPv4: Connect - PyBal
+	    https://wikitech.wikimedia.org/wiki/Network_monitoring%23BGP_status
+<jinxer-wm> (virtual-chassis crash) firing: Alert for device
+	    asw-b-codfw.mgmt.codfw.wmnet - virtual-chassis crash   -
+	    https://alerts.wikimedia.org/?q=alertname%3Dvirtual-chassis+crash

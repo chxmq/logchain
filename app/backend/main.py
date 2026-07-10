@@ -96,7 +96,7 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(
-    title="Graph-RCA Backend API",
+    title="LogChain Backend API",
     description="Log analysis and incident resolution backend",
     version="1.0.0",
     lifespan=lifespan,
@@ -175,7 +175,7 @@ async def request_context_middleware(request: Request, call_next):
 @app.get("/")
 async def root():
     return {
-        "message": "Graph-RCA Backend API",
+        "message": "LogChain Backend API",
         "docs": "/docs",
         "health": "/api/health",
     }

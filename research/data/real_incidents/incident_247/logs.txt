@@ -1,0 +1,14 @@
+[] ena 0000:20:03.0 eth0: TX q 5 is paused for too long (threshold 5000000). Time since last napi 6596000 usec. napi scheduled: 1
+[] ena 0000:20:03.0 eth0: napi handler hasn't been called for a long time but is scheduled
+[] ena 0000:20:03.0: ENA Large LLQ is disabled
+[] ena 0000:20:03.0: Device reset completed successfully, Driver info: Elastic Network Adapter (ENA) v2.11.0g
+
+$ cat /proc/cgroups | grep memory | awk '{print $3}'
+68680
+
+$ find /sys/fs/cgroup/memory/ -type d  | wc -l
+240
+
+$ docker ps -a
+CONTAINER ID   IMAGE                            COMMAND    CREATED          STATUS                             PORTS     NAMES
+c6fdfc760921   amazon/amazon-ecs-agent:latest   "/agent"   11 seconds ago   Up 10 seconds (health: starting)             ecs-agent

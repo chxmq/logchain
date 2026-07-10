@@ -1,0 +1,10 @@
+{
+  "incident_id": "209",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2018-10-01_DeleteLocalPasswords",
+  "root_cause": "The MediaWiki maintenance script DeleteLocalPasswords.php lacked a waitForReplication call; run against commons and dewiki it updated over a million rows in large transactions, saturating replication and forcing an extended read-only period and slow requests on Commons and other wikis.",
+  "root_cause_timestamp": "2018-10-01T11:04:46Z",
+  "category": "Database",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

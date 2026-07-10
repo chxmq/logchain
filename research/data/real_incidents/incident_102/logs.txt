@@ -1,16 +1,16 @@
-2023-10-15T14:01:05Z [ERROR] api-service: Connection timeout to backend database trace_id=req-c6716d
-2023-10-15T14:01:07Z [WARN] message-broker: Failed to enqueue message, retrying... queue_depth=500 trace_id=req-32a222
-2023-10-15T14:01:10Z [CRITICAL] gateway-service: High latency detected in API response time latency_ms=2500 trace_id=req-ca49d4
-2023-10-15T14:01:12Z [ERROR] api-service: Connection timeout to backend database trace_id=req-8ca523
-2023-10-15T14:01:15Z [WARN] message-broker: Failed to enqueue message, retrying... queue_depth=550 trace_id=req-32a222
-2023-10-15T14:01:20Z [ERROR] gateway-service: Connection refused from API service HTTP_status_code=503 trace_id=req-ca49d4
-2023-10-15T14:01:25Z [CRITICAL] api-service: Maximum retry attempts reached for backend database connection retries=5 trace_id=req-c6716d
-2023-10-15T14:01:27Z [ERROR] message-broker: Failed to enqueue message, giving up... queue_depth=600 trace_id=req-32a222
-2023-10-15T14:01:30Z [CRITICAL] gateway-service: High latency detected in API response time latency_ms=3000 trace_id=req-ca49d4
-2023-10-15T14:01:35Z [ERROR] api-service: Connection timeout to backend database trace_id=req-8ca523
-2023-10-15T14:01:40Z [CRITICAL] gateway-service: API service unresponsive, failing health check HTTP_status_code=504 trace_id=req-ca49d4
-2023-10-15T14:01:45Z [ERROR] api-service: Connection timeout to backend database trace_id=req-dec3dc
-2023-10-15T14:01:50Z [CRITICAL] gateway-service: High latency detected in API response time latency_ms=3500 trace_id=req-ca49d4
-2023-10-15T14:01:55Z [ERROR] message-broker: Failed to enqueue message, retrying... queue_depth=650 trace_id=req-2dbd34
-2023-10-15T14:02:00Z [CRITICAL] api-service: Maximum retry attempts reached for backend database connection retries=5 trace_id=req-dec3dc
-2023-10-15T14:02:05Z [ERROR] gateway-service: API service unresponsive, failing health check HTTP_status_code=504 trace_id=req-ca49d4
+2023-10-15T14:01:05Z [ERROR] api-service: Connection timeout to backend database trace_id=req-615359
+2023-10-15T14:01:07Z [WARN] message-broker: Failed to enqueue message, retrying... queue_depth=500 trace_id=req-3dac38
+2023-10-15T14:01:10Z [CRITICAL] gateway-service: High latency detected in API response time latency_ms=2500 trace_id=req-956ca2
+2023-10-15T14:01:12Z [ERROR] api-service: Connection timeout to backend database trace_id=req-d4401e
+2023-10-15T14:01:15Z [WARN] message-broker: Failed to enqueue message, retrying... queue_depth=550 trace_id=req-3dac38
+2023-10-15T14:01:20Z [ERROR] gateway-service: Connection refused from API service HTTP_status_code=503 trace_id=req-956ca2
+2023-10-15T14:01:25Z [CRITICAL] api-service: Maximum retry attempts reached for backend database connection retries=5 trace_id=req-615359
+2023-10-15T14:01:27Z [ERROR] message-broker: Failed to enqueue message, giving up... queue_depth=600 trace_id=req-3dac38
+2023-10-15T14:01:30Z [CRITICAL] gateway-service: High latency detected in API response time latency_ms=3000 trace_id=req-956ca2
+2023-10-15T14:01:35Z [ERROR] api-service: Connection timeout to backend database trace_id=req-d4401e
+2023-10-15T14:01:40Z [CRITICAL] gateway-service: API service unresponsive, failing health check HTTP_status_code=504 trace_id=req-956ca2
+2023-10-15T14:01:45Z [ERROR] api-service: Connection timeout to backend database trace_id=req-bbd869
+2023-10-15T14:01:50Z [CRITICAL] gateway-service: High latency detected in API response time latency_ms=3500 trace_id=req-956ca2
+2023-10-15T14:01:55Z [ERROR] message-broker: Failed to enqueue message, retrying... queue_depth=650 trace_id=req-286936
+2023-10-15T14:02:00Z [CRITICAL] api-service: Maximum retry attempts reached for backend database connection retries=5 trace_id=req-bbd869
+2023-10-15T14:02:05Z [ERROR] gateway-service: API service unresponsive, failing health check HTTP_status_code=504 trace_id=req-956ca2

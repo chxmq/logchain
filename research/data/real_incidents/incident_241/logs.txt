@@ -1,0 +1,18 @@
+[2024-05-22 00:32:03,023] INFO Migrating tier partition state file format for flE-6I70RCyT2gK2Qc3YBw:retriever-mutation-10 (kafka.tier.state.FileTierPartitionState)
+[2024-05-22 00:32:29,962] INFO tier partition state file format migration complete for topicIdPartition flE-6I70RCyT2gK2Qc3YBw:retriever-mutation-10, state file size changed from 508509470 to 591531390 (kafka.tier.state.FileTierPartitionState)
+
+R 111724 /var/lib/kafka/data/retriever-mutation-53/00000000000000000000.tierstate.mutable
+R 112825 /var/lib/kafka/data/retriever-mutation-18/00000000000000000000.tierstate.mutable
+R 112843 /var/lib/kafka/data/retriever-mutation-19/00000000000000000000.tierstate.mutable
+R 119265 /var/lib/kafka/data/retriever-mutation-10/00000000000000000000.tierstate.mutable
+R 125779 /var/lib/kafka/data/retriever-mutation-35/00000000000000000000.tierstate.mutable
+R 125857 /var/lib/kafka/data/retriever-mutation-33/00000000000000000000.tierstate.mutable
+R 127535 /var/lib/kafka/data/retriever-mutation-34/00000000000000000000.tierstate.mutable
+R 128281 /var/lib/kafka/data/retriever-mutation-27/00000000000000000000.tierstate.mutable
+R 130245 /var/lib/kafka/data/retriever-mutation-11/00000000000000000000.tierstate.mutable
+R 138090 /var/lib/kafka/data/retriever-mutation-29/00000000000000000000.tierstate.mutable
+R 140152 /var/lib/kafka/data/retriever-mutation-20/00000000000000000000.tierstate.mutable
+
+[2024-05-19 15:04:47,458] INFO 1292021 segments removed by cleanup from tier partition state file for topicIdPartition 7XWCdjQqTIyy9OgycPxg2A:retriever-mutation-0, state file size changed from 147891612 to 601218 (kafka.tier.state.FileTierPartitionState)                                   
+[2024-05-19 17:54:17,697] INFO 1407595 segments removed by cleanup from tier partition state file for topicIdPartition 7XWCdjQqTIyy9OgycPxg2A:retriever-mutation-2, state file size changed from 161056104 to 590274 (kafka.tier.state.FileTierPartitionState)                                   
+[2024-05-19 19:12:32,810] INFO 1435936 segments removed by cleanup from tier partition state file for topicIdPartition 7XWCdjQqTIyy9OgycPxg2A:retriever-mutation-1, state file size changed from 164283900 to 587196 (kafka.tier.state.FileTierPartitionState)

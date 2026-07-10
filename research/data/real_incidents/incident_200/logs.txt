@@ -1,16 +1,16 @@
-2023-10-05T14:23:01Z [WARN] payment-gateway: Timeout while processing transaction trace_id=req-1c1087
-2023-10-05T14:23:10Z [ERROR] payment-service: Failed to commit transaction, retrying... trace_id=req-1c1087
-2023-10-05T14:23:20Z [CRITICAL] payment-gateway: Transaction failed after 3 retries, marking as failed trace_id=req-1c1087
-2023-10-05T14:24:05Z [WARN] transaction-manager: Detected unusual high latency in processing queue depth=150 trace_id=req-9bed3e
-2023-10-05T14:24:15Z [ERROR] payment-gateway: HTTP 500 error from upstream service trace_id=req-9bed3e
-2023-10-05T14:24:25Z [CRITICAL] payment-service: Failed to update transaction status, retrying... trace_id=req-9bed3e
-2023-10-05T14:25:00Z [WARN] health-checker: Health check failed for service payment-gateway status=down trace_id=req-f9f963
-2023-10-05T14:25:10Z [ERROR] alert-system: Alert fired - High transaction failure rate in payment-service failures=20 threshold=15 trace_id=req-6840fc
-2023-10-05T14:26:01Z [WARN] payment-gateway: Timeout while processing transaction trace_id=req-a59221
-2023-10-05T14:26:10Z [ERROR] payment-service: Failed to commit transaction, retrying... trace_id=req-a59221
-2023-10-05T14:27:05Z [CRITICAL] payment-gateway: Transaction failed after 3 retries, marking as failed trace_id=req-a59221
-2023-10-05T14:27:15Z [WARN] transaction-manager: Detected unusual high latency in processing queue depth=200 trace_id=req-211678
-2023-10-05T14:28:10Z [ERROR] payment-gateway: HTTP 500 error from upstream service trace_id=req-211678
-2023-10-05T14:28:20Z [CRITICAL] payment-service: Failed to update transaction status, retrying... trace_id=req-211678
-2023-10-05T14:29:00Z [WARN] health-checker: Health check failed for service payment-gateway status=down trace_id=req-f9f963
-2023-10-05T14:29:10Z [ERROR] alert-system: Alert fired - High transaction failure rate in payment-service failures=30 threshold=15 trace_id=req-6840fc
+2023-10-05T14:23:01Z [WARN] payment-gateway: Timeout while processing transaction trace_id=req-38a523
+2023-10-05T14:23:10Z [ERROR] payment-service: Failed to commit transaction, retrying... trace_id=req-38a523
+2023-10-05T14:23:20Z [CRITICAL] payment-gateway: Transaction failed after 3 retries, marking as failed trace_id=req-38a523
+2023-10-05T14:24:05Z [WARN] transaction-manager: Detected unusual high latency in processing queue depth=150 trace_id=req-67812b
+2023-10-05T14:24:15Z [ERROR] payment-gateway: HTTP 500 error from upstream service trace_id=req-67812b
+2023-10-05T14:24:25Z [CRITICAL] payment-service: Failed to update transaction status, retrying... trace_id=req-67812b
+2023-10-05T14:25:00Z [WARN] health-checker: Health check failed for service payment-gateway status=down trace_id=req-f9c726
+2023-10-05T14:25:10Z [ERROR] alert-system: Alert fired - High transaction failure rate in payment-service failures=20 threshold=15 trace_id=req-bd60cf
+2023-10-05T14:26:01Z [WARN] payment-gateway: Timeout while processing transaction trace_id=req-09a8a5
+2023-10-05T14:26:10Z [ERROR] payment-service: Failed to commit transaction, retrying... trace_id=req-09a8a5
+2023-10-05T14:27:05Z [CRITICAL] payment-gateway: Transaction failed after 3 retries, marking as failed trace_id=req-09a8a5
+2023-10-05T14:27:15Z [WARN] transaction-manager: Detected unusual high latency in processing queue depth=200 trace_id=req-87dc16
+2023-10-05T14:28:10Z [ERROR] payment-gateway: HTTP 500 error from upstream service trace_id=req-87dc16
+2023-10-05T14:28:20Z [CRITICAL] payment-service: Failed to update transaction status, retrying... trace_id=req-87dc16
+2023-10-05T14:29:00Z [WARN] health-checker: Health check failed for service payment-gateway status=down trace_id=req-f9c726
+2023-10-05T14:29:10Z [ERROR] alert-system: Alert fired - High transaction failure rate in payment-service failures=30 threshold=15 trace_id=req-bd60cf

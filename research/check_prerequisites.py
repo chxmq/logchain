@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Prerequisites Checker for GraphRCA Experiments
+Prerequisites Checker for LogChain Experiments
 
 Checks if all required dependencies, models, and data are available before running experiments.
 
@@ -229,7 +229,7 @@ def check_api_keys():
 
 def main():
     print("="*70)
-    print("GraphRCA Experiments - Prerequisites Checker")
+    print("LogChain Experiments - Prerequisites Checker")
     print("="*70)
     
     all_ok = True

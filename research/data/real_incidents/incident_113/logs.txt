@@ -1,20 +1,20 @@
-2023-10-05T14:23:15Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=765 trace_id=req-1a7bb2
-2023-10-05T14:23:20Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-1a7bb2
-2023-10-05T14:23:22Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=890 trace_id=req-17272f
-2023-10-05T14:23:25Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-17272f
-2023-10-05T14:23:30Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-ab89ec
-2023-10-05T14:23:35Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-ab89ec
-2023-10-05T14:23:40Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=950 trace_id=req-1b2f18
-2023-10-05T14:23:45Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-1b2f18
-2023-10-05T14:23:50Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-518b6a
-2023-10-05T14:23:55Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-518b6a
-2023-10-05T14:24:00Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=1020 trace_id=req-726e0e
-2023-10-05T14:24:05Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-726e0e
-2023-10-05T14:24:10Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-aa1aa9
-2023-10-05T14:24:15Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-aa1aa9
-2023-10-05T14:24:20Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=1080 trace_id=req-6d894e
-2023-10-05T14:24:25Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-6d894e
-2023-10-05T14:24:30Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-186a41
-2023-10-05T14:24:35Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-186a41
-2023-10-05T14:24:40Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-14b670
-2023-10-05T14:24:45Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-14b670
+2023-10-05T14:23:15Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=765 trace_id=req-4f73b0
+2023-10-05T14:23:20Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-4f73b0
+2023-10-05T14:23:22Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=890 trace_id=req-ebc6ba
+2023-10-05T14:23:25Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-ebc6ba
+2023-10-05T14:23:30Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-ca2411
+2023-10-05T14:23:35Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-ca2411
+2023-10-05T14:23:40Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=950 trace_id=req-c717bd
+2023-10-05T14:23:45Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-c717bd
+2023-10-05T14:23:50Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-511ceb
+2023-10-05T14:23:55Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-511ceb
+2023-10-05T14:24:00Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=1020 trace_id=req-c6631e
+2023-10-05T14:24:05Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-c6631e
+2023-10-05T14:24:10Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-4f099b
+2023-10-05T14:24:15Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-4f099b
+2023-10-05T14:24:20Z [WARN] mongod: Slow operation detected op=command ns=foursquare.checkins query={...} ms=1080 trace_id=req-3b7838
+2023-10-05T14:24:25Z [ERROR] api-gateway: Upstream service timed out status=504 trace_id=req-3b7838
+2023-10-05T14:24:30Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-da0e05
+2023-10-05T14:24:35Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-da0e05
+2023-10-05T14:24:40Z [CRITICAL] mongod: Out of memory error code=14 trace_id=req-1db2dc
+2023-10-05T14:24:45Z [ERROR] api-gateway: Upstream service failed to respond status=502 trace_id=req-1db2dc

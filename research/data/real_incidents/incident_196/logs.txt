@@ -1,20 +1,20 @@
-2023-10-05T14:30:00Z [WARN] storage-service: High latency detected in read operation duration=2.5s trace_id=req-f82045  
-2023-10-05T14:30:15Z [ERROR] storage-service: Read timeout occurred while processing request duration=3.5s trace_id=req-f82045  
-2023-10-05T14:30:30Z [WARN] storage-service: Increased retries for write operation attempts=3 duration=4.2s trace_id=req-ace804  
-2023-10-05T14:30:45Z [CRITICAL] storage-service: Write operation failed after 5 retries error_code=EIO duration=6.8s trace_id=req-ace804  
-2023-10-05T14:31:00Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-f82045  
-2023-10-05T14:31:15Z [WARN] storage-service: High queue depth detected for read requests queue_size=150 trace_id=req-9b5d80  
-2023-10-05T14:31:30Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-9b5d80  
-2023-10-05T14:31:45Z [CRITICAL] storage-service: Read operation failed after 5 retries error_code=EIO duration=7.2s trace_id=req-9b5d80  
-2023-10-05T14:32:00Z [WARN] health-checker: Health check for storage-service failed response_time=8.5s trace_id=req-d5cc79  
-2023-10-05T14:32:15Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-ace804  
-2023-10-05T14:32:30Z [CRITICAL] storage-service: Write operation failed after 5 retries error_code=EIO duration=8.1s trace_id=req-ace804  
-2023-10-05T14:32:45Z [WARN] health-checker: Health check for storage-service failed response_time=9.6s trace_id=req-d5cc79  
-2023-10-05T14:33:00Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-9b5d80  
-2023-10-05T14:33:15Z [CRITICAL] storage-service: Read operation failed after 5 retries error_code=EIO duration=9.3s trace_id=req-9b5d80  
-2023-10-05T14:33:30Z [WARN] health-checker: Health check for storage-service failed response_time=10.8s trace_id=req-d5cc79  
-2023-10-05T14:33:45Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-f82045  
-2023-10-05T14:34:00Z [CRITICAL] storage-service: Read operation failed after 5 retries error_code=EIO duration=11.2s trace_id=req-f82045  
-2023-10-05T14:34:15Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-ace804  
-2023-10-05T14:34:30Z [CRITICAL] storage-service: Write operation failed after 5 retries error_code=EIO duration=12.6s trace_id=req-ace804  
-2023-10-05T14:34:45Z [WARN] health-checker: Health check for storage-service failed response_time=13.8s trace_id=req-d5cc79
+2023-10-05T14:30:00Z [WARN] storage-service: High latency detected in read operation duration=2.5s trace_id=req-5209b4  
+2023-10-05T14:30:15Z [ERROR] storage-service: Read timeout occurred while processing request duration=3.5s trace_id=req-5209b4  
+2023-10-05T14:30:30Z [WARN] storage-service: Increased retries for write operation attempts=3 duration=4.2s trace_id=req-f9242b  
+2023-10-05T14:30:45Z [CRITICAL] storage-service: Write operation failed after 5 retries error_code=EIO duration=6.8s trace_id=req-f9242b  
+2023-10-05T14:31:00Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-5209b4  
+2023-10-05T14:31:15Z [WARN] storage-service: High queue depth detected for read requests queue_size=150 trace_id=req-4cbb2a  
+2023-10-05T14:31:30Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-4cbb2a  
+2023-10-05T14:31:45Z [CRITICAL] storage-service: Read operation failed after 5 retries error_code=EIO duration=7.2s trace_id=req-4cbb2a  
+2023-10-05T14:32:00Z [WARN] health-checker: Health check for storage-service failed response_time=8.5s trace_id=req-2e0371  
+2023-10-05T14:32:15Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-f9242b  
+2023-10-05T14:32:30Z [CRITICAL] storage-service: Write operation failed after 5 retries error_code=EIO duration=8.1s trace_id=req-f9242b  
+2023-10-05T14:32:45Z [WARN] health-checker: Health check for storage-service failed response_time=9.6s trace_id=req-2e0371  
+2023-10-05T14:33:00Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-4cbb2a  
+2023-10-05T14:33:15Z [CRITICAL] storage-service: Read operation failed after 5 retries error_code=EIO duration=9.3s trace_id=req-4cbb2a  
+2023-10-05T14:33:30Z [WARN] health-checker: Health check for storage-service failed response_time=10.8s trace_id=req-2e0371  
+2023-10-05T14:33:45Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-5209b4  
+2023-10-05T14:34:00Z [CRITICAL] storage-service: Read operation failed after 5 retries error_code=EIO duration=11.2s trace_id=req-5209b4  
+2023-10-05T14:34:15Z [ERROR] api-gateway: Upstream service responded with HTTP status code 500 trace_id=req-f9242b  
+2023-10-05T14:34:30Z [CRITICAL] storage-service: Write operation failed after 5 retries error_code=EIO duration=12.6s trace_id=req-f9242b  
+2023-10-05T14:34:45Z [WARN] health-checker: Health check for storage-service failed response_time=13.8s trace_id=req-2e0371

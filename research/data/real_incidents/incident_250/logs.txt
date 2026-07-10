@@ -1,0 +1,41 @@
+--- ping statistics ---
+114890 packets transmitted, 114845 received, 0% packet loss
+rtt min/avg/max/mdev = 10.432/11.025/122.768/4.114 ms
+
+--- ping statistics ---
+114931 packets transmitted, 114805 received, 0% packet loss
+rtt min/avg/max/mdev = 10.434/11.607/1868.110/22.703 ms
+
+$ tcpdump -ttt -n -i eth2 icmp
+00:00.000000 IP x.x.x.a > x.x.x.b: ICMP echo request, id 19283
+00:01.296841 IP x.x.x.b > x.x.x.a: ICMP echo reply, id 19283
+
+$ stap -v histogram-kernel.stp 'kernel.function("net_rx_action")' 30
+Duration min:0ms avg:0ms max:23ms count:3685271
+Duration (ms):
+value |-------------------------------------------------- count
+    0 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  3685011
+    1 |                                                   215
+    2 |                                                    30
+    4 |                                                     9
+    8 |                                                     5
+   16 |                                                     1
+   32 |                                                     0
+
+$ stap -v histogram-kernel.stp 'kernel.function("tcp_collapse")' 300
+Duration min:0ms avg:3ms max:21ms count:1552
+
+$ sysctl net.ipv4.tcp_rmem
+net.ipv4.tcp_rmem = 4096 1048576 2097152
+
+$ stap -v histogram-kernel.stp 'kernel.function("tcp_collapse")' 300
+Duration min:0ms avg:0ms max:3ms count:592
+
+$ stap -v histogram-kernel.stp 'kernel.function("net_rx_action")'
+Duration min:0ms avg:0ms max:3ms count:3567235
+Duration (ms):
+value |-------------------------------------------------- count
+    0 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  3567196
+    1 |                                                    36
+    2 |                                                     3
+    4 |                                                     0

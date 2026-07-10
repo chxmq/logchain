@@ -1,6 +1,7 @@
 import ollama
 import logging
 import json
+from datetime import datetime, timedelta, timezone
 import re
 import asyncio
 from typing import Callable, Awaitable
@@ -28,6 +29,33 @@ def _message_overlap(message: str, raw_line: str) -> float:
         return 0.0
     raw_words = set(re.findall(r"[a-z0-9]{3,}", raw_line.lower()))
     return len(words & raw_words) / len(words)
+
+
+_TS_HINT_RE = re.compile(
+    r"\d{2}:\d{2}:\d{2}|\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}|\b\w{3}\s+\d{1,2}\s+\d{2}:\d{2}"
+)
+_ORDER_EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def _assume_order_timestamp(item: dict, raw_line: str, line_no: int | str,
+                            parse_errors: list[str]) -> dict:
+    """Real telemetry sometimes has no per-line timestamps (alert-bot feeds,
+    kubectl tables). If the MODEL returned an empty timestamp AND the source
+    line truly contains none, substitute a deterministic file-order timestamp
+    so the incident degrades to sequence-ordered analysis instead of crashing.
+    Lines whose source DOES carry a timestamp keep strict validation: an empty
+    result there is an extraction failure and must be counted as one."""
+    if not isinstance(item, dict):
+        return item
+    if str(item.get("timestamp") or "").strip():
+        return item
+    if _TS_HINT_RE.search(raw_line):
+        return item
+    idx = int(line_no) if str(line_no).isdigit() else 0
+    item = dict(item)
+    item["timestamp"] = (_ORDER_EPOCH + timedelta(seconds=idx)).isoformat()
+    parse_errors.append(f"line {line_no}: no timestamp in source; file-order timestamp assumed")
+    return item
 
 
 def _regex_fallback_entry(raw_line: str) -> LogEntry | None:
@@ -225,6 +253,10 @@ class LogParser:
         valid_entries: list[LogEntry] = []
         for i, item in enumerate(parsed):
             try:
+                if i < len(indexed_batch):
+                    item = _assume_order_timestamp(
+                        item, indexed_batch[i][1], indexed_batch[i][0], parse_errors
+                    )
                 entry = LogEntry.model_validate(item)
                 # Contamination guard: a parsed message whose words don't
                 # appear in its source line was invented by the model.

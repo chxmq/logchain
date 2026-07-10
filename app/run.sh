@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Graph-RCA Master Startup Script
+# LogChain Master Startup Script
 # This script handles everything: Docker services, backend, and frontend
 
 set -e  # Exit on error
@@ -10,7 +10,7 @@ cd "$PROJECT_DIR"
 
 echo ""
 echo "=============================================="
-echo "         Graph-RCA Startup Script"
+echo "         LogChain Startup Script"
 echo "=============================================="
 echo ""
 

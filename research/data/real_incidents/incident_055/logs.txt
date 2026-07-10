@@ -1,21 +1,21 @@
-2023-03-14T00:00:00Z [ERROR] api-server: Failed to communicate with service endpoint timeout=30s trace_id=req-3e3e5d  
-2023-03-14T00:00:48Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=2 trace_id=req-93f2ac  
-2023-03-14T00:01:23Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-3e3e5d  
-2023-03-14T00:01:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a50372  
-2023-03-14T00:02:33Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=3 trace_id=req-93f2ac  
-2023-03-14T00:03:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-3e3e5d  
-2023-03-14T00:03:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a50372  
-2023-03-14T00:04:23Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=4 trace_id=req-93f2ac  
-2023-03-14T00:05:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-3e3e5d  
-2023-03-14T00:05:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a50372  
-2023-03-14T00:06:23Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=5 trace_id=req-93f2ac  
-2023-03-14T00:07:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-3e3e5d  
-2023-03-14T00:07:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a50372  
-2023-03-14T00:08:23Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=6 trace_id=req-93f2ac  
-2023-03-14T00:09:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-3e3e5d  
-2023-03-14T00:09:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a50372  
-2023-03-14T00:10:23Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=7 trace_id=req-93f2ac  
-2023-03-14T00:11:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-3e3e5d  
-2023-03-14T00:11:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a50372  
-2023-03-14T00:12:38Z [ERROR] api-server: Failed to communicate with service endpoint timeout=30s trace_id=req-6c66df  
-2023-03-14T00:13:18Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-6c66df
+2023-03-14T00:00:00Z [ERROR] api-server: Failed to communicate with service endpoint timeout=30s trace_id=req-50eda0  
+2023-03-14T00:00:48Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=2 trace_id=req-c32dfd  
+2023-03-14T00:01:23Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-50eda0  
+2023-03-14T00:01:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a2ecb0  
+2023-03-14T00:02:33Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=3 trace_id=req-c32dfd  
+2023-03-14T00:03:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-50eda0  
+2023-03-14T00:03:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a2ecb0  
+2023-03-14T00:04:23Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=4 trace_id=req-c32dfd  
+2023-03-14T00:05:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-50eda0  
+2023-03-14T00:05:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a2ecb0  
+2023-03-14T00:06:23Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=5 trace_id=req-c32dfd  
+2023-03-14T00:07:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-50eda0  
+2023-03-14T00:07:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a2ecb0  
+2023-03-14T00:08:23Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=6 trace_id=req-c32dfd  
+2023-03-14T00:09:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-50eda0  
+2023-03-14T00:09:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a2ecb0  
+2023-03-14T00:10:23Z [WARN] pod-scheduler: Unable to schedule pods on host, retrying... attempt=7 trace_id=req-c32dfd  
+2023-03-14T00:11:08Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-50eda0  
+2023-03-14T00:11:48Z [ERROR] database-proxy: Connection refused to backend database timeout=60s trace_id=req-a2ecb0  
+2023-03-14T00:12:38Z [ERROR] api-server: Failed to communicate with service endpoint timeout=30s trace_id=req-612108  
+2023-03-14T00:13:18Z [CRITICAL] ingress-controller: Health check failed for service 5xx status_code=502 trace_id=req-612108

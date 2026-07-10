@@ -1,0 +1,10 @@
+{
+  "incident_id": "234",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/4116",
+  "root_cause": "A post-deployment database migration (gitlab-org/gitlab MR 57580) ran into statement timeouts in production, leaving the deployment incomplete and blocking all further production deployments for about three hours until the migration was dealt with.",
+  "root_cause_timestamp": "2021-03-30T12:00:00Z",
+  "category": "Database",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

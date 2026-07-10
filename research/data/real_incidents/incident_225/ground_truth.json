@@ -1,0 +1,10 @@
+{
+  "incident_id": "225",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/594",
+  "root_cause": "An operator accidentally ran pg_ctl promote on the production-shadowing Patroni cluster, promoting it out of replication; production traffic was unaffected (near-miss), but the cluster had to be resynced and the GCS WAL archive cleaned up.",
+  "root_cause_timestamp": "2018-12-03T10:58:00Z",
+  "category": "Database",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

@@ -1,18 +1,18 @@
-2023-10-05T14:30:00Z [ERROR] user-service: Failed to fetch profile data for user_id=12345 timeout_error trace_id=req-b5df3f  
-2023-10-05T14:30:01Z [WARN] recommendation-engine: Increased retry attempts for user_id=12345 retries=3 trace_id=req-b5df3f  
-2023-10-05T14:30:02Z [ERROR] payment-gateway: Transaction failed for order_id=67890 timeout_error trace_id=req-bbd2ac  
-2023-10-05T14:30:03Z [CRITICAL] user-service: Health check failed for user-service health_check_timeout trace_id=req-b5df3f  
-2023-10-05T14:30:05Z [ERROR] recommendation-engine: Failed to retrieve recommendations for user_id=12345 internal_error trace_id=req-bbd2ac  
-2023-10-05T14:30:07Z [WARN] payment-gateway: Transaction retry limit exceeded for order_id=67890 retries=5 trace_id=req-bbd2ac  
-2023-10-05T14:30:08Z [ERROR] user-service: Fetch profile data failed again for user_id=12345 internal_error trace_id=req-b5df3f  
-2023-10-05T14:30:10Z [CRITICAL] recommendation-engine: Health check failed for recommendation-engine health_check_timeout trace_id=req-bbd2ac  
-2023-10-05T14:30:12Z [ERROR] payment-gateway: Transaction failed with HTTP 500 for order_id=67890 http_status_code=500 trace_id=req-bbd2ac  
-2023-10-05T14:30:15Z [WARN] user-service: Increased retry attempts for user_id=12345 retries=6 trace_id=req-b5df3f  
-2023-10-05T14:30:17Z [ERROR] recommendation-engine: Fetch recommendations failed again for user_id=12345 internal_error trace_id=req-bbd2ac  
-2023-10-05T14:30:19Z [CRITICAL] payment-gateway: Health check failed for payment-gateway health_check_timeout trace_id=req-bbd2ac  
-2023-10-05T14:30:22Z [ERROR] user-service: Fetch profile data failed with HTTP 500 for user_id=12345 http_status_code=500 trace_id=req-0c766d  
-2023-10-05T14:30:25Z [WARN] recommendation-engine: Increased retry attempts for user_id=67890 retries=4 trace_id=req-0c766d  
-2023-10-05T14:30:27Z [ERROR] payment-gateway: Transaction failed with HTTP 500 for order_id=98765 http_status_code=500 trace_id=req-ac4394  
-2023-10-05T14:30:30Z [CRITICAL] user-service: Health check failed for user-service health_check_timeout trace_id=req-0c766d  
-2023-10-05T14:30:32Z [ERROR] recommendation-engine: Fetch recommendations failed again for user_id=67890 internal_error trace_id=req-ac4394  
-2023-10-05T14:30:35Z [CRITICAL] payment-gateway: Health check failed for payment-gateway health_check_timeout trace_id=req-ac4394
+2023-10-05T14:30:00Z [ERROR] user-service: Failed to fetch profile data for user_id=12345 timeout_error trace_id=req-11c4a5  
+2023-10-05T14:30:01Z [WARN] recommendation-engine: Increased retry attempts for user_id=12345 retries=3 trace_id=req-11c4a5  
+2023-10-05T14:30:02Z [ERROR] payment-gateway: Transaction failed for order_id=67890 timeout_error trace_id=req-c1b975  
+2023-10-05T14:30:03Z [CRITICAL] user-service: Health check failed for user-service health_check_timeout trace_id=req-11c4a5  
+2023-10-05T14:30:05Z [ERROR] recommendation-engine: Failed to retrieve recommendations for user_id=12345 internal_error trace_id=req-c1b975  
+2023-10-05T14:30:07Z [WARN] payment-gateway: Transaction retry limit exceeded for order_id=67890 retries=5 trace_id=req-c1b975  
+2023-10-05T14:30:08Z [ERROR] user-service: Fetch profile data failed again for user_id=12345 internal_error trace_id=req-11c4a5  
+2023-10-05T14:30:10Z [CRITICAL] recommendation-engine: Health check failed for recommendation-engine health_check_timeout trace_id=req-c1b975  
+2023-10-05T14:30:12Z [ERROR] payment-gateway: Transaction failed with HTTP 500 for order_id=67890 http_status_code=500 trace_id=req-c1b975  
+2023-10-05T14:30:15Z [WARN] user-service: Increased retry attempts for user_id=12345 retries=6 trace_id=req-11c4a5  
+2023-10-05T14:30:17Z [ERROR] recommendation-engine: Fetch recommendations failed again for user_id=12345 internal_error trace_id=req-c1b975  
+2023-10-05T14:30:19Z [CRITICAL] payment-gateway: Health check failed for payment-gateway health_check_timeout trace_id=req-c1b975  
+2023-10-05T14:30:22Z [ERROR] user-service: Fetch profile data failed with HTTP 500 for user_id=12345 http_status_code=500 trace_id=req-0368b7  
+2023-10-05T14:30:25Z [WARN] recommendation-engine: Increased retry attempts for user_id=67890 retries=4 trace_id=req-0368b7  
+2023-10-05T14:30:27Z [ERROR] payment-gateway: Transaction failed with HTTP 500 for order_id=98765 http_status_code=500 trace_id=req-bbf8ec  
+2023-10-05T14:30:30Z [CRITICAL] user-service: Health check failed for user-service health_check_timeout trace_id=req-0368b7  
+2023-10-05T14:30:32Z [ERROR] recommendation-engine: Fetch recommendations failed again for user_id=67890 internal_error trace_id=req-bbf8ec  
+2023-10-05T14:30:35Z [CRITICAL] payment-gateway: Health check failed for payment-gateway health_check_timeout trace_id=req-bbf8ec

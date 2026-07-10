@@ -1,0 +1,4 @@
+# Mozilla: Firefox global outage from HTTP/3 header-case bug (2022-01-13)
+Root Cause: Google Cloud silently enabled HTTP/3 by default on the load balancer serving Firefox telemetry; Firefox's HTTP/3 upload code performed a case-sensitive lookup for the Content-Length header while the viaduct library had lowercased all headers, and the unhandled miss made the code loop indefinitely, blocking the socket thread and rendering Firefox unresponsive for roughly two hours worldwide.
+Summary: An unannounced infrastructure-side protocol change (HTTP/3 default on GCP load balancing) triggered a latent client bug: case-sensitive Content-Length lookup vs lowercased headers -> infinite loop on the socket thread. ~2h global unresponsiveness, ~300k unprocessed crash reports. Fixed by disabling HTTP/3 on the telemetry endpoint, then patching the header lookup.
+Source: https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/

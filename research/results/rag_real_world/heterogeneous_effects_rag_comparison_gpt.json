@@ -1,0 +1,1582 @@
+{
+  "source": "02_rag_comparison.json",
+  "valid_tests": 242,
+  "overall_baseline_pct": 23.4,
+  "overall_rag_pct": 19.7,
+  "improved": [
+    {
+      "company": "Hachyderm",
+      "n": 1,
+      "baseline_pct": 0.0,
+      "rag_pct": 40.0,
+      "improvement_pp": 40.0
+    },
+    {
+      "company": "TUI",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 60.0,
+      "improvement_pp": 30.0
+    },
+    {
+      "company": "Mozilla",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 45.0,
+      "improvement_pp": 20.0
+    },
+    {
+      "company": "Chef.io",
+      "n": 1,
+      "baseline_pct": 60.0,
+      "rag_pct": 80.0,
+      "improvement_pp": 20.0
+    },
+    {
+      "company": "Railway",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Twilio",
+      "n": 3,
+      "baseline_pct": 36.7,
+      "rag_pct": 46.7,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Mandrill",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 30.0,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Shapeshift",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Valve",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "GitLab",
+      "n": 13,
+      "baseline_pct": 27.7,
+      "rag_pct": 34.6,
+      "improvement_pp": 6.9
+    }
+  ],
+  "degraded": [
+    {
+      "company": "Square",
+      "n": 1,
+      "baseline_pct": 60.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -50.0
+    },
+    {
+      "company": "Stackdriver",
+      "n": 1,
+      "baseline_pct": 60.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -40.0
+    },
+    {
+      "company": "NPM",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -30.0
+    },
+    {
+      "company": "loveholidays",
+      "n": 1,
+      "baseline_pct": 70.0,
+      "rag_pct": 40.0,
+      "improvement_pp": -30.0
+    },
+    {
+      "company": "Allegro",
+      "n": 2,
+      "baseline_pct": 40.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Etsy",
+      "n": 2,
+      "baseline_pct": 30.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "BBC Online",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Elastic",
+      "n": 2,
+      "baseline_pct": 40.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Launchdarkly",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Mailgun",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Skyliner",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Tarsnap",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Airbnb",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "GoCardless",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Joyent",
+      "n": 3,
+      "baseline_pct": 16.7,
+      "rag_pct": 0.0,
+      "improvement_pp": -16.7
+    },
+    {
+      "company": "Buildkite",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -15.0
+    },
+    {
+      "company": "Strava",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 5.0,
+      "improvement_pp": -15.0
+    },
+    {
+      "company": "Datadog",
+      "n": 2,
+      "baseline_pct": 30.0,
+      "rag_pct": 15.0,
+      "improvement_pp": -15.0
+    },
+    {
+      "company": "Sentry",
+      "n": 3,
+      "baseline_pct": 16.7,
+      "rag_pct": 3.3,
+      "improvement_pp": -13.3
+    },
+    {
+      "company": "Facebook",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Salesforce",
+      "n": 3,
+      "baseline_pct": 23.3,
+      "rag_pct": 13.3,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Fastly",
+      "n": 3,
+      "baseline_pct": 23.3,
+      "rag_pct": 13.3,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Foursquare",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 15.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Heroku",
+      "n": 9,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Grab",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "WhatsApp",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 30.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Github",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Duo",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "ESLint",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 30.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Gentoo",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Healthcare.gov",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "incident.io",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Indian Electricity Grid",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Intel",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Medium",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "North American Electric Power System",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Telstra",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Therac-25",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 30.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Yeller",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "LinkedIn",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Pinterest",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 15.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Adevinta",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "NU.nl",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "RavenDB",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Amazon",
+      "n": 11,
+      "baseline_pct": 24.5,
+      "rag_pct": 16.4,
+      "improvement_pp": -8.2
+    },
+    {
+      "company": "Gitlab",
+      "n": 3,
+      "baseline_pct": 23.3,
+      "rag_pct": 16.7,
+      "improvement_pp": -6.7
+    },
+    {
+      "company": "Discord",
+      "n": 3,
+      "baseline_pct": 20.0,
+      "rag_pct": 13.3,
+      "improvement_pp": -6.7
+    },
+    {
+      "company": "Roblox",
+      "n": 3,
+      "baseline_pct": 26.7,
+      "rag_pct": 20.0,
+      "improvement_pp": -6.7
+    },
+    {
+      "company": "Honeycomb",
+      "n": 5,
+      "baseline_pct": 28.0,
+      "rag_pct": 22.0,
+      "improvement_pp": -6.0
+    }
+  ],
+  "neutral": [
+    {
+      "company": "Cloudflare",
+      "n": 8,
+      "baseline_pct": 38.8,
+      "rag_pct": 40.0,
+      "improvement_pp": 1.2
+    },
+    {
+      "company": "TravisCI",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Azure",
+      "n": 2,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Stack Exchange",
+      "n": 6,
+      "baseline_pct": 23.3,
+      "rag_pct": 26.7,
+      "improvement_pp": 3.3
+    },
+    {
+      "company": "Homebrew",
+      "n": 2,
+      "baseline_pct": 40.0,
+      "rag_pct": 45.0,
+      "improvement_pp": 5.0
+    },
+    {
+      "company": "CrowdStrike",
+      "n": 2,
+      "baseline_pct": 5.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 5.0
+    },
+    {
+      "company": "GitHub",
+      "n": 2,
+      "baseline_pct": 10.0,
+      "rag_pct": 15.0,
+      "improvement_pp": 5.0
+    },
+    {
+      "company": "Slack",
+      "n": 6,
+      "baseline_pct": 16.7,
+      "rag_pct": 20.0,
+      "improvement_pp": 3.3
+    },
+    {
+      "company": "Google",
+      "n": 12,
+      "baseline_pct": 25.8,
+      "rag_pct": 24.2,
+      "improvement_pp": -1.7
+    },
+    {
+      "company": "CircleCI",
+      "n": 4,
+      "baseline_pct": 20.0,
+      "rag_pct": 17.5,
+      "improvement_pp": -2.5
+    },
+    {
+      "company": "Flowdock",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Basecamp",
+      "n": 3,
+      "baseline_pct": 13.3,
+      "rag_pct": 16.7,
+      "improvement_pp": 3.3
+    },
+    {
+      "company": "Bitly",
+      "n": 2,
+      "baseline_pct": 10.0,
+      "rag_pct": 5.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "Knight Capital",
+      "n": 2,
+      "baseline_pct": 15.0,
+      "rag_pct": 15.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Keepthescore",
+      "n": 1,
+      "baseline_pct": 0.0,
+      "rag_pct": 0.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "PagerDuty",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Spotify",
+      "n": 3,
+      "baseline_pct": 26.7,
+      "rag_pct": 23.3,
+      "improvement_pp": -3.3
+    },
+    {
+      "company": "Zerodha",
+      "n": 3,
+      "baseline_pct": 20.0,
+      "rag_pct": 16.7,
+      "improvement_pp": -3.3
+    },
+    {
+      "company": "BBC",
+      "n": 1,
+      "baseline_pct": 60.0,
+      "rag_pct": 60.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "NASA",
+      "n": 4,
+      "baseline_pct": 17.5,
+      "rag_pct": 12.5,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "OpenAI",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Microsoft",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "Atlassian",
+      "n": 2,
+      "baseline_pct": 15.0,
+      "rag_pct": 15.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Reddit",
+      "n": 4,
+      "baseline_pct": 22.5,
+      "rag_pct": 25.0,
+      "improvement_pp": 2.5
+    },
+    {
+      "company": "Stripe",
+      "n": 2,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "WebKit code repository",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Linux",
+      "n": 2,
+      "baseline_pct": 5.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "AppNexus",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "AT&T",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Bintray",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "BrowserStack",
+      "n": 1,
+      "baseline_pct": 0.0,
+      "rag_pct": 0.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Bungie",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "CCP Games",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 15.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "Dropbox",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Epic Games",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "European Space Agency",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "GPS/GLONASS",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Instapaper",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Kickstarter",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Kings College London",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 40.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Metrist",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Netflix",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "Okta",
+      "n": 1,
+      "baseline_pct": 0.0,
+      "rag_pct": 0.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Pagerduty",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 40.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Parity",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Platform.sh",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Sweden",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "trivago",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 30.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Xubuntu",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Uber",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "MindTickle",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 30.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "NRE Labs",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Wikimedia",
+      "n": 13,
+      "baseline_pct": 24.6,
+      "rag_pct": 23.8,
+      "improvement_pp": -0.8
+    }
+  ],
+  "all_companies": [
+    {
+      "company": "Allegro",
+      "n": 2,
+      "baseline_pct": 40.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Cloudflare",
+      "n": 8,
+      "baseline_pct": 38.8,
+      "rag_pct": 40.0,
+      "improvement_pp": 1.2
+    },
+    {
+      "company": "TravisCI",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Railway",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Azure",
+      "n": 2,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Joyent",
+      "n": 3,
+      "baseline_pct": 16.7,
+      "rag_pct": 0.0,
+      "improvement_pp": -16.7
+    },
+    {
+      "company": "Stack Exchange",
+      "n": 6,
+      "baseline_pct": 23.3,
+      "rag_pct": 26.7,
+      "improvement_pp": 3.3
+    },
+    {
+      "company": "Facebook",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Amazon",
+      "n": 11,
+      "baseline_pct": 24.5,
+      "rag_pct": 16.4,
+      "improvement_pp": -8.2
+    },
+    {
+      "company": "Homebrew",
+      "n": 2,
+      "baseline_pct": 40.0,
+      "rag_pct": 45.0,
+      "improvement_pp": 5.0
+    },
+    {
+      "company": "NPM",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -30.0
+    },
+    {
+      "company": "Gitlab",
+      "n": 3,
+      "baseline_pct": 23.3,
+      "rag_pct": 16.7,
+      "improvement_pp": -6.7
+    },
+    {
+      "company": "CrowdStrike",
+      "n": 2,
+      "baseline_pct": 5.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 5.0
+    },
+    {
+      "company": "GitHub",
+      "n": 2,
+      "baseline_pct": 10.0,
+      "rag_pct": 15.0,
+      "improvement_pp": 5.0
+    },
+    {
+      "company": "Etsy",
+      "n": 2,
+      "baseline_pct": 30.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Sentry",
+      "n": 3,
+      "baseline_pct": 16.7,
+      "rag_pct": 3.3,
+      "improvement_pp": -13.3
+    },
+    {
+      "company": "Salesforce",
+      "n": 3,
+      "baseline_pct": 23.3,
+      "rag_pct": 13.3,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Slack",
+      "n": 6,
+      "baseline_pct": 16.7,
+      "rag_pct": 20.0,
+      "improvement_pp": 3.3
+    },
+    {
+      "company": "Google",
+      "n": 12,
+      "baseline_pct": 25.8,
+      "rag_pct": 24.2,
+      "improvement_pp": -1.7
+    },
+    {
+      "company": "CircleCI",
+      "n": 4,
+      "baseline_pct": 20.0,
+      "rag_pct": 17.5,
+      "improvement_pp": -2.5
+    },
+    {
+      "company": "Discord",
+      "n": 3,
+      "baseline_pct": 20.0,
+      "rag_pct": 13.3,
+      "improvement_pp": -6.7
+    },
+    {
+      "company": "Fastly",
+      "n": 3,
+      "baseline_pct": 23.3,
+      "rag_pct": 13.3,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Foursquare",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 15.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Flowdock",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Heroku",
+      "n": 9,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Basecamp",
+      "n": 3,
+      "baseline_pct": 13.3,
+      "rag_pct": 16.7,
+      "improvement_pp": 3.3
+    },
+    {
+      "company": "Bitly",
+      "n": 2,
+      "baseline_pct": 10.0,
+      "rag_pct": 5.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "Knight Capital",
+      "n": 2,
+      "baseline_pct": 15.0,
+      "rag_pct": 15.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Keepthescore",
+      "n": 1,
+      "baseline_pct": 0.0,
+      "rag_pct": 0.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "PagerDuty",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Roblox",
+      "n": 3,
+      "baseline_pct": 26.7,
+      "rag_pct": 20.0,
+      "improvement_pp": -6.7
+    },
+    {
+      "company": "Spotify",
+      "n": 3,
+      "baseline_pct": 26.7,
+      "rag_pct": 23.3,
+      "improvement_pp": -3.3
+    },
+    {
+      "company": "Twilio",
+      "n": 3,
+      "baseline_pct": 36.7,
+      "rag_pct": 46.7,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Zerodha",
+      "n": 3,
+      "baseline_pct": 20.0,
+      "rag_pct": 16.7,
+      "improvement_pp": -3.3
+    },
+    {
+      "company": "TUI",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 60.0,
+      "improvement_pp": 30.0
+    },
+    {
+      "company": "BBC",
+      "n": 1,
+      "baseline_pct": 60.0,
+      "rag_pct": 60.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Buildkite",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -15.0
+    },
+    {
+      "company": "NASA",
+      "n": 4,
+      "baseline_pct": 17.5,
+      "rag_pct": 12.5,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "OpenAI",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Grab",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Microsoft",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "Atlassian",
+      "n": 2,
+      "baseline_pct": 15.0,
+      "rag_pct": 15.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Reddit",
+      "n": 4,
+      "baseline_pct": 22.5,
+      "rag_pct": 25.0,
+      "improvement_pp": 2.5
+    },
+    {
+      "company": "Strava",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 5.0,
+      "improvement_pp": -15.0
+    },
+    {
+      "company": "Stripe",
+      "n": 2,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "WhatsApp",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 30.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "WebKit code repository",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Linux",
+      "n": 2,
+      "baseline_pct": 5.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "Mozilla",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 45.0,
+      "improvement_pp": 20.0
+    },
+    {
+      "company": "Github",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "AppNexus",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "AT&T",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "BBC Online",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Bintray",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "BrowserStack",
+      "n": 1,
+      "baseline_pct": 0.0,
+      "rag_pct": 0.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Bungie",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "CCP Games",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 15.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "Chef.io",
+      "n": 1,
+      "baseline_pct": 60.0,
+      "rag_pct": 80.0,
+      "improvement_pp": 20.0
+    },
+    {
+      "company": "Datadog",
+      "n": 2,
+      "baseline_pct": 30.0,
+      "rag_pct": 15.0,
+      "improvement_pp": -15.0
+    },
+    {
+      "company": "Dropbox",
+      "n": 2,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Duo",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Epic Games",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "European Space Agency",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Elastic",
+      "n": 2,
+      "baseline_pct": 40.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "ESLint",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 30.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Gentoo",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "GPS/GLONASS",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Healthcare.gov",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Honeycomb",
+      "n": 5,
+      "baseline_pct": 28.0,
+      "rag_pct": 22.0,
+      "improvement_pp": -6.0
+    },
+    {
+      "company": "incident.io",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Indian Electricity Grid",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Instapaper",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Intel",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Kickstarter",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Kings College London",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 40.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Launchdarkly",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Mailgun",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Mandrill",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 30.0,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Medium",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Metrist",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Netflix",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -5.0
+    },
+    {
+      "company": "North American Electric Power System",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Okta",
+      "n": 1,
+      "baseline_pct": 0.0,
+      "rag_pct": 0.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Pagerduty",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 40.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Parity",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Platform.sh",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Shapeshift",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Skyliner",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Square",
+      "n": 1,
+      "baseline_pct": 60.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -50.0
+    },
+    {
+      "company": "Stackdriver",
+      "n": 1,
+      "baseline_pct": 60.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -40.0
+    },
+    {
+      "company": "Sweden",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Tarsnap",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Telstra",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 0.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Therac-25",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 30.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "trivago",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 30.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Valve",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 10.0
+    },
+    {
+      "company": "Xubuntu",
+      "n": 1,
+      "baseline_pct": 10.0,
+      "rag_pct": 10.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Yeller",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "GitLab",
+      "n": 13,
+      "baseline_pct": 27.7,
+      "rag_pct": 34.6,
+      "improvement_pp": 6.9
+    },
+    {
+      "company": "LinkedIn",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Uber",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Pinterest",
+      "n": 2,
+      "baseline_pct": 25.0,
+      "rag_pct": 15.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Airbnb",
+      "n": 1,
+      "baseline_pct": 40.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "MindTickle",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 30.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "loveholidays",
+      "n": 1,
+      "baseline_pct": 70.0,
+      "rag_pct": 40.0,
+      "improvement_pp": -30.0
+    },
+    {
+      "company": "NRE Labs",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 20.0,
+      "improvement_pp": 0.0
+    },
+    {
+      "company": "Adevinta",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "NU.nl",
+      "n": 1,
+      "baseline_pct": 20.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -10.0
+    },
+    {
+      "company": "Wikimedia",
+      "n": 13,
+      "baseline_pct": 24.6,
+      "rag_pct": 23.8,
+      "improvement_pp": -0.8
+    },
+    {
+      "company": "GoCardless",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 10.0,
+      "improvement_pp": -20.0
+    },
+    {
+      "company": "Hachyderm",
+      "n": 1,
+      "baseline_pct": 0.0,
+      "rag_pct": 40.0,
+      "improvement_pp": 40.0
+    },
+    {
+      "company": "RavenDB",
+      "n": 1,
+      "baseline_pct": 30.0,
+      "rag_pct": 20.0,
+      "improvement_pp": -10.0
+    }
+  ]
+}

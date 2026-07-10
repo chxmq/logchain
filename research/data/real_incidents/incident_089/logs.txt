@@ -1,16 +1,16 @@
-2023-11-09T14:30:00Z [INFO] auth-service: User authentication attempt failed for user_id=12345 trace_id=req-9cd71e
-2023-11-09T14:30:05Z [WARN] api-gateway: High latency detected in request processing, took 5.6s trace_id=req-9cd71e
-2023-11-09T14:30:10Z [ERROR] data-store: Connection timeout to database server at 192.168.1.100 trace_id=req-9cd71e
-2023-11-09T14:30:25Z [CRITICAL] api-gateway: Failed to retrieve user session data, retry limit exceeded trace_id=req-9cd71e
-2023-11-09T14:30:30Z [INFO] auth-service: User authentication attempt failed for user_id=67890 trace_id=req-fd6abd
-2023-11-09T14:30:35Z [WARN] api-gateway: High latency detected in request processing, took 6.2s trace_id=req-fd6abd
-2023-11-09T14:30:40Z [ERROR] data-store: Connection timeout to database server at 192.168.1.100 trace_id=req-fd6abd
-2023-11-09T14:30:55Z [CRITICAL] api-gateway: Failed to retrieve user session data, retry limit exceeded trace_id=req-fd6abd
-2023-11-09T14:31:00Z [INFO] auth-service: User authentication attempt failed for user_id=54321 trace_id=req-85e604
-2023-11-09T14:31:05Z [WARN] api-gateway: High latency detected in request processing, took 5.8s trace_id=req-85e604
-2023-11-09T14:31:10Z [ERROR] data-store: Connection timeout to database server at 192.168.1.100 trace_id=req-85e604
-2023-11-09T14:31:25Z [CRITICAL] api-gateway: Failed to retrieve user session data, retry limit exceeded trace_id=req-85e604
-2023-11-09T14:31:30Z [INFO] auth-service: User authentication attempt failed for user_id=87654 trace_id=req-2ec304
-2023-11-09T14:31:35Z [WARN] api-gateway: High latency detected in request processing, took 5.9s trace_id=req-2ec304
-2023-11-09T14:31:40Z [ERROR] data-store: Connection timeout to database server at 192.168.1.100 trace_id=req-2ec304
-2023-11-09T14:31:55Z [CRITICAL] api-gateway: Failed to retrieve user session data, retry limit exceeded trace_id=req-2ec304
+2023-11-09T14:30:00Z [INFO] auth-service: User authentication attempt failed for user_id=12345 trace_id=req-3e39e3
+2023-11-09T14:30:05Z [WARN] api-gateway: High latency detected in request processing, took 5.6s trace_id=req-3e39e3
+2023-11-09T14:30:10Z [ERROR] data-store: Connection timeout to database server at 192.168.1.100 trace_id=req-3e39e3
+2023-11-09T14:30:25Z [CRITICAL] api-gateway: Failed to retrieve user session data, retry limit exceeded trace_id=req-3e39e3
+2023-11-09T14:30:30Z [INFO] auth-service: User authentication attempt failed for user_id=67890 trace_id=req-65ee63
+2023-11-09T14:30:35Z [WARN] api-gateway: High latency detected in request processing, took 6.2s trace_id=req-65ee63
+2023-11-09T14:30:40Z [ERROR] data-store: Connection timeout to database server at 192.168.1.100 trace_id=req-65ee63
+2023-11-09T14:30:55Z [CRITICAL] api-gateway: Failed to retrieve user session data, retry limit exceeded trace_id=req-65ee63
+2023-11-09T14:31:00Z [INFO] auth-service: User authentication attempt failed for user_id=54321 trace_id=req-3c968f
+2023-11-09T14:31:05Z [WARN] api-gateway: High latency detected in request processing, took 5.8s trace_id=req-3c968f
+2023-11-09T14:31:10Z [ERROR] data-store: Connection timeout to database server at 192.168.1.100 trace_id=req-3c968f
+2023-11-09T14:31:25Z [CRITICAL] api-gateway: Failed to retrieve user session data, retry limit exceeded trace_id=req-3c968f
+2023-11-09T14:31:30Z [INFO] auth-service: User authentication attempt failed for user_id=87654 trace_id=req-7c1925
+2023-11-09T14:31:35Z [WARN] api-gateway: High latency detected in request processing, took 5.9s trace_id=req-7c1925
+2023-11-09T14:31:40Z [ERROR] data-store: Connection timeout to database server at 192.168.1.100 trace_id=req-7c1925
+2023-11-09T14:31:55Z [CRITICAL] api-gateway: Failed to retrieve user session data, retry limit exceeded trace_id=req-7c1925

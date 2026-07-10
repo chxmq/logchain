@@ -1,0 +1,13 @@
+2020-09-24T14:30:00.000Z INFO service-discovery dns.thundering-herd.warning Scaling of latency-measuring cluster initiated
+2020-09-24T14:31:00.123Z WARNING service-discovery dns.thundering-herd.critical DNS flood detected, 10x requests in 10s
+2020-09-24T14:31:00.456Z ERROR distributed-consensus cluster.quorum-loss Quorum lost due to DNS flood
+2020-09-24T14:31:01.000Z INFO services-discovery service-discovery-quorum-loss Notifying services of quorum loss
+2020-09-24T14:31:02.345Z WARNING web-tier service-error-rates Web tier error rates increasing, 60%
+2020-09-24T14:31:03.000Z INFO services-management platform-wide-degradation Platform-wide degradation detected
+2020-09-24T15:00:00.000Z ERROR distributed-consensus cluster.quorum-loss Attempts to recover quorum failed
+2020-09-24T15:30:00.000Z WARNING web-tier service-error-rates Web tier error rates remaining at 80%
+2020-09-24T16:00:00.000Z INFO services-management recovery-attempt Recovery attempt initiated for distributed consensus cluster
+2020-09-24T17:00:00.000Z WARNING distributed-consensus cluster.quorum-loss Quorum still not recovered, attempting to force reboot of cluster nodes
+2020-09-24T18:30:00.000Z INFO services-management service-discovery-quorum-loss Quorum restored, services discovering dependencies again
+2020-09-24T19:00:00.000Z WARNING web-tier service-error-rates Web tier error rates decreasing, 40%
+2020-09-24T20:00:00.000Z INFO services-management platform-wide-degradation Platform-wide degradation resolved

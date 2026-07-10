@@ -1,16 +1,16 @@
-2022-12-16T00:00:00Z [WARN] auth-service: Failed to authenticate user with provided credentials retry_count=3 trace_id=req-d16942
-2022-12-16T00:02:08Z [ERROR] web-app: API call failed with HTTP status code 500 endpoint=/api/v1/jobs/12345 trace_id=req-0af1ff
-2022-12-16T00:03:22Z [CRITICAL] database: Connection timeout while executing query duration=30s trace_id=req-6ffc0d
-2022-12-16T00:04:03Z [ERROR] web-app: Failed to retrieve job status with HTTP status code 503 endpoint=/api/v1/jobs/12345/retry_count=2 trace_id=req-0af1ff
-2022-12-16T00:04:50Z [INFO] load-balancer: Increased request queue depth to 20 requests max_queue_depth=20 trace_id=req-d16942
-2022-12-16T00:06:38Z [WARN] web-app: API call failed with HTTP status code 403 endpoint=/api/v1/jobs/12345 retry_count=4 trace_id=req-0af1ff
-2022-12-16T00:07:58Z [CRITICAL] auth-service: High number of failed authentication attempts detected failure_rate=70% trace_id=req-6ffc0d
-2022-12-16T00:10:33Z [ERROR] web-app: API call timed out after 15 seconds endpoint=/api/v1/jobs/12345 retry_count=5 trace_id=req-0af1ff
-2022-12-16T00:12:11Z [WARN] database: Slow query execution duration=20s threshold=10s trace_id=req-6ffc0d
-2022-12-16T00:13:53Z [ERROR] web-app: API call failed with HTTP status code 403 endpoint=/api/v1/jobs/12345 retry_count=6 trace_id=req-0af1ff
-2022-12-16T00:15:03Z [INFO] load-balancer: Increased request queue depth to 30 requests max_queue_depth=30 trace_id=req-6ffc0d
-2022-12-16T00:16:33Z [ERROR] web-app: API call failed with HTTP status code 500 endpoint=/api/v1/jobs/12345 retry_count=7 trace_id=req-0af1ff
-2022-12-16T00:17:58Z [CRITICAL] auth-service: Failed to authenticate user with provided credentials retry_count=4 trace_id=req-6ffc0d
-2022-12-16T00:20:08Z [ERROR] web-app: API call failed with HTTP status code 403 endpoint=/api/v1/jobs/12345 retry_count=8 trace_id=req-0af1ff
-2022-12-16T00:22:00Z [CRITICAL] database: Connection timeout while executing query duration=30s trace_id=req-6ffc0d
-2022-12-16T00:23:42Z [ERROR] web-app: API call timed out after 15 seconds endpoint=/api/v1/jobs/12345 retry_count=9 trace_id=req-0af1ff
+2022-12-16T00:00:00Z [WARN] auth-service: Failed to authenticate user with provided credentials retry_count=3 trace_id=req-d1456f
+2022-12-16T00:02:08Z [ERROR] web-app: API call failed with HTTP status code 500 endpoint=/api/v1/jobs/12345 trace_id=req-e158f7
+2022-12-16T00:03:22Z [CRITICAL] database: Connection timeout while executing query duration=30s trace_id=req-66a075
+2022-12-16T00:04:03Z [ERROR] web-app: Failed to retrieve job status with HTTP status code 503 endpoint=/api/v1/jobs/12345/retry_count=2 trace_id=req-e158f7
+2022-12-16T00:04:50Z [INFO] load-balancer: Increased request queue depth to 20 requests max_queue_depth=20 trace_id=req-d1456f
+2022-12-16T00:06:38Z [WARN] web-app: API call failed with HTTP status code 403 endpoint=/api/v1/jobs/12345 retry_count=4 trace_id=req-e158f7
+2022-12-16T00:07:58Z [CRITICAL] auth-service: High number of failed authentication attempts detected failure_rate=70% trace_id=req-66a075
+2022-12-16T00:10:33Z [ERROR] web-app: API call timed out after 15 seconds endpoint=/api/v1/jobs/12345 retry_count=5 trace_id=req-e158f7
+2022-12-16T00:12:11Z [WARN] database: Slow query execution duration=20s threshold=10s trace_id=req-66a075
+2022-12-16T00:13:53Z [ERROR] web-app: API call failed with HTTP status code 403 endpoint=/api/v1/jobs/12345 retry_count=6 trace_id=req-e158f7
+2022-12-16T00:15:03Z [INFO] load-balancer: Increased request queue depth to 30 requests max_queue_depth=30 trace_id=req-66a075
+2022-12-16T00:16:33Z [ERROR] web-app: API call failed with HTTP status code 500 endpoint=/api/v1/jobs/12345 retry_count=7 trace_id=req-e158f7
+2022-12-16T00:17:58Z [CRITICAL] auth-service: Failed to authenticate user with provided credentials retry_count=4 trace_id=req-66a075
+2022-12-16T00:20:08Z [ERROR] web-app: API call failed with HTTP status code 403 endpoint=/api/v1/jobs/12345 retry_count=8 trace_id=req-e158f7
+2022-12-16T00:22:00Z [CRITICAL] database: Connection timeout while executing query duration=30s trace_id=req-66a075
+2022-12-16T00:23:42Z [ERROR] web-app: API call timed out after 15 seconds endpoint=/api/v1/jobs/12345 retry_count=9 trace_id=req-e158f7

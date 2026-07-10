@@ -1,19 +1,19 @@
-2020-03-16T15:00:00Z [INFO] api-gateway: Request received for user authentication trace_id=req-ddcdc2  
-2020-03-16T15:00:02Z [WARN] database: Slow query execution detected, duration=2.8s trace_id=req-ddcdc2  
-2020-03-16T15:00:05Z [ERROR] user-service: Connection timeout to database, retrying... attempt=1 trace_id=req-ddcdc2  
-2020-03-16T15:00:07Z [CRITICAL] api-gateway: Failed to authenticate user, returning 500 Internal Server Error trace_id=req-ddcdc2  
-2020-03-16T15:00:10Z [INFO] api-gateway: Request received for fetching user data trace_id=req-d87e15  
-2020-03-16T15:00:12Z [WARN] database: Slow query execution detected, duration=3.2s trace_id=req-d87e15  
-2020-03-16T15:00:14Z [ERROR] user-service: Connection timeout to database, retrying... attempt=1 trace_id=req-d87e15  
-2020-03-16T15:00:18Z [CRITICAL] api-gateway: Failed to fetch user data, returning 504 Gateway Timeout trace_id=req-d87e15  
-2020-03-16T15:00:20Z [INFO] api-gateway: Request received for sending notification trace_id=req-c311aa  
-2020-03-16T15:00:22Z [ERROR] messaging-service: Failed to send message, queue depth exceeded limit=100, current=120 trace_id=req-c311aa  
-2020-03-16T15:00:24Z [CRITICAL] api-gateway: Message sending failed, returning 503 Service Unavailable trace_id=req-c311aa  
+2020-03-16T15:00:00Z [INFO] api-gateway: Request received for user authentication trace_id=req-26ccb2  
+2020-03-16T15:00:02Z [WARN] database: Slow query execution detected, duration=2.8s trace_id=req-26ccb2  
+2020-03-16T15:00:05Z [ERROR] user-service: Connection timeout to database, retrying... attempt=1 trace_id=req-26ccb2  
+2020-03-16T15:00:07Z [CRITICAL] api-gateway: Failed to authenticate user, returning 500 Internal Server Error trace_id=req-26ccb2  
+2020-03-16T15:00:10Z [INFO] api-gateway: Request received for fetching user data trace_id=req-177a96  
+2020-03-16T15:00:12Z [WARN] database: Slow query execution detected, duration=3.2s trace_id=req-177a96  
+2020-03-16T15:00:14Z [ERROR] user-service: Connection timeout to database, retrying... attempt=1 trace_id=req-177a96  
+2020-03-16T15:00:18Z [CRITICAL] api-gateway: Failed to fetch user data, returning 504 Gateway Timeout trace_id=req-177a96  
+2020-03-16T15:00:20Z [INFO] api-gateway: Request received for sending notification trace_id=req-459477  
+2020-03-16T15:00:22Z [ERROR] messaging-service: Failed to send message, queue depth exceeded limit=100, current=120 trace_id=req-459477  
+2020-03-16T15:00:24Z [CRITICAL] api-gateway: Message sending failed, returning 503 Service Unavailable trace_id=req-459477  
 2020-03-16T15:00:30Z [WARN] load-balancer: High request latency detected, avg=4.5s, threshold=2s  
-2020-03-16T15:00:32Z [ERROR] api-gateway: Request received for fetching user data, returning 503 Service Unavailable trace_id=req-b09fde  
+2020-03-16T15:00:32Z [ERROR] api-gateway: Request received for fetching user data, returning 503 Service Unavailable trace_id=req-71ef7f  
 2020-03-16T15:00:35Z [CRITICAL] monitoring-service: Health check failed for service=user-service, status=down  
-2020-03-16T15:00:37Z [INFO] api-gateway: Request received for user authentication trace_id=req-0270ed  
-2020-03-16T15:00:39Z [ERROR] user-service: Connection timeout to database, retrying... attempt=2 trace_id=req-0270ed  
-2020-03-16T15:00:41Z [CRITICAL] api-gateway: Failed to authenticate user, returning 500 Internal Server Error trace_id=req-0270ed  
-2020-03-16T15:00:44Z [ERROR] messaging-service: Failed to send message, queue depth exceeded limit=100, current=130 trace_id=req-b09fde  
-2020-03-16T15:00:47Z [CRITICAL] api-gateway: Message sending failed, returning 503 Service Unavailable trace_id=req-b09fde
+2020-03-16T15:00:37Z [INFO] api-gateway: Request received for user authentication trace_id=req-a91e4a  
+2020-03-16T15:00:39Z [ERROR] user-service: Connection timeout to database, retrying... attempt=2 trace_id=req-a91e4a  
+2020-03-16T15:00:41Z [CRITICAL] api-gateway: Failed to authenticate user, returning 500 Internal Server Error trace_id=req-a91e4a  
+2020-03-16T15:00:44Z [ERROR] messaging-service: Failed to send message, queue depth exceeded limit=100, current=130 trace_id=req-71ef7f  
+2020-03-16T15:00:47Z [CRITICAL] api-gateway: Message sending failed, returning 503 Service Unavailable trace_id=req-71ef7f

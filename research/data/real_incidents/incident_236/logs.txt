@@ -1,0 +1,17 @@
+2022-01-13T07:28:00Z [ERROR] firefox-telemetry-service: Error reading Content-Length header  trace_id=req-672ec3
+2022-01-13T07:28:01Z [WARN] firefox-telemetry-service: Failed health check of /telemetry  trace_id=req-672ec3
+2022-01-13T07:28:02Z [ERROR] firefox-telemetry-service: Unexpected server error (500) on /telemetry  trace_id=req-672ec3
+2022-01-13T07:28:03Z [CRITICAL] firefox-telemetry-service: Socket connection to /telemetry timed out  trace_id=req-672ec3
+2022-01-13T07:28:04Z [ERROR] firefox-telemetry-service: HTTP request failed with status code 500  trace_id=req-672ec3
+2022-01-13T07:28:05Z [WARN] firefox-telemetry-service: Queue depth for /telemetry exceeded threshold  trace_id=req-672ec3
+2022-01-13T07:28:06Z [ERROR] firefox-telemetry-service: Connection to /telemetry failed with error code 5000  trace_id=req-672ec3
+2022-01-13T07:28:08Z [CRITICAL] firefox-telemetry-service: Service unavailable for /telemetry  trace_id=req-672ec3
+2022-01-13T07:28:10Z [ERROR] firefox-telemetry-service: HTTP request failed with status code 503  trace_id=req-672ec3
+2022-01-13T07:28:11Z [WARN] firefox-telemetry-service: Latency exceeded threshold for /telemetry  trace_id=req-672ec3
+2022-01-13T07:28:12Z [CRITICAL] firefox-telemetry-service: Firefox telemetry service is unresponsive  trace_id=req-672ec3
+2022-01-13T07:30:00Z [ERROR] gcp-load-balancer: Error processing HTTP/3 request  trace_id=req-621bef
+2022-01-13T07:30:02Z [WARN] gcp-load-balancer: Health check failure for /telemetry  trace_id=req-621bef
+2022-01-13T07:30:04Z [ERROR] gcp-load-balancer: Socket connection to /telemetry timed out  trace_id=req-621bef
+2022-01-13T07:30:06Z [CRITICAL] gcp-load-balancer: Service unavailable for /telemetry  trace_id=req-621bef
+2022-01-13T08:00:00Z [ERROR] firefox-telemetry-service: Error reading Content-Length header (retry)  trace_id=req-672ec3
+2022-01-13T08:00:02Z [WARN] firefox-telemetry-service: Failed health check of /telemetry (retry)  trace_id=req-672ec3

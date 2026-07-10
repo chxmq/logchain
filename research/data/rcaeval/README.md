@@ -7,4 +7,4 @@ deleted after runs to save ~36 GB; re-extract before re-running:
     cd research/data/rcaeval && for z in *.zip; do unzip -q "$z" -d "${z%.zip}"; done
 
 Experiment results and per-case checkpoints live in
-research/experiments/10_rcaeval/data/ and do not require the raw data.
+research/experiments/rcaeval/data/ and do not require the raw data.

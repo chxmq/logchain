@@ -1,0 +1,18 @@
+PROBLEM - MariaDB Replica IO: s4 #page on db1143 is CRITICAL: CRITICAL slave_io_state 
+         Slave_IO_Running: No, Errno: 2013, Errmsg: error reconnecting to master repl@db1138.eqiad.wmnet:3306 - 
+         retry-time: 60 maximum-retries: 86400 message: Lost connection to MySQL server at waiting for initial 
+         communication packet, system error: 110 Connection timed out 
+         https://wikitech.wikimedia.org/wiki/MariaDB/troubleshooting%23Depooling_a_replica
+
+Apr 27 10:29:59 db1138 mysqld[3848]: 2021-04-27 10:29:59 139919263487744 [Note] Threadpool has  
+been blocked for 30 seconds
+Apr 27 10:30:14 db1138 mysqld[3848]: InnoDB: Warning: a long semaphore wait:
+Apr 27 10:30:14 db1138 mysqld[3848]: --Thread 139901381777152 has waited at fut0fut.ic line 51  
+for 241.00 seconds the semaphore:
+Apr 27 10:30:14 db1138 mysqld[3848]: X-lock on RW-latch at 0x7f51d3e0c898 '&block->lock'
+Apr 27 10:30:14 db1138 mysqld[3848]: a writer (thread id 139927395628800) has reserved it in mo
+de  exclusive
+Apr 27 10:30:14 db1138 mysqld[3848]: number of readers 0, waiters flag 1, lock_word: 0
+Apr 27 10:30:14 db1138 mysqld[3848]: Last time read locked in file row0sel.cc line 3075
+Apr 27 10:30:14 db1138 mysqld[3848]: Last time write locked in file buf0buf.cc line 4279
+Apr 27 10:30:14 db1138 mysqld[3848]: Holder thread 0 file not yet reserved line 0

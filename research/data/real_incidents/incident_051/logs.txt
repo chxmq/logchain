@@ -1,16 +1,16 @@
-2021-01-01T00:00:00Z [WARN]  git-receive-pack: Failed to process incoming data trace_id=req-650e46
-2021-01-01T00:00:15Z [ERROR] heroku-router: at=error code=H12 desc="Request timeout" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-70f6a4 fwd="1.2.3.4" dyno=web.1 connect=0ms service=30000ms status=503 bytes=0 protocol=https trace_id=req-650e46
-2021-01-01T00:00:20Z [ERROR] git-receive-pack: Error during unpack operation trace_id=req-650e46
-2021-01-01T00:00:25Z [CRITICAL] dyno-manager: Failed to start new dyno instance for web.1 trace_id=req-3a0598
-2021-01-01T00:00:40Z [ERROR] heroku-router: at=error code=H14 desc="No web processes running" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-1b1f42 fwd="5.6.7.8" dyno= connect= service= status=503 bytes= protocol=https trace_id=req-a41083
-2021-01-01T00:00:55Z [WARN]  git-receive-pack: Unexpected error during data processing trace_id=req-a41083
-2021-01-01T00:01:10Z [ERROR] heroku-router: at=error code=H13 desc="Connection closed without response" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-c5a443 fwd="9.8.7.6" dyno=web.1 connect=1ms service= status=503 bytes= protocol=https trace_id=req-a41083
-2021-01-01T00:01:25Z [ERROR] git-receive-pack: Failed to update refs for repository abcd.git trace_id=req-a41083
-2021-01-01T00:01:40Z [CRITICAL] heroku-router: at=error code=H20 desc="App boot timeout" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-01c7fc fwd="8.7.6.5" dyno=web.1 connect=0ms service=30000ms status=503 bytes= protocol=https trace_id=req-480db4
-2021-01-01T00:01:55Z [ERROR] git-receive-pack: Failed to process incoming data trace_id=req-480db4
-2021-01-01T00:02:10Z [CRITICAL] heroku-router: at=error code=H14 desc="No web processes running" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-255a9d fwd="2.3.4.5" dyno= connect= service= status=503 bytes= protocol=https trace_id=req-480db4
-2021-01-01T00:02:25Z [ERROR] git-receive-pack: Error during unpack operation trace_id=req-480db4
-2021-01-01T00:02:50Z [CRITICAL] heroku-router: at=error code=H13 desc="Connection closed without response" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-4432c5 fwd="6.5.4.3" dyno=web.1 connect=1ms service= status=503 bytes= protocol=https trace_id=req-480db4
-2021-01-01T00:03:05Z [ERROR] git-receive-pack: Failed to update refs for repository abcd.git trace_id=req-480db4
-2021-01-01T00:03:50Z [CRITICAL] heroku-router: at=error code=H20 desc="App boot timeout" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-b4f09b fwd="1.2.3.4" dyno=web.1 connect=0ms service=30000ms status=503 bytes= protocol=https trace_id=req-7294d6
-2021-01-01T00:04:15Z [ERROR] git-receive-pack: Failed to process incoming data trace_id=req-7294d6
+2021-01-01T00:00:00Z [WARN]  git-receive-pack: Failed to process incoming data trace_id=req-f655cc
+2021-01-01T00:00:15Z [ERROR] heroku-router: at=error code=H12 desc="Request timeout" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-69618e fwd="1.2.3.4" dyno=web.1 connect=0ms service=30000ms status=503 bytes=0 protocol=https trace_id=req-f655cc
+2021-01-01T00:00:20Z [ERROR] git-receive-pack: Error during unpack operation trace_id=req-f655cc
+2021-01-01T00:00:25Z [CRITICAL] dyno-manager: Failed to start new dyno instance for web.1 trace_id=req-9bb901
+2021-01-01T00:00:40Z [ERROR] heroku-router: at=error code=H14 desc="No web processes running" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-ef70d2 fwd="5.6.7.8" dyno= connect= service= status=503 bytes= protocol=https trace_id=req-ad20db
+2021-01-01T00:00:55Z [WARN]  git-receive-pack: Unexpected error during data processing trace_id=req-ad20db
+2021-01-01T00:01:10Z [ERROR] heroku-router: at=error code=H13 desc="Connection closed without response" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-dbce8a fwd="9.8.7.6" dyno=web.1 connect=1ms service= status=503 bytes= protocol=https trace_id=req-ad20db
+2021-01-01T00:01:25Z [ERROR] git-receive-pack: Failed to update refs for repository abcd.git trace_id=req-ad20db
+2021-01-01T00:01:40Z [CRITICAL] heroku-router: at=error code=H20 desc="App boot timeout" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-9c20e9 fwd="8.7.6.5" dyno=web.1 connect=0ms service=30000ms status=503 bytes= protocol=https trace_id=req-d10fdb
+2021-01-01T00:01:55Z [ERROR] git-receive-pack: Failed to process incoming data trace_id=req-d10fdb
+2021-01-01T00:02:10Z [CRITICAL] heroku-router: at=error code=H14 desc="No web processes running" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-9dc3fb fwd="2.3.4.5" dyno= connect= service= status=503 bytes= protocol=https trace_id=req-d10fdb
+2021-01-01T00:02:25Z [ERROR] git-receive-pack: Error during unpack operation trace_id=req-d10fdb
+2021-01-01T00:02:50Z [CRITICAL] heroku-router: at=error code=H13 desc="Connection closed without response" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-33e47e fwd="6.5.4.3" dyno=web.1 connect=1ms service= status=503 bytes= protocol=https trace_id=req-d10fdb
+2021-01-01T00:03:05Z [ERROR] git-receive-pack: Failed to update refs for repository abcd.git trace_id=req-d10fdb
+2021-01-01T00:03:50Z [CRITICAL] heroku-router: at=error code=H20 desc="App boot timeout" method=POST path="/git/receive-pack/abcd.git" host=myapp.herokuapp.com request_id=rq-ecde6b fwd="1.2.3.4" dyno=web.1 connect=0ms service=30000ms status=503 bytes= protocol=https trace_id=req-3bc9f3
+2021-01-01T00:04:15Z [ERROR] git-receive-pack: Failed to process incoming data trace_id=req-3bc9f3

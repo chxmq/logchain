@@ -1,7 +1,7 @@
 {
   "incident_id": "089",
   "source": "https://www.browserstack.com/attack-and-downtime-on-9-November",
-  "root_cause": "An old prototype machine with the [Shellshock](https://en",
+  "root_cause": "An old prototype machine, still running with the Shellshock vulnerability active, held secret keys which an attacker used to breach the production system.",
   "root_cause_timestamp": "Unknown",
   "category": "Security",
   "severity": "Medium",

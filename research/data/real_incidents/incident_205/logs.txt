@@ -1,0 +1,28 @@
+$: kubectl get nodes
+NAME                                          STATUS     ROLES     AGE       VERSION
+ip-10-150-34-78.eu-west-1.compute.internal    Ready      master    43d       v1.10.6
+ip-10-150-35-189.eu-west-1.compute.internal   Ready      node      2h        v1.10.6
+ip-10-150-36-156.eu-west-1.compute.internal   Ready      node      2h        v1.10.6
+ip-10-150-37-179.eu-west-1.compute.internal   NotReady   node      2h        v1.10.6
+ip-10-150-37-37.eu-west-1.compute.internal    Ready      master    43d       v1.10.6
+ip-10-150-38-190.eu-west-1.compute.internal   Ready      node      4h        v1.10.6
+ip-10-150-39-21.eu-west-1.compute.internal    NotReady   node      2h        v1.10.6
+ip-10-150-39-64.eu-west-1.compute.internal    Ready      master    43d       v1.10.6
+
+$: kubectl describe node ip-10-150-36-156.eu-west-1.compute.internal
+
+<truncated>
+
+Events:
+  Type     Reason                   Age                From                                                     Message
+  ----     ------                   ----               ----                                                     -------
+  Normal   Starting                 36m                kubelet, ip-10-150-36-156.eu-west-1.compute.internal     Starting kubelet.
+  Normal   NodeHasSufficientDisk    36m (x2 over 36m)  kubelet, ip-10-150-36-156.eu-west-1.compute.internal     Node ip-10-150-36-156.eu-west-1.compute.internal status is now: NodeHasSufficientDisk
+  Normal   NodeHasSufficientMemory  36m (x2 over 36m)  kubelet, ip-10-150-36-156.eu-west-1.compute.internal     Node ip-10-150-36-156.eu-west-1.compute.internal status is now: NodeHasSufficientMemory
+  Normal   NodeHasNoDiskPressure    36m (x2 over 36m)  kubelet, ip-10-150-36-156.eu-west-1.compute.internal     Node ip-10-150-36-156.eu-west-1.compute.internal status is now: NodeHasNoDiskPressure
+  Normal   NodeHasSufficientPID     36m                kubelet, ip-10-150-36-156.eu-west-1.compute.internal     Node ip-10-150-36-156.eu-west-1.compute.internal status is now: NodeHasSufficientPID
+  Normal   NodeNotReady             36m                kubelet, ip-10-150-36-156.eu-west-1.compute.internal     Node ip-10-150-36-156.eu-west-1.compute.internal status is now: NodeNotReady
+  Warning  SystemOOM                36m (x4 over 36m)  kubelet, ip-10-150-36-156.eu-west-1.compute.internal     System OOM encountered
+  Normal   NodeAllocatableEnforced  36m                kubelet, ip-10-150-36-156.eu-west-1.compute.internal     Updated Node Allocatable limit across pods
+  Normal   Starting                 36m                kube-proxy, ip-10-150-36-156.eu-west-1.compute.internal  Starting kube-proxy.
+  Normal   NodeReady                36m                kubelet, ip-10-150-36-156.eu-west-1.compute.internal     Node ip-10-150-36-156.eu-west-1.compute.internal status is now: NodeReady

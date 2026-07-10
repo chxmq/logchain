@@ -1,0 +1,10 @@
+{
+  "incident_id": "205",
+  "source": "https://www.tibobeijen.nl/2019/02/01/learning-from-kubernetes-cluster-failure/",
+  "root_cause": "A recently added ElastAlert rule monitoring multi-million-requests/hour Cloudfront-* Elasticsearch indexes (without use_count_query/max_query_size limits) caused ElastAlert pods with no memory limits to consume runaway memory, triggering system OOM kills that flapped cluster nodes between Ready and NotReady.",
+  "root_cause_timestamp": "2019-02-01T00:00:00Z",
+  "category": "Memory",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

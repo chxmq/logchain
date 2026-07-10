@@ -1,5 +1,5 @@
 """
-Pydantic models for the Graph-RCA pipeline.
+Pydantic models for the LogChain pipeline.
 
 Contains all data models for:
 - Log parsing (LogEntry, LogChain)

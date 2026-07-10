@@ -1,0 +1,12 @@
+$ sudo dmesg -T | tail -n 31
+INFO: task test:8734 blocked for more than 22 seconds.
+      Not tainted 6.6.72-cloudflare-2025.1.7 #1
+      Blocked by coredump.
+"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+task:test            state:D stack:0     pid:8734  ppid:8406   task_flags:0x400448 flags:0x00004000
+
+rtnetlink_rcv_msg+0x9/0x3c0
+dev_ethtool+0xc6/0x2db0 
+bonding_show_bonds+0x20/0xb0
+
+rtnl_mutex->owner = 3895365 calico-node

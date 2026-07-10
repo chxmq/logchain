@@ -1,0 +1,10 @@
+{
+  "incident_id": "233",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/3434",
+  "root_cause": "Puma did not actually restart when sent HUP during deployments (identical PID before and after), so the canary web node returned to rotation in a DOWN state and failed the deploy; the restart-validation check that relied on PID change gave false confidence.",
+  "root_cause_timestamp": "2021-01-26T16:54:38Z",
+  "category": "Software",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

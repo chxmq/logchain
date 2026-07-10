@@ -1,0 +1,10 @@
+{
+  "incident_id": "235",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/5881",
+  "root_cause": "GCE terminated the VM hosting Gitaly storage node file-51-stor-gprd due to a host error; the platform rebooted the instance automatically and Gitaly recovered within about seven minutes.",
+  "root_cause_timestamp": "2021-11-05T19:50:00Z",
+  "category": "Infrastructure",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

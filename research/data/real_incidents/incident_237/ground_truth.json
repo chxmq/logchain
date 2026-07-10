@@ -1,0 +1,10 @@
+{
+  "incident_id": "237",
+  "source": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
+  "root_cause": "A routine scaling operation on an internal latency-measuring cluster triggered a thundering herd of DNS requests (10x in ten seconds) that overwhelmed service discovery; the distributed consensus cluster behind it lost quorum, so services platform-wide could not discover dependencies or load configuration, leaving the web tier at 60-90 percent error rates for about ten hours.",
+  "root_cause_timestamp": "2020-09-24T14:27:00Z",
+  "category": "Infrastructure",
+  "severity": "High",
+  "logs_available": false,
+  "root_cause_in_logs": false
+}

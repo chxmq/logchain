@@ -1,0 +1,10 @@
+{
+  "incident_id": "222",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/22",
+  "root_cause": "Unannounced Azure host maintenance updated the hypervisors under many GitLab.com VMs, making storage (NFS) and monitoring hosts temporarily unavailable and causing elevated errors until the affected hosts recovered.",
+  "root_cause_timestamp": "2018-07-02T02:15:00Z",
+  "category": "Infrastructure",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

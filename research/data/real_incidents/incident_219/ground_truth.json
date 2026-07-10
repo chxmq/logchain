@@ -1,0 +1,10 @@
+{
+  "incident_id": "219",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2017-03-23_wikibase",
+  "root_cause": "A Wikibase commit that also moved unrelated magic-word code contained a bad class reference (missing namespace declaration); executing that code path produced PHP fatal errors. The magic word had no unit tests, so CI did not catch it, and affected pages returned HTTP 500 from HHVM app servers.",
+  "root_cause_timestamp": "2017-03-23T02:05:00Z",
+  "category": "Software",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

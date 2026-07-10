@@ -1,7 +1,7 @@
 {
   "incident_id": "132",
   "source": "https://www.honeycomb.io/blog/incident-review-designed-failing/",
-  "root_cause": "Another story of multiple incidents that ended up impacting [query performance](https://status",
+  "root_cause": "An SLO whose SLI never returned valid results caused the SLO service (Basset) to trigger continuous backfills of up to 60 days of cold data every minute (no cache line was ever created for it); the repeated Lambda backfills exhausted capacity needed for triggers and queries, degrading query performance and alerting reliability.",
   "root_cause_timestamp": "Unknown",
   "category": "Infrastructure",
   "severity": "Medium",

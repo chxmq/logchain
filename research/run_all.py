@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Master Script: Run All GraphRCA Experiments
+Master Script: Run All LogChain Experiments
 
 This script runs all experiments sequentially with robust error handling.
 If an experiment fails, it logs the error and continues to the next one.
@@ -39,43 +39,18 @@ EXPERIMENTS = [
     {
         "num": 1,
         "name": "Batch Inference",
-        "dir": "01_batch_inference",
+        "dir": "batch_inference",
         "script": "run_experiment.py",
         "description": "Tests batch sizes 1, 8, 16, 32 for LLM parsing performance",
         "estimated_time_min": 30,
         "requires": ["ollama", "llama3.2:3b"],
     },
-    {
-        "num": 2,
-        "name": "DAG Scalability",
-        "dir": "02_scalability",
-        "script": "run_experiment.py",
-        "description": "Measures O(n) complexity of DAG construction",
-        "estimated_time_min": 5,
-        "requires": ["backend dependencies"],
-    },
-    {
-        "num": 3,
-        "name": "Baseline Comparison",
-        "dir": "03_baseline_comparison",
-        "script": "run_experiment.py",
-        "description": "Full pipeline RCA accuracy across 20 scenarios",
-        "estimated_time_min": 120,
-        "requires": ["ollama", "llama3.2:3b"],
-    },
-    {
-        "num": 4,
-        "name": "Documentation Ablation",
-        "dir": "04_doc_ablation",
-        "script": "run_experiment.py",
-        "description": "Tests impact of documentation on RCA accuracy",
-        "estimated_time_min": 60,
-        "requires": ["ollama", "llama3.2:3b", "qwen3:32b", "real_incidents data"],
-    },
+    # Experiments 02-04 retired to experiments/archive/ (July 2026):
+    # retired — see archive/experiments/README.md for rationale.
     {
         "num": 5,
         "name": "Noise Sensitivity",
-        "dir": "05_noise_sensitivity",
+        "dir": "noise_sensitivity",
         "script": "run_experiment.py",
         "description": "Tests RAG retrieval accuracy at multiple noise levels",
         "estimated_time_min": 45,
@@ -84,7 +59,7 @@ EXPERIMENTS = [
     {
         "num": 6,
         "name": "Parser Accuracy",
-        "dir": "06_parser_accuracy",
+        "dir": "parser_accuracy",
         "script": "run_experiment.py",
         "description": "Tests LLM parsing accuracy on LogHub datasets (BGL, HDFS)",
         "estimated_time_min": 240,  # ~4 hours
@@ -93,7 +68,7 @@ EXPERIMENTS = [
     {
         "num": 7,
         "name": "Multi-Judge Validation",
-        "dir": "07_multi_judge_validation",
+        "dir": "multi_judge_validation",
         "script": "run_experiment.py",
         "script_args": ["--judge", "all"],  # Run with all judges: qwen, gpt, groq
         "description": "Cross-validates RCA accuracy using multiple LLM judges",
@@ -104,7 +79,7 @@ EXPERIMENTS = [
     {
         "num": 8,
         "name": "RAG Real-World",
-        "dir": "08_rag_real_world",
+        "dir": "rag_real_world",
         "script": "run_experiment.py",
         "script_args": ["--judge", "all"],  # Run with all judges: qwen, gpt, groq
         "description": "Compares baseline vs RAG accuracy on real-world incidents",
@@ -114,7 +89,7 @@ EXPERIMENTS = [
     {
         "num": 9,
         "name": "Latency Profiling",
-        "dir": "09_latency_profiling",
+        "dir": "latency_profiling",
         "script": "run_experiment.py",
         "description": "Measures end-to-end latency breakdown",
         "estimated_time_min": 10,
@@ -123,7 +98,7 @@ EXPERIMENTS = [
     {
         "num": 10,
         "name": "RCAEval Real-Log Evaluation",
-        "dir": "10_rcaeval",
+        "dir": "rcaeval",
         "script": "run_experiment.py",
         "description": "Service-ranking Avg@5 on RCAEval real telemetry (no LLM; "
                        "requires datasets extracted per research/data/rcaeval/README.md)",
@@ -198,7 +173,7 @@ def run_experiment(exp: Dict, results_dir: Path) -> Dict:
     log("✓ Prerequisites met")
     
     # Create experiment-specific results directory
-    exp_results_dir = results_dir / f"{exp_num:02d}_{exp['dir']}"
+    exp_results_dir = results_dir / exp["dir"]
     exp_results_dir.mkdir(parents=True, exist_ok=True)
     
     try:
@@ -331,7 +306,7 @@ def save_summary(results_dir: Path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run all GraphRCA experiments")
+    parser = argparse.ArgumentParser(description="Run all LogChain experiments")
     parser.add_argument(
         "--resume-from",
         type=int,

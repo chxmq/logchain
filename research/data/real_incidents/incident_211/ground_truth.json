@@ -1,0 +1,10 @@
+{
+  "incident_id": "211",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2021-04-27_Commons_wiki_primary_db",
+  "root_cause": "Severe InnoDB contention (long semaphore waits blocking the thread pool) on the s4 primary db1138 made Wikimedia Commons unavailable or slow from 10:28 to 11:43 and forced unscheduled read-only mode; the primary required a restart with a forced kill before service recovered.",
+  "root_cause_timestamp": "2021-04-27T10:28:00Z",
+  "category": "Database",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

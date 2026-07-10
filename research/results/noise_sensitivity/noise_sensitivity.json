@@ -1,0 +1,35 @@
+{
+  "noise_levels": {
+    "0": {
+      "accuracy": 0.1,
+      "avg_decoys_in_top5": 0.0,
+      "collection_size": 250
+    },
+    "100": {
+      "accuracy": 0.0,
+      "avg_decoys_in_top5": 4.2,
+      "collection_size": 350
+    },
+    "250": {
+      "accuracy": 0.0,
+      "avg_decoys_in_top5": 4.5,
+      "collection_size": 500
+    },
+    "500": {
+      "accuracy": 0.0,
+      "avg_decoys_in_top5": 4.8,
+      "collection_size": 750
+    },
+    "750": {
+      "accuracy": 0.0,
+      "avg_decoys_in_top5": 4.85,
+      "collection_size": 1000
+    },
+    "1000": {
+      "accuracy": 0.0,
+      "avg_decoys_in_top5": 4.9,
+      "collection_size": 1250
+    }
+  },
+  "test_count": 20
+}

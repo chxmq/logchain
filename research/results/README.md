@@ -1,12 +1,21 @@
-# Pre-computed results — v1 (LEAKAGE-ERA — superseded, kept as evidence)
+# Pre-computed results
 
-⚠ These outputs were produced on the ORIGINAL synthetic logs, which were
-later found to contain the ground-truth root causes (answer leakage; see
-the paper's leakage-quantification analysis and
-research/tools/check_log_leakage.py). The headline numbers here (e.g.
-69.7% RCA accuracy) measure leakage, not analysis, and MUST NOT be cited
-as system performance.
+Final outputs of the evaluation on the frozen 250-incident corpus
+(200 gated symptom-only synthetic + 50 real-log), July 2026 run:
+exp05 KB noise sensitivity, exp06 full-coverage BERTScore, exp07
+multi-judge RCA, exp08 zero-shot/baseline/RAG (leave-one-out retrieval,
+with per-incident distances), exp10 RCAEval real-log evaluation, exp11
+positive control (leakage inflation), exp12 cross-family control.
+Regenerate with the scripts in research/experiments/; statistics with
+research/tools/analyze_results.py.
 
-They are retained deliberately: the paper's leakage finding compares these
-v1 numbers against the honest v2 results in research/results_v2/. Do not
-delete or regenerate in place.
+exp08's groq judge was healed from an initial quota-truncated n=72 to
+n=246/250 complete triples (the remaining 4 are parser failures on
+malformed logs, not quota; noted in the analysis as pipeline failures).
+If a fresh Groq key is ever needed to close that last gap, rerun
+research/tools/orchestration/exp08_groq_heal_loop.sh, then
+analyze_results.py, then refresh this snapshot.
+
+The original leakage-era outputs live in archive/results_v1/ — they are
+the pre-repair baseline for the leakage-quantification analysis and
+must never be overwritten or regenerated.

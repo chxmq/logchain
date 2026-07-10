@@ -1,7 +1,7 @@
 {
   "incident_id": "072",
   "source": "https://allegro.tech/2015/01/allegro-cast-post-mortem.html",
-  "root_cause": "The [Allegro](https://web",
+  "root_cause": "AllegroCast, the platform subsystem responsible for asynchronous distributed task processing, failed; asynchronous features across the site stopped working, including multi-offer cart purchases, bulk offer and price-list editing, parts of the internal administration panel, and daily newsletter delivery.",
   "root_cause_timestamp": "Unknown",
   "category": "Infrastructure",
   "severity": "Medium",

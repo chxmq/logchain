@@ -1,0 +1,10 @@
+{
+  "incident_id": "226",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/637",
+  "root_cause": "Patroni initiated a failover from an unhealthy node but the failover was not clean: the demoted node remained in the load balancer while failing to restart PostgreSQL, leaving it serving errors and unable to ever become leader again.",
+  "root_cause_timestamp": "2018-12-30T13:07:08Z",
+  "category": "Database",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

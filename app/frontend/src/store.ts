@@ -156,7 +156,7 @@ export const useAppStore = create<AppState>()(
         })),
     }),
     {
-      name: "graph-rca-store",
+      name: "logchain-store",
       // Bump version whenever a breaking schema change is made to persisted state.
       // v1 → v2: analysis_id was added to AnalysisHistory entries.  Entries
       //           without it can never open a resolve panel (canFetchHistoryContext

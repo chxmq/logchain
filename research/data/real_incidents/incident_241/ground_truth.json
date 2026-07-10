@@ -1,0 +1,10 @@
+{
+  "incident_id": "241",
+  "source": "https://www.honeycomb.io/blog/investigating-kafka-tiered-storage",
+  "root_cause": "After upgrading to Confluent Platform 7.6.0, Kafka tier-partition state files accumulated metadata for ~6 million expired/deleted segments with no cleanup mechanism enabled; brokers continuously re-read these hundreds-of-megabyte .tierstate files during normal operation, generating ~54,000 unexplained IOPS and 20-minute broker startups until the tier-state cleanup setting was enabled.",
+  "root_cause_timestamp": "2024-05-19T15:04:47Z",
+  "category": "Database",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

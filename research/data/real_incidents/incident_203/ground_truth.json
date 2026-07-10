@@ -1,0 +1,10 @@
+{
+  "incident_id": "203",
+  "source": "https://keepingitclassless.net/2018/12/december-4-nre-labs-outage-post-mortem/",
+  "root_cause": "The etcd static pod's exec liveness probe (etcdctl get, 15s timeout, failure threshold 8) failed roughly every two minutes despite etcd being healthy, causing the kubelet to repeatedly kill and restart etcd and destabilize the entire control plane.",
+  "root_cause_timestamp": "2018-12-04T20:59:24Z",
+  "category": "Configuration",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

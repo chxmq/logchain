@@ -1,0 +1,32 @@
+~$ kubectl get pods -n=prod
+
+The connection to the server 1.2.3.4:6443 was refused - did you specify the right host or port?
+
+~$ kubectl get nodes
+
+NAME                       STATUS    ROLES     AGE       VERSION
+antidote-controller-4m3j   Ready     master    65d       v1.12.1
+antidote-worker-3m7f       Ready     <none>    65d       v1.12.1
+antidote-worker-3mcj       Ready     <none>    65d       v1.12.1
+antidote-worker-gt5t       Ready     <none>    3d        v1.11.3
+
+~$ kubectl get pods -n=kube-system
+
+NAME                                               READY     STATUS    RESTARTS   AGE
+coredns-78fcdf6894-8q7tg                           1/1       Running   0          3d
+coredns-78fcdf6894-wh5rc                           1/1       Running   1          3d
+etcd-antidote-controller-4m3j                      1/1       Running   183        58d
+kube-apiserver-antidote-controller-4m3j            1/1       Running   183        58d
+kube-controller-manager-antidote-controller-4m3j   1/1       Running   91         58d
+
+...truncated
+
+[mierdin@antidote-controller-zk2x ~]$ sudo docker ps -a
+CONTAINER ID        IMAGE                  COMMAND                  CREATED             STATUS                     NAMES
+ddcb1af47db5        3cab8e1b9802           "etcd --advertise-..."   52 seconds ago      Up 51 seconds              k8s_etcd_etcd-antidote-controller-zk2x_kube-system_9a8ab44e28b43ed1203b49f15201573e_1
+aa0bff115153        3cab8e1b9802           "etcd --advertise-..."   2 minutes ago       Exited (0) 51 seconds ago      k8s_etcd_etcd-antidote-controller-zk2x_kube-system_9a8ab44e28b43ed1203b49f15201573e_0
+
+2018-12-04 22:47:14.729606 I | embed: serving client requests on 127.0.0.1:2379
+2018-12-04 22:48:46.050580 N | pkg/osutil: received terminated signal, shutting down...
+
+Dec 04 20:59:24 antidote-controller-6m4d kubelet[23953]: I1204 20:59:24.234181   23953 kuberuntime_manager.go:513] Container {Name:etcd...truncated....} is dead, but RestartPolicy says that we should restart it.

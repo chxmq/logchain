@@ -1,7 +1,7 @@
 {
   "incident_id": "137",
   "source": "https://web.archive.org/web/20211124170124/https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f",
-  "root_cause": "Also [this](https://web",
+  "root_cause": "Instapaper's MySQL RDS instance, created on an older filesystem with a 2TB single-file size limit, hit that limit on its bookmarks table; INSERTs began failing with 'the table ... is full', taking the service down and requiring a multi-day export and rebuild to restore full archives.",
   "root_cause_timestamp": "Unknown",
   "category": "Database",
   "severity": "Medium",

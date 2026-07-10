@@ -1,6 +1,6 @@
 # Real-World Incidents Dataset
 
-A curated dataset of **200 real-world production incidents** from 50+ companies, used to evaluate GraphRCA's root cause analysis capabilities.
+A curated dataset of **200 real-world production incidents** from 50+ companies, used to evaluate LogChain's root cause analysis capabilities.
 
 ## Dataset Structure
 
@@ -63,4 +63,4 @@ Incidents curated from public postmortems including:
 4. **Log synthesis**: Generate logs using LLM (Llama 3.2 3B)
 5. **Quality validation**: Verify logs contain root cause evidence
 
-See the paper for full methodology details.
+See `research/tools/regenerate_symptom_logs.py` and `check_log_leakage.py` for the full methodology.

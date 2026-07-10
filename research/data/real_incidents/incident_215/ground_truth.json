@@ -1,0 +1,10 @@
+{
+  "incident_id": "215",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2020-05-05_wdqs-deploy",
+  "root_cause": "A failed deployment took all Wikidata Query Service instances down for about 5 minutes: the deployed code had removed the serialVersionUID field from Blazegraph's WKTSerializer class (breaking serialization compatibility Blazegraph depended on), compounded by an incorrectly executed deployment procedure following a failed deploy the previous day.",
+  "root_cause_timestamp": "2020-05-05T09:43:00Z",
+  "category": "Software",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

@@ -1,0 +1,10 @@
+{
+  "incident_id": "245",
+  "source": "https://community.hachyderm.io/blog/2022/12/13/global-outage-504-timeouts/",
+  "root_cause": "The root filesystem on the primary database server filled up completely; Redis could no longer persist RDB snapshots and began rejecting writes (MISCONF), which cascaded into 5xx responses and 504 timeouts across the entire service edge.",
+  "root_cause_timestamp": "2022-12-13T18:59:01Z",
+  "category": "Infrastructure",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

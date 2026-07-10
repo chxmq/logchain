@@ -1,15 +1,15 @@
-2013-07-19T00:00:00Z [WARN] payment-service: High queue depth detected in transaction processor queue_depth=45 trace_id=req-1307fa  
-2013-07-19T00:01:09Z [ERROR] database-proxy: Connection timeout to primary database timeout=10s trace_id=req-07d2ff  
-2013-07-19T00:02:31Z [CRITICAL] transaction-service: Failed to commit transaction, HTTP 503 from payment-service status_code=503 trace_id=req-1307fa  
-2013-07-19T00:02:47Z [WARN] database-proxy: Increased latency in query execution latency=300ms trace_id=req-217c29  
-2013-07-19T00:03:45Z [ERROR] payment-service: Failed to write transaction record, HTTP 400 from database-proxy status_code=400 trace_id=req-54add5  
-2013-07-19T00:03:58Z [WARN] health-check: Database health check failed error="connection refused" trace_id=req-c61f05  
-2013-07-19T00:05:01Z [ERROR] transaction-service: Transaction rollback failed, HTTP 408 from payment-service status_code=408 trace_id=req-1307fa  
-2013-07-19T00:05:09Z [CRITICAL] database-proxy: Connection refused by primary database error="connection refused" trace_id=req-c61f05  
-2013-07-19T00:05:51Z [ERROR] payment-service: Transaction processing failed, HTTP 504 from transaction-service status_code=504 trace_id=req-7b4b70  
-2013-07-19T00:06:16Z [WARN] database-proxy: High latency in query execution detected latency=450ms trace_id=req-217c29  
-2013-07-19T00:06:47Z [CRITICAL] transaction-service: Transaction commit failed, HTTP 503 from payment-service status_code=503 trace_id=req-7b4b70  
-2013-07-19T00:07:31Z [ERROR] database-proxy: Failed to execute query error="timeout" trace_id=req-822911  
-2013-07-19T00:08:01Z [WARN] health-check: Database health check failed again error="connection refused" trace_id=req-68a320  
-2013-07-19T00:09:09Z [CRITICAL] payment-service: Failed to process transaction, HTTP 500 from database-proxy status_code=500 trace_id=req-822911  
-2013-07-19T00:09:51Z [ERROR] transaction-service: Transaction failed to complete, HTTP 408 from payment-service status_code=408 trace_id=req-87c471
+2013-07-19T00:00:00Z [WARN] payment-service: High queue depth detected in transaction processor queue_depth=45 trace_id=req-3201aa  
+2013-07-19T00:01:09Z [ERROR] database-proxy: Connection timeout to primary database timeout=10s trace_id=req-d9ed95  
+2013-07-19T00:02:31Z [CRITICAL] transaction-service: Failed to commit transaction, HTTP 503 from payment-service status_code=503 trace_id=req-3201aa  
+2013-07-19T00:02:47Z [WARN] database-proxy: Increased latency in query execution latency=300ms trace_id=req-7334b9  
+2013-07-19T00:03:45Z [ERROR] payment-service: Failed to write transaction record, HTTP 400 from database-proxy status_code=400 trace_id=req-f3d57b  
+2013-07-19T00:03:58Z [WARN] health-check: Database health check failed error="connection refused" trace_id=req-993c07  
+2013-07-19T00:05:01Z [ERROR] transaction-service: Transaction rollback failed, HTTP 408 from payment-service status_code=408 trace_id=req-3201aa  
+2013-07-19T00:05:09Z [CRITICAL] database-proxy: Connection refused by primary database error="connection refused" trace_id=req-993c07  
+2013-07-19T00:05:51Z [ERROR] payment-service: Transaction processing failed, HTTP 504 from transaction-service status_code=504 trace_id=req-264626  
+2013-07-19T00:06:16Z [WARN] database-proxy: High latency in query execution detected latency=450ms trace_id=req-7334b9  
+2013-07-19T00:06:47Z [CRITICAL] transaction-service: Transaction commit failed, HTTP 503 from payment-service status_code=503 trace_id=req-264626  
+2013-07-19T00:07:31Z [ERROR] database-proxy: Failed to execute query error="timeout" trace_id=req-835838  
+2013-07-19T00:08:01Z [WARN] health-check: Database health check failed again error="connection refused" trace_id=req-fdb3ff  
+2013-07-19T00:09:09Z [CRITICAL] payment-service: Failed to process transaction, HTTP 500 from database-proxy status_code=500 trace_id=req-835838  
+2013-07-19T00:09:51Z [ERROR] transaction-service: Transaction failed to complete, HTTP 408 from payment-service status_code=408 trace_id=req-019bb9

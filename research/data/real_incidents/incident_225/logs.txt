@@ -1,0 +1,98 @@
+In Patroni01 at 10:58 1st of pg_ctl promote: 
+$ /usr/lib/postgresql/9.6/bin/pg_ctl -D /var/opt/gitlab/postgresql/data promote
+server promoting
+
+Dec  3 10:58:26 patroni-01-db-gprd postgres[43875]: [7-1] 2018-12-03 10:58:26 GMT [43875]: [6-1] LOG:  received promote request
+………… 2 files were archived ….. 
+Dec  3 10:58:29 patroni-01-db-gprd wal_e.worker.upload INFO     MSG: begin archiving a file#012        DETAIL: Uploading "pg_xlog/0000000600009CC200000082.partial" to "gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/0000000600009CC200000082.partial.lzo".#012        STRUCTURED: time=2018-12-03T10:58:29.743838-00 pid=18963 action=push-wal key=gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/0000000600009CC200000082.partial.lzo prefix=pitr-wale-v1/ seg=0000000600009CC200000082.partial state=begin
+Dec  3 10:58:30 patroni-01-db-gprd wal_e.worker.upload INFO     MSG: completed archiving to a file#012        DETAIL: Archiving to "gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/0000000600009CC200000082.partial.lzo" complete at 17256.5KiB/s.#012        STRUCTURED: time=2018-12-03T10:58:30.476858-00 pid=18963 action=push-wal key=gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/0000000600009CC200000082.partial.lzo prefix=pitr-wale-v1/ rate=17256.5 seg=0000000600009CC200000082.partial state=complete
+Dec  3 10:58:30 patroni-01-db-gprd wal_e.worker.upload INFO     MSG: begin archiving a file#012        DETAIL: Uploading "pg_xlog/00000007.history" to "gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/00000007.history.lzo".#012        STRUCTURED: time=2018-12-03T10:58:30.923670-00 pid=18971 action=push-wal key=gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/00000007.history.lzo prefix=pitr-wale-v1/ seg=00000007.history state=begin
+Dec  3 10:58:31 patroni-01-db-gprd wal_e.worker.upload INFO     MSG: completed archiving to a file#012        DETAIL: Archiving to "gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/00000007.history.lzo" complete at 0.712766KiB/s.#012        STRUCTURED: time=2018-12-03T10:58:31.300792-00 pid=18971 action=push-wal key=gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/00000007.history.lzo prefix=pitr-wale-v1/ rate=0.712766 seg=00000007.history state=complete
+.    … 
+
+The patroni reverted the change of the promotion 
+
+Dec  3 10:58:51 patroni-01-db-gprd patroni[24890]: 2018-12-03 10:58:51,506 INFO: cannot be a real master in standby cluster
+Dec  3 10:58:51 patroni-01-db-gprd patroni[24890]: 2018-12-03 10:58:51,507 INFO: closed patroni connection to the postgresql cluster
+Dec  3 10:58:51 patroni-01-db-gprd patroni[24890]: 2018-12-03 10:58:51,509 WARNING: Loop time exceeded, rescheduling immediately.
+Dec  3 10:58:51 patroni-01-db-gprd patroni[24890]: 2018-12-03 10:58:51,514 INFO: Lock owner: patroni-01-db-gprd.c.gitlab-production.internal; I am patroni-01-db-gprd.c.gitlab-production.internal
+Dec  3 10:58:51 patroni-01-db-gprd patroni[24890]: 2018-12-03 10:58:51,527 INFO: updated leader lock during starting after demotion
+Dec  3 10:58:51 patroni-01-db-gprd patroni[24890]: 2018-12-03 10:58:51,554 INFO: postmaster pid=19015
+Dec  3 10:58:51 patroni-01-db-gprd patroni[24890]: localhost:5432 - no response
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19015]: [1-1] 2018-12-03 10:58:52 GMT [19015]: [1-1] LOG:  ending log output to stderr
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19015]: [1-2] 2018-12-03 10:58:52 GMT [19015]: [2-1] HINT:  Future log output will go to log destination "syslog".
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19019]: [2-1] 2018-12-03 10:58:52 GMT [19019]: [1-1] LOG:  database system was interrupted; last known up at 2018-12-03 10:58:26 GMT
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19020]: [2-1] 2018-12-03 10:58:52 GMT [19020]: [1-1] FATAL:  the database system is starting up
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19022]: [2-1] 2018-12-03 10:58:52 GMT [19022]: [1-1] FATAL:  the database system is starting up
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19021]: [2-1] 2018-12-03 10:58:52 GMT [19021]: [1-1] FATAL:  the database system is starting up
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19023]: [2-1] 2018-12-03 10:58:52 GMT [19023]: [1-1] FATAL:  the database system is starting up
+Dec  3 10:58:52 patroni-01-db-gprd patroni[24890]: localhost:5432 - rejecting connections
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19025]: [2-1] 2018-12-03 10:58:52 GMT [19025]: [1-1] FATAL:  the database system is starting up
+Dec  3 10:58:52 patroni-01-db-gprd postgres[19026]: [2-1] 2018-12-03 10:58:52 GMT [19026]: [1-1] FATAL:  the database system is starting up
+Dec  3 10:58:52 patroni-01-db-gprd patroni[24890]: localhost:5432 - rejecting connections
+Dec  3 10:58:53 patroni-01-db-gprd postgres[19028]: [2-1] 2018-12-03 10:58:53 GMT [19028]: [1-1] FATAL:  the database system is starting up
+Dec  3 10:58:53 patroni-01-db-gprd postgres[19029]: [2-1] 2018-12-03 10:58:53 GMT [19029]: [1-1] FATAL:  the database system is starting up
+Dec  3 10:58:53 patroni-01-db-gprd postgres[19019]: [3-1] 2018-12-03 10:58:53 GMT [19019]: [2-1] LOG:  entering standby mode
+Dec  3 10:58:53 patroni-01-db-gprd postgres[19019]: [4-1] 2018-12-03 10:58:53 GMT [19019]: [3-1] LOG:  redo starts at 9CC1/DC126A80
+……
+Dec  3 10:59:00 patroni-01-db-gprd postgres[19019]: [5-1] 2018-12-03 10:59:00 GMT [19019]: [4-1] LOG:  consistent recovery state reached at 9CC2/82635188
+Dec  3 10:59:00 patroni-01-db-gprd postgres[19015]: [2-1] 2018-12-03 10:59:00 GMT [19015]: [3-1] LOG:  database system is ready to accept read only connections
+Dec  3 10:59:00 patroni-01-db-gprd postgres[19019]: [6-1] 2018-12-03 10:59:00 GMT [19019]: [5-1] LOG:  invalid record length at 9CC2/826351F8: wanted 24, got 0
+Dec  3 10:59:00 patroni-01-db-gprd postgres[19077]: [3-1] 2018-12-03 10:59:00 GMT [19077]: [1-1] FATAL:  highest timeline 6 of the primary is behind recovery timeline 7
+Dec  3 10:59:00 patroni-01-db-gprd postgres[19078]: [3-1] 2018-12-03 10:59:00 GMT [19078]: [1-1] FATAL:  highest timeline 6 of the primary is behind recovery timeline 7
+
+
+
+Then drop  the slot in postgres-06-db-gprd.c.gitlab-production.internal to avoid any inconvenience with accumulation of Wal files 
+
+gitlabhq_production=# select * from pg_replication_slots ;
+     slot_name     | plugin | slot_type | datoid | database | active | active_pid |    xmin    | catalog_xmin |  restart_lsn  | confirmed_flush_lsn
+-------------------+--------+-----------+--------+----------+--------+------------+------------+--------------+---------------+---------------------
+ patroni_repl_slot |        | physical  |        |          | f      |            | 1117091645 |              | 9CC2/82636000 |
+(1 row)
+
+gitlabhq_production=# select pg_get_replication_slots();
+                   pg_get_replication_slots
+--------------------------------------------------------------
+ (patroni_repl_slot,,physical,,f,,1117091645,,9CC2/82636000,)
+(1 row)
+
+gitlabhq_production=# select pg_drop_replication_slot('patroni_repl_slot')
+gitlabhq_production=#
+gitlabhq_production=# select * from pg_stat_replication ;
+ pid | usesysid | usename | application_name | client_addr | client_hostname | client_port | backend_start | backend_xmin | state | sent_location | write_location | flush_location | replay_location | sync
+_priority | sync_state
+-----+----------+---------+------------------+-------------+-----------------+-------------+---------------+--------------+-------+---------------+----------------+----------------+-----------------+-----
+----------+------------
+
+In  patroni-01-db-gprd then issue a 2nd pg_ctl promote to watch the patroni interaction : 
+
+$ /usr/lib/postgresql/9.6/bin/pg_ctl -D /var/opt/gitlab/postgresql/data promote
+server promoting
+
+
+Dec  3 11:04:31 patroni-01-db-gprd patroni[24890]: 2018-12-03 11:04:31,190 INFO: no action.  i am the standby leader with the lock
+Dec  3 11:04:31 patroni-01-db-gprd postgres[19019]: [7-1] 2018-12-03 11:04:31 GMT [19019]: [6-1] LOG:  received promote request
+Dec  3 11:04:32 patroni-01-db-gprd postgres[19019]: [8-1] 2018-12-03 11:04:31 GMT [19019]: [7-1] LOG:  redo done at 9CC2/826351C0
+Dec  3 11:04:32 patroni-01-db-gprd postgres[19019]: [9-1] 2018-12-03 11:04:31 GMT [19019]: [8-1] LOG:  last completed transaction was at log time 2018-12-03 10:58:25.923792+00
+Dec  3 11:04:32 patroni-01-db-gprd postgres[19019]: [10-1] 2018-12-03 11:04:32 GMT [19019]: [9-1] LOG:  selected new timeline ID: 8
+Dec  3 11:04:32 patroni-01-db-gprd postgres[19019]: [11-1] 2018-12-03 11:04:32 GMT [19019]: [10-1] LOG:  archive recovery complete
+Dec  3 11:04:32 patroni-01-db-gprd postgres[19019]: [12-1] 2018-12-03 11:04:32 GMT [19019]: [11-1] LOG:  MultiXact member wraparound protections are now enabled
+Dec  3 11:04:32 patroni-01-db-gprd postgres[19030]: [2-1] 2018-12-03 11:04:32 GMT [19030]: [1-1] LOG:  checkpoint starting: force
+Dec  3 11:04:32 patroni-01-db-gprd postgres[23626]: [3-1] 2018-12-03 11:04:32 GMT [23626]: [1-1] LOG:  autovacuum launcher started
+Dec  3 11:04:32 patroni-01-db-gprd postgres[19015]: [3-1] 2018-12-03 11:04:32 GMT [19015]: [4-1] LOG:  database system is ready to accept connections
+
+2 files were archived again: 
+Dec  3 11:04:32 patroni-01-db-gprd wal_e.worker.upload INFO     MSG: begin archiving a file#012        DETAIL: Uploading "pg_xlog/0000000700009CC200000082.partial" to "gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/0000000700009CC200000082.partial.lzo".#012        STRUCTURED: time=2018-12-03T11:04:32.683634-00 pid=23629 action=push-wal key=gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/0000000700009CC200000082.partial.lzo prefix=pitr-wale-v1/ seg=0000000700009CC200000082.partial state=begin
+Dec  3 11:04:33 patroni-01-db-gprd wal_e.worker.upload INFO     MSG: completed archiving to a file#012        DETAIL: Archiving to "gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/0000000700009CC200000082.partial.lzo" complete at 7760.77KiB/s.#012        STRUCTURED: time=2018-12-03T11:04:33.350085-00 pid=23629 action=push-wal key=gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/0000000700009CC200000082.partial.lzo prefix=pitr-wale-v1/ rate=7760.77 seg=0000000700009CC200000082.partial state=complete
+Dec  3 11:04:33 patroni-01-db-gprd wal_e.worker.upload INFO     MSG: begin archiving a file#012        DETAIL: Uploading "pg_xlog/00000008.history" to "gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/00000008.history.lzo".#012        STRUCTURED: time=2018-12-03T11:04:33.818561-00 pid=23636 action=push-wal key=gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/00000008.history.lzo prefix=pitr-wale-v1/ seg=00000008.history state=begin
+Dec  3 11:04:34 patroni-01-db-gprd wal_e.worker.upload INFO     MSG: completed archiving to a file#012        DETAIL: Archiving to "gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/00000008.history.lzo" complete at 0.670884KiB/s.#012        STRUCTURED: time=2018-12-03T11:04:34.227362-00 pid=23636 action=push-wal key=gs://gitlab-gprd-postgres-backup/pitr-wale-v1/wal_005/00000008.history.lzo prefix=pitr-wale-v1/ rate=0.670884 seg=00000008.history state=complete
+Dec  3 11:04:41 patroni-01-db-gprd patroni[24890]: 2018-12-03 11:04:41,184 INFO: Lock owner: patroni-01-db-gprd.c.gitlab-production.internal; I am patroni-01-db-gprd.c.gitlab-production.internal
+Dec  3 11:04:41 patroni-01-db-gprd postgres[19015]: [4-1] 2018-12-03 11:04:41 GMT [19015]: [5-1] LOG:  received immediate shutdown request
+……
+Dec  3 11:04:42 patroni-01-db-gprd patroni[24890]: 2018-12-03 11:04:42,164 INFO: cannot be a real master in standby cluster
+Dec  3 11:04:42 patroni-01-db-gprd patroni[24890]: 2018-12-03 11:04:42,165 INFO: closed patroni connection to the postgresql cluster
+Dec  3 11:04:42 patroni-01-db-gprd patroni[24890]: 2018-12-03 11:04:42,212 INFO: postmaster pid=23655
+Dec  3 11:04:42 patroni-01-db-gprd patroni[24890]: localhost:5432 - no response
+……
+Dec  3 11:12:06 patroni-01-db-gprd postgres[24256]: [3-1] 2018-12-03 11:12:06 GMT [24256]: [1-1] FATAL:  highest timeline 6 of the primary is behind recovery timeline 8

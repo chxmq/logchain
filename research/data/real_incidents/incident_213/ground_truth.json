@@ -1,0 +1,10 @@
+{
+  "incident_id": "213",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2021-04-06_partial_rack_codfw",
+  "root_cause": "A faulty network switch caused partial failure of one codfw rack around 17:00 UTC: eight hosts (elastic, swift ms-be, kafka-logging, memcached, thanos-fe, cp) became unreachable for about an hour until they were moved to new switch ports, reducing redundancy or capacity for the affected services.",
+  "root_cause_timestamp": "2021-04-06T17:00:00Z",
+  "category": "Network",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

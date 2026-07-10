@@ -1,5 +1,5 @@
 """
-Serverless Ollama on Modal (https://modal.com) for GraphRCA research runs.
+Serverless Ollama on Modal (https://modal.com) for LogChain research runs.
 
 Exposes a standard Ollama HTTP API backed by a 24 GB GPU, so every existing
 script (regenerate_symptom_logs.py, experiments 07/08) works unchanged by

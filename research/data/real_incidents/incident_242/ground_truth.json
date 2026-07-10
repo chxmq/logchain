@@ -1,0 +1,10 @@
+{
+  "incident_id": "242",
+  "source": "https://blog.cloudflare.com/searching-for-the-cause-of-hung-tasks-in-the-linux-kernel/",
+  "root_cause": "Kernel hung-task alerts on storage servers traced to disk-encryption I/O: dm-crypt was configured without the no_read_workqueue/no_write_workqueue flags, so encrypted I/O was queued through workqueues and XFS journal writes stalled long enough for kworker threads to exceed the hung-task threshold.",
+  "root_cause_timestamp": "2025-01-01T00:00:00Z",
+  "category": "Configuration",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

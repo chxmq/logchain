@@ -1,0 +1,30 @@
+cmd:
+  - /usr/bin/gitlab-rake
+  - db:migrate
+  delta: '0:00:29.803537'
+  end: '2020-08-03 08:00:15.215165'
+  msg: non-zero return code
+  rc: 1
+  start: '2020-08-03 07:59:45.411628'
+  stderr: |-
+    rake aborted!
+    StandardError: An error has occurred, all later migrations canceled:
+  
+    PG::QueryCanceled: ERROR:  canceling statement due to statement timeout
+    /opt/gitlab/embedded/service/gitlab-rails/db/post_migrate/20200723040950_migrate_incident_issues_to_incident_type.rb:36:in `block in up'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:90:in `block in each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `step'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/db/post_migrate/20200723040950_migrate_incident_issues_to_incident_type.rb:35:in `up'
+    /opt/gitlab/embedded/bin/bundle:23:in `load'
+    /opt/gitlab/embedded/bin/bundle:23:in `<main>'
+  
+    Caused by:
+    ActiveRecord::QueryCanceled: PG::QueryCanceled: ERROR:  canceling statement due to statement timeout
+    /opt/gitlab/embedded/service/gitlab-rails/db/post_migrate/20200723040950_migrate_incident_issues_to_incident_type.rb:36:in `block in up'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:90:in `block in each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `step'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/db/post_migrate/20200723040950_migrate_incident_issues_to_incident_type.rb:35:in `up'
+    /opt/gitlab/embedded/bin/bundle:23:in `load'
+    /opt/gitlab/embedded/bin/bundle:23:in `<main>'

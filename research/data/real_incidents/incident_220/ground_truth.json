@@ -1,0 +1,10 @@
+{
+  "incident_id": "220",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2018-07-28_eventlogging",
+  "root_cause": "EventLogging processors stopped when a user-agent-recognition regex took pathologically long on certain Kafka events; the regex kept the consuming thread busy holding the Python GIL, starving the Kafka heartbeat thread, so consumers fell out of the consumer group and processing halted.",
+  "root_cause_timestamp": "2018-07-28T15:48:00Z",
+  "category": "Software",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

@@ -1,0 +1,10 @@
+{
+  "incident_id": "221",
+  "source": "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+  "root_cause": "During an in-place Kubernetes 1.23-to-1.24 upgrade of Reddit's primary cluster, the node label node-role.kubernetes.io/master (removed upstream in 1.24) vanished; Calico route reflectors selected their nodes by that label, so route reflection silently ceased and pod networking collapsed cluster-wide, causing the ~314-minute Pi-Day outage.",
+  "root_cause_timestamp": "2023-03-14T19:00:00Z",
+  "category": "Infrastructure",
+  "severity": "Critical",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

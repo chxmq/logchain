@@ -1,17 +1,17 @@
-2023-10-15T14:25:00Z [ERROR] load-balancer: Connection timeout to backend server instance-1 trace_id=req-707bd8  
-2023-10-15T14:25:05Z [WARN] application-server: High response latency detected, average 6.7s trace_id=req-b61c54  
-2023-10-15T14:25:10Z [INFO] database-service: Query execution time exceeded threshold, duration=8.9s trace_id=req-707bd8  
-2023-10-15T14:25:15Z [ERROR] load-balancer: Connection timeout to backend server instance-2 trace_id=req-b61c54  
-2023-10-15T14:25:20Z [CRITICAL] application-server: HTTP 500 error on request, message="Internal Server Error" trace_id=req-18141f  
-2023-10-15T14:25:25Z [WARN] database-service: High queue depth detected, current=52, max=60 trace_id=req-0ed441  
-2023-10-15T14:25:30Z [ERROR] load-balancer: Health check failed for instance-1, status code 503 trace_id=req-707bd8  
-2023-10-15T14:25:35Z [WARN] application-server: Excessive retry attempts detected on request, count=3 trace_id=req-b61c54  
-2023-10-15T14:25:40Z [ERROR] database-service: Connection pool exhausted, max size reached trace_id=req-18141f  
-2023-10-15T14:25:45Z [CRITICAL] application-server: HTTP 500 error on request, message="Internal Server Error" trace_id=req-0ed441  
-2023-10-15T14:25:50Z [ERROR] load-balancer: Health check failed for instance-2, status code 503 trace_id=req-b61c54  
-2023-10-15T14:26:00Z [WARN] application-server: Slow response detected, duration=7.2s trace_id=req-707bd8  
-2023-10-15T14:26:05Z [ERROR] database-service: Query execution time exceeded threshold, duration=9.1s trace_id=req-b61c54  
-2023-10-15T14:26:10Z [CRITICAL] application-server: HTTP 503 error on request, message="Service Unavailable" trace_id=req-18141f  
-2023-10-15T14:26:15Z [WARN] load-balancer: Connection timeout to backend server instance-3 trace_id=req-0ed441  
-2023-10-15T14:26:20Z [ERROR] database-service: High queue depth detected, current=58, max=60 trace_id=req-707bd8  
-2023-10-15T14:26:25Z [CRITICAL] application-server: HTTP 503 error on request, message="Service Unavailable" trace_id=req-b61c54
+2023-10-15T14:25:00Z [ERROR] load-balancer: Connection timeout to backend server instance-1 trace_id=req-8abd2d  
+2023-10-15T14:25:05Z [WARN] application-server: High response latency detected, average 6.7s trace_id=req-5a8c5f  
+2023-10-15T14:25:10Z [INFO] database-service: Query execution time exceeded threshold, duration=8.9s trace_id=req-8abd2d  
+2023-10-15T14:25:15Z [ERROR] load-balancer: Connection timeout to backend server instance-2 trace_id=req-5a8c5f  
+2023-10-15T14:25:20Z [CRITICAL] application-server: HTTP 500 error on request, message="Internal Server Error" trace_id=req-64afc5  
+2023-10-15T14:25:25Z [WARN] database-service: High queue depth detected, current=52, max=60 trace_id=req-779c90  
+2023-10-15T14:25:30Z [ERROR] load-balancer: Health check failed for instance-1, status code 503 trace_id=req-8abd2d  
+2023-10-15T14:25:35Z [WARN] application-server: Excessive retry attempts detected on request, count=3 trace_id=req-5a8c5f  
+2023-10-15T14:25:40Z [ERROR] database-service: Connection pool exhausted, max size reached trace_id=req-64afc5  
+2023-10-15T14:25:45Z [CRITICAL] application-server: HTTP 500 error on request, message="Internal Server Error" trace_id=req-779c90  
+2023-10-15T14:25:50Z [ERROR] load-balancer: Health check failed for instance-2, status code 503 trace_id=req-5a8c5f  
+2023-10-15T14:26:00Z [WARN] application-server: Slow response detected, duration=7.2s trace_id=req-8abd2d  
+2023-10-15T14:26:05Z [ERROR] database-service: Query execution time exceeded threshold, duration=9.1s trace_id=req-5a8c5f  
+2023-10-15T14:26:10Z [CRITICAL] application-server: HTTP 503 error on request, message="Service Unavailable" trace_id=req-64afc5  
+2023-10-15T14:26:15Z [WARN] load-balancer: Connection timeout to backend server instance-3 trace_id=req-779c90  
+2023-10-15T14:26:20Z [ERROR] database-service: High queue depth detected, current=58, max=60 trace_id=req-8abd2d  
+2023-10-15T14:26:25Z [CRITICAL] application-server: HTTP 503 error on request, message="Service Unavailable" trace_id=req-5a8c5f

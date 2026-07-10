@@ -1,18 +1,18 @@
-2012-08-01T09:30:00Z [INFO] trade-executor: Starting batch processing trace_id=req-13665d
-2012-08-01T09:30:02Z [WARN] order-router: High queue depth detected, current size 2000 trace_id=req-13665d
-2012-08-01T09:30:10Z [ERROR] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-cd5b9a
-2012-08-01T09:30:15Z [CRITICAL] trade-executor: Execution failed for order 123456, status_code=500 trace_id=req-13665d
-2012-08-01T09:30:17Z [ERROR] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-cd5b9a
-2012-08-01T09:30:25Z [WARN] order-router: High queue depth detected, current size 3000 trace_id=req-e3a6e7
-2012-08-01T09:30:30Z [ERROR] trade-executor: Execution failed for order 123457, status_code=500 trace_id=req-e3a6e7
-2012-08-01T09:30:35Z [CRITICAL] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-cd5b9a
-2012-08-01T09:30:40Z [ERROR] trade-executor: Execution failed for order 123458, status_code=500 trace_id=req-a89649
-2012-08-01T09:30:45Z [WARN] order-router: High queue depth detected, current size 4000 trace_id=req-e3a6e7
-2012-08-01T09:30:50Z [ERROR] trade-executor: Execution failed for order 123459, status_code=500 trace_id=req-a89649
-2012-08-01T09:30:55Z [CRITICAL] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-cd5b9a
-2012-08-01T09:31:00Z [ERROR] trade-executor: Execution failed for order 123460, status_code=500 trace_id=req-a89649
-2012-08-01T09:31:05Z [WARN] order-router: High queue depth detected, current size 5000 trace_id=req-e3a6e7
-2012-08-01T09:31:10Z [ERROR] trade-executor: Execution failed for order 123461, status_code=500 trace_id=req-87fb0e
-2012-08-01T09:31:15Z [CRITICAL] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-cd5b9a
-2012-08-01T09:31:20Z [ERROR] trade-executor: Execution failed for order 123462, status_code=500 trace_id=req-87fb0e
-2012-08-01T09:31:25Z [WARN] order-router: High queue depth detected, current size 6000 trace_id=req-e3a6e7
+2012-08-01T09:30:00Z [INFO] trade-executor: Starting batch processing trace_id=req-bfa974
+2012-08-01T09:30:02Z [WARN] order-router: High queue depth detected, current size 2000 trace_id=req-bfa974
+2012-08-01T09:30:10Z [ERROR] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-c82469
+2012-08-01T09:30:15Z [CRITICAL] trade-executor: Execution failed for order 123456, status_code=500 trace_id=req-bfa974
+2012-08-01T09:30:17Z [ERROR] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-c82469
+2012-08-01T09:30:25Z [WARN] order-router: High queue depth detected, current size 3000 trace_id=req-c7732f
+2012-08-01T09:30:30Z [ERROR] trade-executor: Execution failed for order 123457, status_code=500 trace_id=req-c7732f
+2012-08-01T09:30:35Z [CRITICAL] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-c82469
+2012-08-01T09:30:40Z [ERROR] trade-executor: Execution failed for order 123458, status_code=500 trace_id=req-4381bc
+2012-08-01T09:30:45Z [WARN] order-router: High queue depth detected, current size 4000 trace_id=req-c7732f
+2012-08-01T09:30:50Z [ERROR] trade-executor: Execution failed for order 123459, status_code=500 trace_id=req-4381bc
+2012-08-01T09:30:55Z [CRITICAL] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-c82469
+2012-08-01T09:31:00Z [ERROR] trade-executor: Execution failed for order 123460, status_code=500 trace_id=req-4381bc
+2012-08-01T09:31:05Z [WARN] order-router: High queue depth detected, current size 5000 trace_id=req-c7732f
+2012-08-01T09:31:10Z [ERROR] trade-executor: Execution failed for order 123461, status_code=500 trace_id=req-b5ab7f
+2012-08-01T09:31:15Z [CRITICAL] market-data-gateway: Failed to fetch latest prices, retrying... trace_id=req-c82469
+2012-08-01T09:31:20Z [ERROR] trade-executor: Execution failed for order 123462, status_code=500 trace_id=req-b5ab7f
+2012-08-01T09:31:25Z [WARN] order-router: High queue depth detected, current size 6000 trace_id=req-c7732f

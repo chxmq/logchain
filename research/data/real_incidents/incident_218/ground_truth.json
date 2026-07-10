@@ -1,0 +1,10 @@
+{
+  "incident_id": "218",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/20151214-Math-and-Mathoid",
+  "root_cause": "A MathJax bug in Mathoid, combined with a bug introduced in the Math extension when switching to RESTBase, caused wiki pages containing nested TeX constructs to fail to render for logged-in users who had selected MathML rendering.",
+  "root_cause_timestamp": "2015-12-14T11:03:44Z",
+  "category": "Software",
+  "severity": "Low",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

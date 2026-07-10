@@ -1,0 +1,10 @@
+{
+  "incident_id": "236",
+  "source": "https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+  "root_cause": "Google Cloud silently enabled HTTP/3 by default on the load balancer serving Firefox telemetry; Firefox's HTTP/3 upload code performed a case-sensitive lookup for the Content-Length header while the viaduct library had lowercased all headers, and the unhandled miss made the code loop indefinitely, blocking the socket thread and rendering Firefox unresponsive for roughly two hours worldwide.",
+  "root_cause_timestamp": "2022-01-13T07:28:00Z",
+  "category": "Software",
+  "severity": "Critical",
+  "logs_available": false,
+  "root_cause_in_logs": false
+}

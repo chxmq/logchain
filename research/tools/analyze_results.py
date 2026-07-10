@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Statistical analysis for GraphRCA experiment results (exp07 + exp08).
+Statistical analysis for LogChain experiment results (exp07 + exp08).
 
-Everything the paper reports must be derivable by running this script —
+Every reported number must be derivable by running this script —
 no ad-hoc notebook math.  Produces:
 
   - per-judge metrics with bootstrap 95% confidence intervals
@@ -23,14 +23,15 @@ import statistics
 from pathlib import Path
 
 try:
-    from scipy.stats import wilcoxon, spearmanr
+    from scipy.stats import wilcoxon, spearmanr, mannwhitneyu
 except ImportError:
     raise SystemExit("scipy required: uv run --with scipy python research/tools/analyze_results.py")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-EXP07_DIR = PROJECT_ROOT / "experiments" / "07_multi_judge_validation" / "data"
-EXP08_DIR = PROJECT_ROOT / "experiments" / "08_rag_real_world" / "data"
+EXP07_DIR = PROJECT_ROOT / "experiments" / "multi_judge_validation" / "data"
+EXP08_DIR = PROJECT_ROOT / "experiments" / "rag_real_world" / "data"
 INCIDENT_DIR = PROJECT_ROOT / "data" / "real_incidents"
+LEAKAGE_JSON = Path(__file__).parent / "reports" / "leakage_scores.json"
 JUDGES = ["gpt", "groq", "qwen"]
 BOOTSTRAP_N = 10_000
 SEED = 42
@@ -56,11 +57,20 @@ def load_real_log_flags() -> dict:
     return flags
 
 
+def load_leakage_scores() -> dict:
+    """Per-incident evidence-explicitness E(i) from check_log_leakage.py --json."""
+    if not LEAKAGE_JSON.exists():
+        return {}
+    return {r["id"]: r["leakage_ratio"] for r in json.loads(LEAKAGE_JSON.read_text())}
+
+
 def analyze_exp07(report: dict, lines: list) -> None:
     real_flags = load_real_log_flags()
+    e_scores = load_leakage_scores()
     per_judge_scores: dict = {}
 
-    lines.append("## Experiment 07 — RCA accuracy (200 incidents)\n")
+    n_incidents = len(real_flags)
+    lines.append(f"## Experiment 07 — RCA accuracy ({n_incidents} incidents)\n")
     for judge in JUDGES:
         f = EXP07_DIR / f"results_{judge}.json"
         if not f.exists():
@@ -99,6 +109,9 @@ def analyze_exp07(report: dict, lines: list) -> None:
             "real_logs": {"n": len(real), "mean": round(statistics.mean(real), 4) if real else None},
             "synthetic_logs": {"n": len(synth), "mean": round(statistics.mean(synth), 4) if synth else None},
         }
+        if len(real) >= 10 and len(synth) >= 10:
+            stat, p = mannwhitneyu(real, synth, alternative="two-sided")
+            entry["strata"]["real_vs_synth_mannwhitney_p"] = float(p)
         # Stratification: parse quality
         clean = [r["avg_score"] for r in rows if r.get("parse_stats", {}).get("parse_errors", 1) == 0]
         noisy = [r["avg_score"] for r in rows if r.get("parse_stats", {}).get("parse_errors", 0) > 0]
@@ -110,14 +123,33 @@ def analyze_exp07(report: dict, lines: list) -> None:
             cats.setdefault(r.get("category", "Unknown"), []).append(r["avg_score"])
         entry["by_category"] = {c: {"n": len(v), "mean": round(statistics.mean(v), 4)} for c, v in sorted(cats.items())}
 
+        # Conditional-on-E reporting (SEAL recommendation): accuracy by
+        # evidence-explicitness tier, so aggregate numbers can't hide leakage.
+        if e_scores:
+            tiers = [("E<0.10", 0.0, 0.10), ("0.10<=E<0.20", 0.10, 0.20),
+                     ("0.20<=E<0.35", 0.20, 0.35), ("E>=0.35", 0.35, 1.01)]
+            entry["by_E_tier"] = {}
+            for name, lo, hi in tiers:
+                vals = [r["avg_score"] for r in rows
+                        if r["id"] in e_scores and lo <= e_scores[r["id"]] < hi]
+                entry["by_E_tier"][name] = {
+                    "n": len(vals),
+                    "mean": round(statistics.mean(vals), 4) if vals else None,
+                }
+
         report["exp07"][judge] = entry
         nar = entry["narrative"]
         lines.append(
             f"- **{judge}** (n={entry['n_scored']}): narrative mean {nar['mean']} "
             f"(CI95 {nar['mean_ci95']}), acc@0.7 {nar['acc@0.7']:.1%} (CI95 {nar['acc@0.7_ci95']}); "
             f"line mean {entry['line']['mean']} | real logs {entry['strata']['real_logs']['mean']} "
-            f"vs synthetic {entry['strata']['synthetic_logs']['mean']}\n"
+            f"(n={entry['strata']['real_logs']['n']}) vs synthetic {entry['strata']['synthetic_logs']['mean']} "
+            f"(n={entry['strata']['synthetic_logs']['n']})\n"
         )
+        if "by_E_tier" in entry:
+            tier_str = " | ".join(f"{k}: {v['mean']} (n={v['n']})"
+                                  for k, v in entry["by_E_tier"].items())
+            lines.append(f"  - by E tier: {tier_str}\n")
 
     # Inter-judge agreement (Spearman on shared incidents)
     pairs = [(a, b) for i, a in enumerate(JUDGES) for b in JUDGES[i + 1:]
@@ -137,7 +169,9 @@ def analyze_exp07(report: dict, lines: list) -> None:
 
 def analyze_exp08(report: dict, lines: list) -> None:
     lines.append("\n## Experiment 08 — zero-shot vs pipeline vs RAG (holdout set)\n")
-    pooled_base, pooled_rag, pooled_zero = [], [], []
+    pooled_base, pooled_rag = [], []
+    deltas_by_incident: dict = {}  # id -> [rag-base delta per judge]
+    parity_deltas_by_incident: dict = {}  # id -> [base-zero delta per judge]
     for judge in JUDGES:
         f = EXP08_DIR / f"rag_comparison_{judge}.json"
         if not f.exists():
@@ -149,7 +183,12 @@ def analyze_exp08(report: dict, lines: list) -> None:
         base = [t["baseline_score"] for t in tests]
         rag = [t["rag_score"] for t in tests]
         zero = [t["zero_shot_score"] for t in tests if t.get("zero_shot_score") is not None]
-        pooled_base += base; pooled_rag += rag; pooled_zero += zero
+        pooled_base += base; pooled_rag += rag
+        for t in tests:
+            deltas_by_incident.setdefault(t["id"], []).append(t["rag_score"] - t["baseline_score"])
+            if t.get("zero_shot_score") is not None:
+                parity_deltas_by_incident.setdefault(t["id"], []).append(
+                    t["baseline_score"] - t["zero_shot_score"])
 
         entry = {
             "n": len(tests),
@@ -168,33 +207,70 @@ def analyze_exp08(report: dict, lines: list) -> None:
         if zb and any(b != z for b, z in zb):
             stat, p = wilcoxon(base, zero)
             entry["wilcoxon_baseline_vs_zeroshot_p"] = float(p)
+            entry["parity_delta_mean"] = round(statistics.mean([b - z for b, z in zb]), 4)
+            entry["parity_delta_ci95"] = bootstrap_ci([b - z for b, z in zb])
 
         report["exp08"][judge] = entry
         lines.append(
             f"- **{judge}** (n={entry['n']}): zero {entry['zero_shot_mean']} -> base {entry['baseline_mean']} "
             f"-> RAG {entry['rag_mean']} | RAG delta {entry['rag_delta_mean']} (CI95 {entry['rag_delta_ci95']}), "
-            f"Wilcoxon p={entry.get('wilcoxon_rag_vs_baseline_p', 'n/a')}\n"
+            f"Wilcoxon p={entry.get('wilcoxon_rag_vs_baseline_p', 'n/a')} | "
+            f"base-zero delta {entry.get('parity_delta_mean', 'n/a')} "
+            f"(CI95 {entry.get('parity_delta_ci95', 'n/a')}), "
+            f"Wilcoxon p={entry.get('wilcoxon_baseline_vs_zeroshot_p', 'n/a')}\n"
         )
 
+    # PRIMARY pooled test: one delta per incident (mean across judges), so the
+    # Wilcoxon sees independent units. Pooling raw judge x incident pairs
+    # (n = incidents x judges) pseudo-replicates: three judgments of the same
+    # incident are correlated, which understates p. Kept below as "legacy".
+    if deltas_by_incident:
+        mean_deltas = [statistics.mean(v) for v in deltas_by_incident.values()]
+        if any(d != 0 for d in mean_deltas):
+            stat, p = wilcoxon(mean_deltas)
+            report["exp08"]["pooled_per_incident"] = {
+                "n_incidents": len(mean_deltas),
+                "wilcoxon_rag_vs_baseline_p": float(p),
+                "rag_delta_mean": round(statistics.mean(mean_deltas), 4),
+                "rag_delta_ci95": bootstrap_ci(mean_deltas),
+            }
+            lines.append(f"\n**Pooled per incident (primary; mean delta across judges, "
+                         f"n={len(mean_deltas)} incidents)**: Wilcoxon p={p:.4g}, "
+                         f"mean delta {statistics.mean(mean_deltas):+.4f}\n")
+    if parity_deltas_by_incident:
+        mean_pdeltas = [statistics.mean(v) for v in parity_deltas_by_incident.values()]
+        if any(d != 0 for d in mean_pdeltas):
+            stat, p = wilcoxon(mean_pdeltas)
+            report["exp08"]["pooled_parity_per_incident"] = {
+                "n_incidents": len(mean_pdeltas),
+                "wilcoxon_baseline_vs_zeroshot_p": float(p),
+                "parity_delta_mean": round(statistics.mean(mean_pdeltas), 4),
+                "parity_delta_ci95": bootstrap_ci(mean_pdeltas),
+            }
+            lines.append(f"**Pooled parity per incident (mean base-zero delta across judges, "
+                         f"n={len(mean_pdeltas)} incidents)**: Wilcoxon p={p:.4g}, "
+                         f"mean delta {statistics.mean(mean_pdeltas):+.4f} "
+                         f"(CI95 {bootstrap_ci(mean_pdeltas)})\n")
     if pooled_base and any(r != b for r, b in zip(pooled_rag, pooled_base)):
         stat, p = wilcoxon(pooled_rag, pooled_base)
-        report["exp08"]["pooled"] = {
+        report["exp08"]["pooled_per_judgment_legacy"] = {
             "n": len(pooled_base),
             "wilcoxon_rag_vs_baseline_p": float(p),
             "rag_delta_mean": round(statistics.mean([r - b for r, b in zip(pooled_rag, pooled_base)]), 4),
         }
-        lines.append(f"\n**Pooled across judges** (n={len(pooled_base)}): RAG vs baseline Wilcoxon p={p:.4g}\n")
+        lines.append(f"**Pooled per judgment (legacy; judge x incident pairs, n={len(pooled_base)})**: "
+                     f"Wilcoxon p={p:.4g}\n")
 
 
 def main():
     report = {"exp07": {}, "exp08": {}}
-    lines = ["# GraphRCA results analysis\n",
+    lines = ["# LogChain results analysis\n",
              f"(generated by analyze_results.py; bootstrap n={BOOTSTRAP_N}, seed={SEED})\n"]
     analyze_exp07(report, lines)
     analyze_exp08(report, lines)
 
-    out_json = Path(__file__).parent / "analysis_report.json"
-    out_md = Path(__file__).parent / "analysis_report.md"
+    out_json = Path(__file__).parent / "reports" / "analysis_report.json"
+    out_md = Path(__file__).parent / "reports" / "analysis_report.md"
     out_json.write_text(json.dumps(report, indent=2))
     out_md.write_text("".join(lines))
     print("".join(lines))

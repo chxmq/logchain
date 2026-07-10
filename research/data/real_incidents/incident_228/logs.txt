@@ -1,0 +1,3 @@
+Aug  7 13:59:41 patroni-06-db-gstg consul[6595]:     2019/08/07 13:59:41 [ERR] consul: "Catalog.NodeServices" RPC failed to server 10.224.4.6:8300: rpc error getting client: failed to get conn: remote error: tls: bad certificate
+Aug  7 13:59:41 patroni-06-db-gstg consul[6595]:     2019/08/07 13:59:41 [ERR] agent: failed to sync remote state: rpc error getting client: failed to get conn: remote error: tls: bad certificate
+Aug  7 13:59:41 patroni-06-db-gstg consul[6595]: consul: "Catalog.NodeServices" RPC failed to server 10.224.4.6:8300: rpc error getting client: failed to get conn: remote error: tls: bad certificate

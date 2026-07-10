@@ -1,0 +1,298 @@
+{"source": "danluu", "title": "Allegro", "url": "https://allegro.tech/2018/08/postmortem-why-allegro-went-down.html", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/74876-2/", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-circleci-ui-loading-build-triggering-issues/53208", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://web.archive.org/web/20211006135542/https://blog.cloudflare.com/todays-outage-post-mortem-82515/", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://web.archive.org/web/20211016040522/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://web.archive.org/web/20220621124002/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://web.archive.org/web/20221112015610/https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://blog.cloudflare.com/cloudflare-incident-on-january-24th-2023/", "log_bearing": true, "log_lines_total": 12, "best_block_score": 0, "via": "fulltext", "sample": "At 2023-01-24 16:55 the Access engineering team initiated the release that inadvertently began to overwrite service token metadata, causing the incident.\nAt 2023-01-24 17:05 a member of the Access engineering team noticed an unrelated issue and rolled back the release which stopped any further overwrites of service token metadata.\n2023-01-24 17:50: The first invalid service token for Cloudflare WARP was synced to our global network. \nAt 2023-01-24 18:12 an incident was declared due to the large drop in successful WARP device posture uploads.\n2023-01-24 18:19: The first invalid service token fo"}
+{"source": "danluu", "title": "Cloudflare", "url": "https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://blog.cloudflare.com/18-november-2025-outage/", "log_bearing": false}
+{"source": "danluu", "title": "Datadog", "url": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/", "log_bearing": false}
+{"source": "danluu", "title": "Enom", "url": "https://enomstatus.com/incidents/03q064h6rb7x", "log_bearing": false}
+{"source": "danluu", "title": "Etsy", "url": "https://web.archive.org/web/20211201033341/https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/", "log_bearing": false}
+{"source": "danluu", "title": "Facebook", "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/", "log_bearing": false}
+{"source": "danluu", "title": "Facebook", "url": "https://blog.thousandeyes.com/facebook-outage-deep-dive/", "log_bearing": false}
+{"source": "danluu", "title": "Firefox", "url": "https://web.archive.org/web/20250314111052/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/the-library/dns-outage-post-mortem/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/github-availability-report-august-2024/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/github-availability-report-february-2026/", "log_bearing": false}
+{"source": "danluu", "title": "GoCardless", "url": "https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incident/compute/16007", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://googleblog.blogspot.com/2014/01/todays-outage-for-several-google.html", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://web.archive.org/web/20151008061104/http://code.google.com/p/chromium/issues/detail?id=165171", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incident/compute/17007#5659118702428160", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incident/storage/19002", "log_bearing": true, "log_lines_total": 18, "best_block_score": 0, "via": "fulltext", "sample": "2019-03-12 18:40\n2019-03-12 22:50\nThe issue with Google Cloud Storage has been resolved for all affected projects as of Tuesday, 2019-03-12 23:18 US/Pacific. We will conduct an internal investigation of this issue and make appropriate improvements to our systems to help prevent or minimize future recurrence.  We will provide a more detailed analysis of this incident once we have completed our internal investigation.\nThe issue with Google Cloud Storage has been resolved for all affected projects as of Tuesday, 2019-03-12 23:18 US/Pacific. We will conduct an internal investigation of this issue "}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incident/cloud-networking/19009", "log_bearing": true, "log_lines_total": 14, "best_block_score": 0, "via": "fulltext", "sample": "2019-06-02 11:45\n2019-06-02 15:40\nThe network congestion issue affecting Google Cloud, G Suite, and YouTube is resolved for the vast majority of users, and we expect a full resolution in the near future. We will provide another status update by Sunday, 2019-06-02 17:00 US/Pacific with current details.\nThe network congestion issue affecting Google Cloud, G Suite, and YouTube is resolved for the vast majority of users, and we expect a full resolution in the near future. We will provide another status update by Sunday, 2019-06-02 17:00 US/Pacific with current details.\nWe continue to experience hi"}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7", "log_bearing": true, "log_lines_total": 12, "best_block_score": 0, "via": "fulltext", "sample": "2021-11-12 00:30\n2021-11-12 02:14\nThe issue with Google Cloud infrastructure components has been resolved for all affected products as of Friday, 2021-11-12 03:38 US/Pacific.\nWe will provide an update by Friday, 2021-11-12 04:10 US/Pacific with current details.\nWe will provide an update by Friday, 2021-11-12 03:30 US/Pacific with current details.\nWe will provide an update by Friday, 2021-11-12 03:15 US/Pacific with current details.\nDescription: We are experiencing an issue with Google Cloud infrastructure components beginning at Friday, 2021-11-12 00:36:24 PST US/Pacific.\nWe will provide an up"}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ", "log_bearing": false}
+{"source": "danluu", "title": "Heroku", "url": "https://status.heroku.com/incidents/1091", "log_bearing": false}
+{"source": "danluu", "title": "Heroku", "url": "https://blog.heroku.com/how-i-broke-git-push-heroku-main", "log_bearing": false}
+{"source": "danluu", "title": "Keepthescore", "url": "https://web.archive.org/web/20201101133510/https://keepthescore.co/blog/posts/deleting_the_production_database/", "log_bearing": false}
+{"source": "danluu", "title": "Microsoft", "url": "https://azure.microsoft.com/en-us/blog/update-on-azure-storage-service-interruption/", "log_bearing": false}
+{"source": "danluu", "title": "NPM", "url": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html", "log_bearing": false}
+{"source": "danluu", "title": "OWASA", "url": "https://web.archive.org/web/20210226170650/https://indyweek.com/news/archives/human-error-caused-owasa-fluoride-overdose-owasa-sorry/", "log_bearing": false}
+{"source": "danluu", "title": "PagerDuty", "url": "https://status.pagerduty.com/incidents/vbp7ht2647l8", "log_bearing": false}
+{"source": "danluu", "title": "Razorpay", "url": "https://web.archive.org/web/20250207075402/https://razorpay.com/blog/day-of-rds-multi-az-failover/", "log_bearing": false}
+{"source": "danluu", "title": "rust-lang", "url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem.html", "log_bearing": false}
+{"source": "danluu", "title": "rust-lang", "url": "https://blog.rust-lang.org/inside-rust/2023/07/21/crates-io-postmortem.html", "log_bearing": false}
+{"source": "danluu", "title": "Stack Overflow", "url": "https://web.archive.org/web/20201020103424/https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014", "log_bearing": false}
+{"source": "danluu", "title": "Sentry", "url": "https://blog.sentry.io/2016/06/14/security-incident-june-12-2016", "log_bearing": false}
+{"source": "danluu", "title": "TravisCI", "url": "https://www.traviscistatus.com/incidents/khzk8bg4p9sy", "log_bearing": false}
+{"source": "danluu", "title": "TravisCI", "url": "https://web.archive.org/web/20221220114914/https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/", "log_bearing": false}
+{"source": "danluu", "title": "TravisCI", "url": "https://www.traviscistatus.com/incidents/sxrh0l46czqn", "log_bearing": false}
+{"source": "danluu", "title": "TravisCI", "url": "https://www.traviscistatus.com/incidents/z2b3lz2kwcfp", "log_bearing": false}
+{"source": "danluu", "title": "Turso", "url": "https://blog.turso.tech/incident-2023-12-04-data-leak-and-loss-in-some-free-tier-databases-7cba5bc7", "log_bearing": false}
+{"source": "danluu", "title": "Valve", "url": "https://blog.thousandeyes.com/steam-outage-monitor-data-center-connectivity/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/2329B7/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/67457/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/4372T8/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/656481/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/56489/", "log_bearing": false}
+{"source": "danluu", "title": "ARPANET", "url": "https://datatracker.ietf.org/doc/html/rfc789.html", "log_bearing": false}
+{"source": "danluu", "title": "Interface Message Processor", "url": "https://en.wikipedia.org/wiki/Interface_Message_Processor", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://web.archive.org/web/20211015231917/https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/", "log_bearing": false}
+{"source": "danluu", "title": "FirstEnergy / General Electric", "url": "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.com/blog/2106-january-28th-incident-report", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incident/compute/15056#5719570367119360", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2", "log_bearing": true, "log_lines_total": 54, "best_block_score": 0, "via": "fulltext", "sample": "2022-07-19 06:33\n2022-07-20 21:20\n 2022-07-19 06:33\n 2022-07-20 21:20\nThe issue with Multiple Cloud products experiencing elevated error rates, latencies or service unavailability in europe-west2 has been resolved for all affected users as of Wednesday, 2022-07-20 21:20 US/Pacific.\nWe will provide more information by Wednesday, 2022-07-20 23:30 US/Pacific.\nWe will provide more information by Wednesday, 2022-07-20 21:30 US/Pacific.\nWe will provide more information by Wednesday, 2022-07-20 21:30 US/Pacific.\nWe will provide more information by Wednesday, 2022-07-20 19:30 US/Pacific.\nWe will provi"}
+{"source": "danluu", "title": "PythonAnywhere", "url": "https://blog.pythonanywhere.com/189/", "log_bearing": false}
+{"source": "danluu", "title": "Sun", "url": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/101925/", "log_bearing": false}
+{"source": "danluu", "title": "CCP Games", "url": "https://community.eveonline.com/news/dev-blogs/about-the-boot.ini-issue/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/the-library/downtime-last-saturday/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://blog.github.com/2018-10-30-oct21-post-incident-analysis/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/github-availability-report-october-2020/", "log_bearing": false}
+{"source": "danluu", "title": "GoCardless", "url": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incident/compute/17003#5660850647990272", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incidents/eo76pxZiDgWVz4z3kmUv", "log_bearing": false}
+{"source": "danluu", "title": "incident.io", "url": "https://incident.io/blog/one-two-skip-a-few", "log_bearing": false}
+{"source": "danluu", "title": "Knight Capital", "url": "https://dougseven.com/2014/04/17/knightmare-a-devops-cautionary-tale/", "log_bearing": false}
+{"source": "danluu", "title": "longer write-up", "url": "https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html", "log_bearing": false}
+{"source": "danluu", "title": "WebKit code repository", "url": "https://web.archive.org/web/20210306015541/https://digital.ai/catalyst-blog/subversion-sha1-collision-problem-statement-prevention-and-remediation-options", "log_bearing": false}
+{"source": "danluu", "title": "Azure", "url": "https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://web.archive.org/web/20211104160742/https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/", "log_bearing": false}
+{"source": "danluu", "title": "the 27th leap second on 2016-12-31T23:59:60Z", "url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.52", "log_bearing": false}
+{"source": "danluu", "title": "Linux", "url": "https://web.archive.org/web/20220427012208/https://lkml.org/lkml/2009/1/2/373", "log_bearing": false}
+{"source": "danluu", "title": "Linux", "url": "https://web.archive.org/web/20220320100036/https://lkml.org/lkml/2012/7/1/203", "log_bearing": false}
+{"source": "danluu", "title": "Mozilla", "url": "https://web.archive.org/web/20250303152906/https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/", "log_bearing": false}
+{"source": "danluu", "title": "posted", "url": "https://web.archive.org/web/20250408175304/https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://status.circleci.com/incidents/8rklh3qqckp1", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-delays-in-starting-workflows/53113", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/the-library/github-availability-this-week/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/github-availability-report-may-2021/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/2022-03-23-an-update-on-recent-service-disruptions/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/addressing-githubs-recent-availability-issues/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/addressing-githubs-recent-availability-issues-2/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/2021-12-01-github-availability-report-november-2021/", "log_bearing": false}
+{"source": "danluu", "title": "Heroku", "url": "https://status.heroku.com/incidents/2558", "log_bearing": false}
+{"source": "danluu", "title": "incident.io", "url": "https://incident.io/blog/database-performance", "log_bearing": true, "log_lines_total": 4, "best_block_score": 2, "via": "codeblock", "sample": "--- /tmp/sql.go\t2022-08-01 23:45:55.000000000 +0100\n+++ /opt/homebrew/Cellar/go/1.19/libexec/src/database/sql/sql.go\t2022-09-16 13:06:58.000000000 +0100\n@@ -28,6 +28,8 @@\n \t\"sync\"\n \t\"sync/atomic\"\n \t\"time\"\n+\n+\t\"go.opencensus.io/trace\"\n )\n \n var (\n@@ -1324,6 +1326,9 @@\n \t\treturn conn, nil\n \t}\n \n+\tctx, span := trace.StartSpan(ctx, \"database.sql.ConnectionPoolWait\")\n+\tdefer span.End()\n+\n \t// Out of free connections or we were asked not to use one. If we're not\n \t// allowed to open any more connections, make a request and wait.\n \tif db.maxOpen &gt; 0 &amp;&amp; db.numOpen &gt;= db.maxOpen {\n"}
+{"source": "danluu", "title": "incident.io", "url": "https://status.incident.io/incidents/01JRDFKAGE07YYDY0KZR137BX3/write-up", "log_bearing": false}
+{"source": "danluu", "title": "Allegro", "url": "https://allegro.tech/2015/01/allegro-cast-post-mortem.html", "log_bearing": false}
+{"source": "danluu", "title": "Allegro", "url": "https://web.archive.org/web/20211204232004/https://allegro.pl/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/41926/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://web.archive.org/web/20220403060108/https://status.aws.amazon.com/s3-20080720.html", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/65648/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/680342/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/680587/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/5467D2/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/11201/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/12721/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/65649/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/17908/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/061323/", "log_bearing": false}
+{"source": "danluu", "title": "Amazon", "url": "https://aws.amazon.com/message/073024/", "log_bearing": false}
+{"source": "danluu", "title": "AppNexus", "url": "https://web.archive.org/web/20250505112812/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307", "log_bearing": false}
+{"source": "danluu", "title": "AT&T", "url": "https://users.csc.calpoly.edu/~jdalbey/SWE/Papers/att_collapse.html", "log_bearing": false}
+{"source": "danluu", "title": "Atlassian", "url": "https://www.atlassian.com/engineering/post-incident-review-april-2022-outage", "log_bearing": false}
+{"source": "danluu", "title": "Basecamp", "url": "https://signalvnoise.com/posts/3729-basecamp-network-attack-postmortem", "log_bearing": false}
+{"source": "danluu", "title": "signalvnoise.com", "url": "https://signalvnoise.com/posts/3728-basecamp-was-under-network-attack-this-morning", "log_bearing": false}
+{"source": "danluu", "title": "Basecamp", "url": "https://web.archive.org/web/20220529044310/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/", "log_bearing": false}
+{"source": "danluu", "title": "signalvnoise.com", "url": "https://web.archive.org/web/20220530044506/https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/", "log_bearing": false}
+{"source": "danluu", "title": "BBC Online", "url": "https://www.bbc.co.uk/blogs/internet/entries/a37b0470-47d4-3991-82bb-a7d5b8803771", "log_bearing": false}
+{"source": "danluu", "title": "Bintray", "url": "https://web.archive.org/web/20210421222929/https://status.bintray.com/incidents/w4dfr0rpznkt", "log_bearing": false}
+{"source": "danluu", "title": "Bitly", "url": "https://blog.bitly.com/post/85260908544/more-detail", "log_bearing": false}
+{"source": "danluu", "title": "BrowserStack", "url": "https://www.browserstack.com/attack-and-downtime-on-9-November", "log_bearing": false}
+{"source": "danluu", "title": "Shellshock", "url": "https://en.wikipedia.org/wiki/Shellshock_(software_bug", "log_bearing": false}
+{"source": "danluu", "title": "Buildkite", "url": "https://building.buildkite.com/outage-post-mortem-for-august-23rd-82b619a3679b", "log_bearing": false}
+{"source": "danluu", "title": "Bungie", "url": "https://web.archive.org/web/20230504222953/https://www.bungie.net/en/News/Article/48723", "log_bearing": false}
+{"source": "danluu", "title": "CCP Games", "url": "https://community.eveonline.com/news/dev-blogs/behind-the-scenes-of-a-long-eve-online-downtime/", "log_bearing": false}
+{"source": "danluu", "title": "CCP Games", "url": "https://community.eveonline.com/news/dev-blogs/sleeping-beauty/", "log_bearing": false}
+{"source": "danluu", "title": "Chef.io", "url": "https://www.chef.io/blog/2014/07/10/supermarket-intermittent-unresponsiveness-postmortem/", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://circleci.com/blog/jan-4-2023-incident-report/", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://web.archive.org/web/20180121023549/http://circleci.com/blog/mongohq-security-incident-response/", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://discuss.circleci.com/t/postmortem-march-26-april-10-workflow-delay-incidents/30060", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://discuss.circleci.com/t/postmortem-may-21-2021-delay-in-starting-docker-jobs-machine-remote-docker-environments-blocked/40274", "log_bearing": false}
+{"source": "danluu", "title": "CircleCI", "url": "https://status.circleci.com/incidents/dcqb3fykhgvg", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://web.archive.org/web/20211029020126/https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/", "log_bearing": false}
+{"source": "danluu", "title": "Cloudflare", "url": "https://web.archive.org/web/20211006055154/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/", "log_bearing": false}
+{"source": "danluu", "title": "CrowdStrike", "url": "https://www.crowdstrike.com/falcon-content-update-remediation-and-guidance-hub/", "log_bearing": false}
+{"source": "danluu", "title": "Datadog", "url": "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/", "log_bearing": false}
+{"source": "danluu", "title": "Discord", "url": "https://status.discordapp.com/incidents/dj3l6lw926kl", "log_bearing": false}
+{"source": "danluu", "title": "Discord", "url": "https://status.discordapp.com/incidents/qk9cdgnqnhcn", "log_bearing": false}
+{"source": "danluu", "title": "Dropbox", "url": "https://blogs.dropbox.com/tech/2014/01/outage-post-mortem/", "log_bearing": false}
+{"source": "danluu", "title": "Duo", "url": "https://status.duo.com/incidents/4w07bmvnt359", "log_bearing": false}
+{"source": "danluu", "title": "Epic Games", "url": "https://web.archive.org/web/20220430011642/https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu", "log_bearing": false}
+{"source": "danluu", "title": "European Space Agency", "url": "https://en.wikipedia.org/wiki/Cluster_%28spacecraft%29?oldid=217305667", "log_bearing": false}
+{"source": "danluu", "title": "one account", "url": "https://web.archive.org/web/20120829114850/https://www.around.com/ariane.html", "log_bearing": false}
+{"source": "danluu", "title": "Elastic", "url": "https://www.elastic.co/blog/elastic-cloud-january-18-2019-incident-report", "log_bearing": false}
+{"source": "danluu", "title": "Elastic", "url": "https://www.elastic.co/blog/elastic-cloud-incident-report-feburary-4-2019", "log_bearing": true, "log_lines_total": 25, "best_block_score": 0, "via": "fulltext", "sample": "2019-02-04 02:25-02:45\n2019-02-04 02:45\n2019-02-04 02:50\n2019-02-04 02:50\n2019-02-04 02:55\n2019-02-04 03:22\n2019-02-04 03:31\n2019-02-04 04:07\n2019-02-04 04:15\n2019-02-04 04:39"}
+{"source": "danluu", "title": "ESLint", "url": "https://eslint.org/blog/2018/07/postmortem-for-malicious-package-publishes", "log_bearing": true, "log_lines_total": 9, "best_block_score": 0, "via": "fulltext", "sample": " all access tokens issued before 2018-07-12 12:30 UTC. As a result, all access tokens compromised by this attack should no longer be usable.\n2018-07-12 10:25 UTC\n2018-07-12 10:40 UTC\n2018-07-12 11:17 UTC\n2018-07-12 12:27 UTC\n2018-07-12 12:37 UTC\n2018-07-12 17:41 UTC\n2018-07-12 18:42 UTC\n: npm revoked all access tokens generated before 2018-07-12 12:30 UTC."}
+{"source": "danluu", "title": "Etsy", "url": "https://blog.etsy.com/news/2012/demystifying-site-outages/", "log_bearing": false}
+{"source": "danluu", "title": "Fastly", "url": "https://www.fastly.com/blog/summary-of-june-8-outage", "log_bearing": false}
+{"source": "danluu", "title": "Foursquare", "url": "https://web.archive.org/web/20230602082218/https://news.ycombinator.com/item?id=1769761", "log_bearing": false}
+{"source": "danluu", "title": "Gentoo", "url": "https://wiki.gentoo.org/wiki/Github/2018-06-28", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://githubengineering.com/ddos-incident-report/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/the-library/network-problems-last-friday/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/the-library/denial-of-service-attacks/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/github-availability-report-july-2024/", "log_bearing": false}
+{"source": "danluu", "title": "GitHub", "url": "https://github.blog/news-insights/company-news/github-availability-report-october-2024/", "log_bearing": false}
+{"source": "danluu", "title": "Gitlab", "url": "https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf", "log_bearing": false}
+{"source": "danluu", "title": "HN discussion", "url": "https://web.archive.org/web/20220127094354/https://news.ycombinator.com/item?id=8003601", "log_bearing": false}
+{"source": "danluu", "title": "Gitlab", "url": "https://about.gitlab.com/2017/02/10/postmortem-of-database-outage-of-january-31/", "log_bearing": false}
+{"source": "danluu", "title": "earlier report", "url": "https://about.gitlab.com/2017/02/01/gitlab-dot-com-database-incident", "log_bearing": false}
+{"source": "danluu", "title": "HN discussion", "url": "https://web.archive.org/web/20240918153505/https://news.ycombinator.com/item?id=13537052", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://gist.github.com/jomo/2bae3821acb433d0446d", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incidents/X8SNkK2BPyCrc1sveeiu", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://www.google.com/appsstatus/dashboard/incidents/k71P8nHp32hgcMSsC3mR", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incidents/mREMLwZFe3FuLLn3zfTw", "log_bearing": false}
+{"source": "danluu", "title": "Google", "url": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW", "log_bearing": true, "log_lines_total": 17, "best_block_score": 0, "via": "fulltext", "sample": "2025-06-12 10:51\n2025-06-12 18:18\nWe will provide an update by Thursday, 2025-06-12 19:45 PDT with current details.\nWe will provide an update by Thursday, 2025-06-12 22:00 PDT with current details.\nWe will provide an update by Thursday, 2025-06-12 17:45 PDT with current details.\nWe will provide an update by Thursday, 2025-06-12 17:00 PDT with current details.\nWe will provide an update by Thursday, 2025-06-12 16:00 PDT with current details.\nWe will provide an update by Thursday, 2025-06-12 15:00 PDT with current details.\nWe will provide an update by Thursday, 2025-06-12 14:30 PDT with current d"}
+{"source": "danluu", "title": "Healthcare.gov", "url": "https://web.archive.org/web/20201108122248/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong", "log_bearing": false}
+{"source": "danluu", "title": "Heroku", "url": "https://status.heroku.com/incidents/642?postmortem", "log_bearing": false}
+{"source": "danluu", "title": "Heroku", "url": "https://engineering.heroku.com/blogs/2017-02-15-filesystem-corruption-on-heroku-dynos/", "log_bearing": false}
+{"source": "danluu", "title": "Heroku", "url": "https://status.heroku.com/incidents/1042", "log_bearing": false}
+{"source": "danluu", "title": "Heroku", "url": "https://blog.heroku.com/april-2022-incident-review", "log_bearing": false}
+{"source": "danluu", "title": "Heroku", "url": "https://status.heroku.com/incidents/2451", "log_bearing": false}
+{"source": "danluu", "title": "Homebrew", "url": "https://web.archive.org/web/20210813020247/https://brew.sh/2018/08/05/security-incident-disclosure/", "log_bearing": false}
+{"source": "danluu", "title": "Honeycomb", "url": "https://www.honeycomb.io/blog/incident-resolution-september-retrospective/", "log_bearing": false}
+{"source": "danluu", "title": "Honeycomb", "url": "https://www.honeycomb.io/blog/incident-review-designed-failing/", "log_bearing": false}
+{"source": "danluu", "title": "query performance", "url": "https://status.honeycomb.io/incidents/fzw6hqjx5t4f", "log_bearing": false}
+{"source": "danluu", "title": "alerting via triggers and SLOs", "url": "https://status.honeycomb.io/incidents/jwhrxcs5zr06", "log_bearing": false}
+{"source": "danluu", "title": "Honeycomb", "url": "https://www.honeycomb.io/blog/incident-review-shepherd-cache-delays/", "log_bearing": false}
+{"source": "danluu", "title": "Honeycomb", "url": "https://www.honeycomb.io/blog/incident-review-what-comes-up-must-first-go-down/", "log_bearing": false}
+{"source": "danluu", "title": "incident.io", "url": "https://incident.io/blog/intermittent-downtime", "log_bearing": false}
+{"source": "danluu", "title": "incident.io", "url": "https://incident.io/blog/clouds-caches-and-connection-conundrums", "log_bearing": false}
+{"source": "danluu", "title": "incident.io", "url": "https://incident.io/blog/service-disruption-october-20th-2025", "log_bearing": false}
+{"source": "danluu", "title": "Instapaper", "url": "https://web.archive.org/web/20211124170124/https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f", "log_bearing": false}
+{"source": "danluu", "title": "this", "url": "https://web.archive.org/web/20240911020547/https://blog.instapaper.com/post/157027537441", "log_bearing": false}
+{"source": "danluu", "title": "Intel", "url": "https://web.archive.org/web/20241105190743/http://42gems.com/blog/?p=735", "log_bearing": false}
+{"source": "danluu", "title": "the Wikipedia article on 1994 FDIV bug", "url": "https://en.wikipedia.org/wiki/Pentium_FDIV_bug", "log_bearing": false}
+{"source": "danluu", "title": "Joyent", "url": "https://web.archive.org/web/20220528044329/https://www.joyent.com/blog/manta-postmortem-7-27-2015", "log_bearing": false}
+{"source": "danluu", "title": "Joyent", "url": "https://web.archive.org/web/20220406095752/https://www.joyent.com/blog/postmortem-for-outage-of-us-east-1-may-27-2014", "log_bearing": false}
+{"source": "danluu", "title": "Kickstarter", "url": "https://web.archive.org/web/20170728131458/https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262", "log_bearing": false}
+{"source": "danluu", "title": "Launchdarkly", "url": "https://status.launchdarkly.com/incidents/yltrp45vtxm2", "log_bearing": false}
+{"source": "danluu", "title": "Launchdarkly", "url": "https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/", "log_bearing": false}
+{"source": "danluu", "title": "Mailgun", "url": "https://status.mailgun.com/incidents/p9nxxql8g9rh", "log_bearing": false}
+{"source": "danluu", "title": "Mandrill", "url": "https://mailchimp.com/what-we-learned-from-the-recent-mandrill-outage/", "log_bearing": false}
+{"source": "danluu", "title": "Medium", "url": "https://web.archive.org/web/20160426163728/https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df", "log_bearing": false}
+{"source": "danluu", "title": "Metrist", "url": "https://web.archive.org/web/20230927050430/https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/", "log_bearing": false}
+{"source": "danluu", "title": "NASA", "url": "https://www.doneyles.com/LM/Tales.html", "log_bearing": false}
+{"source": "danluu", "title": "NASA", "url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter", "log_bearing": false}
+{"source": "danluu", "title": "[ref", "url": "https://space.stackexchange.com/a/20241", "log_bearing": true, "log_lines_total": 15, "best_block_score": 0, "via": "fulltext", "sample": "2017-02-20 17:04:27 +00:00\n2017-02-20 23:54:59 +00:00\n2017-02-21 09:19:47 +00:00\n2017-02-21 09:32:21 +00:00\n2017-02-21 09:35:48 +00:00\n2018-10-07 22:36:10 +00:00\n2018-10-09 07:48:50 +00:00\n2024-09-10 10:03:20 +00:00\n2017-02-21 10:30:19 +00:00\n2017-02-21 17:18:15 +00:00"}
+{"source": "danluu", "title": "[ref", "url": "https://spectrum.ieee.org/aerospace/robotic-exploration/why-the-mars-probe-went-off-course", "log_bearing": false}
+{"source": "danluu", "title": "NASA", "url": "https://web.archive.org/web/20161230103247/https://research.microsoft.com/en-us/um/people/mbj/Mars_Pathfinder/Authoritative_Account.html", "log_bearing": false}
+{"source": "danluu", "title": "priority inversion", "url": "https://en.wikipedia.org/wiki/Priority_inversion", "log_bearing": false}
+{"source": "danluu", "title": "Netflix", "url": "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5", "log_bearing": false}
+{"source": "danluu", "title": "Okta", "url": "https://www.okta.com/blog/2022/03/oktas-investigation-of-the-january-2022-compromise/", "log_bearing": false}
+{"source": "danluu", "title": "OpenAI", "url": "https://web.archive.org/web/20240426015133/https://openai.com/blog/march-20-chatgpt-outage", "log_bearing": false}
+{"source": "danluu", "title": "PagerDuty", "url": "https://web.archive.org/web/20211019062735/https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/", "log_bearing": false}
+{"source": "danluu", "title": "PagerDuty", "url": "https://status.pagerduty.com/incidents/70m30bh7qfmx", "log_bearing": false}
+{"source": "danluu", "title": "Parity", "url": "https://web.archive.org/web/20180830181639/https://paritytech.io/the-multi-sig-hack-a-postmortem/", "log_bearing": false}
+{"source": "danluu", "title": "this analysis", "url": "https://web.archive.org/web/20221226010429/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/", "log_bearing": false}
+{"source": "danluu", "title": "Platform.sh", "url": "https://web.archive.org/web/20201202234639/https://medium.com/@florian_7764/technical-post-mortem-of-the-august-incident-82ab4c3d6547", "log_bearing": false}
+{"source": "danluu", "title": "Reddit", "url": "https://web.archive.org/web/20221029203405/https://www.reddit.com/r/announcements/comments/4y0m56/why_reddit_was_down_on_aug_11/", "log_bearing": false}
+{"source": "danluu", "title": "Reddit", "url": "https://web.archive.org/web/20230727225235/https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/", "log_bearing": false}
+{"source": "danluu", "title": "Roblox", "url": "https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/", "log_bearing": false}
+{"source": "danluu", "title": "Salesforce", "url": "https://help.salesforce.com/apex/HTViewSolution?urlname=Root-Cause-Message-for-Disruption-of-Service-on-NA14-May-2016&language=en_US", "log_bearing": false}
+{"source": "danluu", "title": "Salesforce", "url": "https://help.salesforce.com/s/articleView?id=000396429&type=1", "log_bearing": false}
+{"source": "danluu", "title": "Sentry", "url": "https://blog.sentry.io/2015/07/23/transaction-id-wraparound-in-postgres", "log_bearing": false}
+{"source": "danluu", "title": "Shapeshift", "url": "http://web.archive.org/web/20160610080136/https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public", "log_bearing": false}
+{"source": "danluu", "title": "blog post", "url": "https://web.archive.org/web/20190811214903/http://moneyandstate.com:80/looting-of-the-fox/", "log_bearing": false}
+{"source": "danluu", "title": "Skyliner", "url": "https://web.archive.org/web/20251230063242/https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e", "log_bearing": false}
+{"source": "danluu", "title": "Slack", "url": "https://web.archive.org/web/20181208123409/https://slackhq.com/this-was-not-normal-really", "log_bearing": false}
+{"source": "danluu", "title": "Slack", "url": "https://slack.engineering/slacks-outage-on-january-4th-2021/", "log_bearing": false}
+{"source": "danluu", "title": "Slack", "url": "https://slack.engineering/slacks-incident-on-2-22-22/", "log_bearing": false}
+{"source": "danluu", "title": "Spotify", "url": "https://labs.spotify.com/2013/06/04/incident-management-at-spotify/", "log_bearing": false}
+{"source": "danluu", "title": "Square", "url": "https://web.archive.org/web/20210818034431/https://medium.com/square-corner-blog/incident-summary-2017-03-16-2f65be39297", "log_bearing": false}
+{"source": "danluu", "title": "Stackdriver", "url": "https://www.stackdriver.com/post-mortem-october-23-stackdriver-outage/", "log_bearing": false}
+{"source": "danluu", "title": "Stackdriver", "url": "https://www.stackdriver.com/", "log_bearing": false}
+{"source": "danluu", "title": "Stack Exchange", "url": "http://web.archive.org/web/20150404235419/https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015", "log_bearing": false}
+{"source": "danluu", "title": "Stack Exchange", "url": "http://web.archive.org/web/20160720200842/https://stackstatus.net/post/147710624694/outage-postmortem-july-20-2016", "log_bearing": false}
+{"source": "danluu", "title": "Stack Exchange", "url": "https://meta.stackoverflow.com/q/340960/2422776", "log_bearing": true, "log_lines_total": 53, "best_block_score": 0, "via": "fulltext", "sample": "2017-01-05 17:19:21 +00:00\n2017-01-05 17:45:33 +00:00\n2017-01-05 18:03:37 +00:00\n2017-01-05 18:22:44 +00:00\n2017-01-05 18:40:57 +00:00\n2017-01-05 18:55:39 +00:00\n2017-01-05 18:59:08 +00:00\n2017-01-05 19:08:10 +00:00\n2017-01-06 09:54:17 +00:00\n2017-01-06 10:16:11 +00:00"}
+{"source": "danluu", "title": "Stack Exchange", "url": "http://web.archive.org/web/20170130231315/https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017", "log_bearing": false}
+{"source": "danluu", "title": "Strava", "url": "https://engineering.strava.com/the-upload-outage-of-july-29-2014/", "log_bearing": false}
+{"source": "danluu", "title": "Stripe", "url": "https://support.stripe.com/questions/outage-postmortem-2015-10-08-utc", "log_bearing": false}
+{"source": "danluu", "title": "Sweden", "url": "https://www.pri.org/stories/2012-02-23/new-clues-emerge-centuries-old-swedish-shipwreck", "log_bearing": false}
+{"source": "danluu", "title": "Tarsnap", "url": "https://mail.tarsnap.com/tarsnap-announce/msg00035.html", "log_bearing": true, "log_lines_total": 10, "best_block_score": 10, "via": "codeblock", "sample": "At approximately 2016-07-24 10:15:19 UTC, the Tarsnap service went offline\ndue to a sequence of events culminating in a filesystem becoming full.  All\nTarsnap customer data remained safely stored for the duration, but archives\nwhich were in the process of being created at that time would have failed\n(\"too many network failures\") and no further archives could be created or\nretrieved until the service came back online 85 minutes later at approximately\n2016-07-24 11:40:40 UTC.\n\nWhile Tarsnap does not have any formal SLA, I have a (rather ill-defined)\npolicy of issuing credits to Tarsnap users aff"}
+{"source": "danluu", "title": "Telstra", "url": "https://web.archive.org/web/20170202055452/https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2", "log_bearing": false}
+{"source": "danluu", "title": "trivago", "url": "https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/", "log_bearing": false}
+{"source": "danluu", "title": "Twilio", "url": "https://www.twilio.com/blog/2013/07/billing-incident-post-mortem-breakdown-analysis-and-root-cause.html", "log_bearing": false}
+{"source": "danluu", "title": "Twilio", "url": "https://status.twilio.com/incidents/wdrlk4qps0z1", "log_bearing": false}
+{"source": "danluu", "title": "Valve", "url": "https://github.com/valvesoftware/steam-for-linux/issues/3671", "log_bearing": false}
+{"source": "danluu", "title": "Xubuntu", "url": "https://lists.ubuntu.com/archives/xubuntu-users/2025-November/012210.html", "log_bearing": false}
+{"source": "danluu", "title": "Yeller", "url": "https://web.archive.org/web/20201018145502/http://yellerapp.com/posts/2014-08-04-postmortem1.html", "log_bearing": false}
+{"source": "danluu", "title": "Zerodha", "url": "https://zerodha.com/marketintel/bulletin/229363/post-mortem-of-technical-issue-august-29-2019", "log_bearing": false}
+{"source": "danluu", "title": "Zerodha", "url": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018", "log_bearing": false}
+{"source": "danluu", "title": "AWS Post-Event Summaries", "url": "https://aws.amazon.com/premiumsupport/technology/pes/", "log_bearing": false}
+{"source": "danluu", "title": "Availability Digest website", "url": "https://web.archive.org/web/20190914025003/http://www.availabilitydigest.com:80/articles.htm", "log_bearing": false}
+{"source": "danluu", "title": "Postmortems community", "url": "https://web.archive.org/web/20230329091806/https://postmortems.info/", "log_bearing": false}
+{"source": "danluu", "title": "John Daily's list of postmortems (in json)", "url": "https://github.com/macintux/Service-postmortems", "log_bearing": false}
+{"source": "danluu", "title": "Jeff Hammerbacher's list of postmortems", "url": "https://www.quora.com/Jeff-Hammerbacher/Post-mortems", "log_bearing": false}
+{"source": "danluu", "title": "NASA lessons learned database", "url": "https://llis.nasa.gov/", "log_bearing": false}
+{"source": "danluu", "title": "Tim Freeman's list of postmortems", "url": "https://pinboard.in/u:peakscale/t:postmortem/", "log_bearing": false}
+{"source": "danluu", "title": "Wikimedia's postmortems", "url": "https://wikitech.wikimedia.org/wiki/Incident_documentation", "log_bearing": false}
+{"source": "danluu", "title": "Autopsy.io's list of Startup failures", "url": "https://web.archive.org/web/20190101075846/http://autopsy.io/", "log_bearing": false}
+{"source": "danluu", "title": "SRE Weekly", "url": "https://sreweekly.com", "log_bearing": false}
+{"source": "danluu", "title": "Lorin Hochstein's list of major incidents", "url": "https://github.com/lorin/major-incidents", "log_bearing": false}
+{"source": "danluu", "title": "Awesome Tech Postmortems", "url": "https://github.com/snakescott/awesome-tech-postmortems", "log_bearing": false}
+{"source": "danluu", "title": "Nat Welch's parsed postmortems", "url": "https://github.com/icco/postmortems", "log_bearing": false}
+{"source": "danluu", "title": "Postmortem Templates", "url": "https://github.com/dastergon/postmortem-templates", "log_bearing": false}
+{"source": "danluu", "title": "John Allspaw on Resilience Engineering", "url": "https://www.kitchensoap.com/2011/04/07/resilience-engineering-part-i/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "You Broke Reddit: The Pi-Day Outage - Reddit - blog post 2023", "url": "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "How a couple of characters brought down our site - Skyscanner - blog post 2021", "url": "https://medium.com/@SkyscannerEng/how-a-couple-of-characters-brought-down-our-site-356ccaf1fbc3", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Why we switched from fluent-bit to Fluentd in 2 hours - PrometheusKube - blog post 2020", "url": "https://prometheuskube.com/why-we-switched-from-fluent-bit-to-fluentd-in-2-hours", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Make your services faster by removing CPU limits - Buffer - blog post 2020", "url": "https://erickhun.com/posts/kubernetes-faster-services-no-cpu-limits/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "The case of the missing packet: An EKS migration tale - MindTickle - blog post 2020", "url": "https://yashmehrotra.com/post/2020-03-16-case-of-missing-packet/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Kubernetes Networking Problems Due to the Conntrack - loveholidays - blog post 2020", "url": "https://deploy.live/blog/kubernetes-networking-problems-due-to-the-conntrack/", "log_bearing": true, "log_lines_total": 8, "best_block_score": 2, "via": "codeblock", "sample": "# Daemon-set which will run on node-startup on node matching on nodekey: nodevalue.\n# Sleep is a hacky way to prevent DaemonSet termination.\napiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: sysctl-conntrack\nspec:\n  template:\n    spec:\n      nodeSelector:\n        nodekey: nodevalue\n      containers:\n      - name: sysctl-buddy\n        image: marketplace.gcr.io/google/centos7\n        securityContext:\n          privileged: true\n        command: [\"/bin/sh\"]\n        args:\n          - -c\n          - sysctl -w net.netfilter.nf_conntrack_max=262144 && sleep 31536000000\n"}
+{"source": "k8s-failure-stories", "title": "DNS issues in Kubernetes. Public postmortem #1 - Preply - blog post 2020", "url": "https://medium.com/preply-engineering/dns-postmortem-e169efd45afd", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "CPU limits and aggressive throttling in Kubernetes - Omio - blog post 2020", "url": "https://medium.com/omio-engineering/cpu-limits-and-aggressive-throttling-in-kubernetes-c5b20bd8a718", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "When GKE ran out of IP addresses - loveholidays - blog post 2020", "url": "https://deploy.live/blog/when-gke-ran-out-of-ip-addresses/", "log_bearing": true, "log_lines_total": 12, "best_block_score": 4, "via": "codeblock", "sample": "# Check autoscaler status\nkubectl describe -n kube-system configmap cluster-autoscaler-status\n\n# Check maximum pods configuration for the node\nkubectl get node NODE-NAME -ojson | jq .status.allocatable.pods"}
+{"source": "k8s-failure-stories", "title": "Intermittent delays in Kubernetes - MindTickle - blog post 2019", "url": "https://medium.com/techmindtickle/intermittent-delays-in-kubernetes-e9de8239e2fa", "log_bearing": true, "log_lines_total": 45, "best_block_score": 0, "via": "fulltext", "sample": "18:09:09.252168 IP tcpdump-1565114940-8h4g5.36319 > kube-dns.kube-system.svc.cluster.local.domain: 10118+ AAAA? sample-svc.prod.svc.cluster.local.prod.svc.cluster.local. (84)\n18:09:09.252433 IP tcpdump-1565114940-8h4g5.36319 > kube-dns.kube-system.svc.cluster.local.domain: 32141+ A? sample-svc.prod.svc.cluster.local.prod.svc.cluster.local. (84)\n18:09:09.277656 IP kube-dns.kube-system.svc.cluster.local.domain > tcpdump-1565114940-8h4g5.36319: 10118 NXDomain*- 0/1/0 (177)\n18:09:09.277731 IP tcpdump-1565114940-8h4g5.36319 > kube-dns.kube-system.svc.cluster.local.domain: 64566+ AAAA? sample-svc.pr"}
+{"source": "k8s-failure-stories", "title": "How we failed to integrate Istio into our platform - Exponea - blog post 2019", "url": "https://medium.com/@jakubkulich/sailing-with-the-istio-through-the-shallow-water-8ae81668381e", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Kubernetes made my latency 10x higher - Adevinta - blog post 2019", "url": "https://srvaroa.github.io/kubernetes/migration/latency/dns/java/aws/microservices/2019/10/22/kubernetes-added-a-0-to-my-latency.html", "log_bearing": true, "log_lines_total": 4, "best_block_score": 2, "via": "codeblock", "sample": "/ # curl http://169.254.169.254/latest/meta-data/iam/security-credentials/arn:aws:iam::<account_id>:role/some_role`\n{\n    \"Code\" : \"Success\",\n    \"LastUpdated\" : \"2012-04-26T16:39:16Z\",\n    \"Type\" : \"AWS-HMAC\",\n    \"AccessKeyId\" : \"ASIAIOSFODNN7EXAMPLE\",\n    \"SecretAccessKey\" : \"wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\",\n    \"Token\" : \"token\",\n    \"Expiration\" : \"2017-05-17T15:09:54Z\"\n}\n"}
+{"source": "k8s-failure-stories", "title": "A Kubernetes failure story (dex) - anonymous Fullstaq client - Dutch kubernetes meetup slides 2019-06", "url": "https://pieterlange.github.io/failure-stories/2019-06.dex.html", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "How A Cryptocurrency Miner Made Its Way onto Our Internal Kubernetes Clusters - JW Player - Medium post March 2019", "url": "https://medium.com/jw-player-engineering/how-a-cryptocurrency-miner-made-its-way-onto-our-internal-kubernetes-clusters-9b09c4704205", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "A Kubernetes crime story - Prezi - blog post 2019", "url": "https://engineering.prezi.com/https-engineering-prezi-com-a-kubernetes-crime-story-2e8d75a77630", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "How a simple admission webhook lead to a cluster outage - Jetstack - blog post 2019", "url": "https://blog.jetstack.io/blog/gke-webhook-outage", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Post Mortem: Kubernetes Node OOM - Blue Matador - blog post 2019", "url": "https://www.bluematador.com/blog/post-mortem-kubernetes-node-oom", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Kubernetes\u2019 dirty endpoint secret and Ingress - Ravelin - blog post 2019", "url": "https://philpearl.github.io/post/k8s_ingress/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "How a Production Outage Was Caused Using Kubernetes Pod Priorities - Grafana Labs 2019", "url": "https://grafana.com/blog/2019/07/24/how-a-production-outage-was-caused-using-kubernetes-pod-priorities/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Build Errors of Continuous Delivery Platform - Zalando - postmortem 2019", "url": "https://github.com/zalando-incubator/kubernetes-on-aws/blob/dev/docs/postmortems/jun-2019-kubelet-qps.md", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Misunderstanding the behaviour of one templating line - Skyscanner - blog post 2019", "url": "https://medium.com/@SkyscannerEng/misunderstanding-the-behaviour-of-one-templating-line-and-the-pain-it-caused-our-k8s-clusters-a420f30a99f1", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "All pods scheduled to same failing host - Moonlight - postmortem 2019", "url": "https://updates.moonlightwork.com/outage-post-mortem-87370", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "The shipwreck of GKE Cluster Upgrade - loveholidays - blog post 2019", "url": "https://deploy.live/blog/the-shipwreck-of-gke-cluster-upgrade/", "log_bearing": true, "log_lines_total": 14, "best_block_score": 2, "via": "codeblock", "sample": "# Individually\ngcloud compute instance-groups managed delete-instances $YOUR_MIG_NAME --instances=INSTANCE_1 --project $YOUR_PROJECT_NAME --zone YOUR_MIG_ZONE\n\n# In groups\ngcloud compute instance-groups managed delete-instances $YOUR_MIG_NAME --instances=INSTANCE_1,INSTANCE_2,INSTANCE_3 --project $YOUR_PROJECT_NAME --zone YOUR_MIG_ZONE"}
+{"source": "k8s-failure-stories", "title": "Breaking Kubernetes: How We Broke and Fixed our K8s Cluster - Civis Analytics - blog post 2019", "url": "https://medium.com/civis-analytics/https-medium-com-civis-analytics-breaking-kubernetes-how-we-broke-and-fixed-our-k8s-cluster-adfa6fbade61", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Total DNS outage in Kubernetes cluster - Zalando - postmortem 2019", "url": "https://github.com/zalando-incubator/kubernetes-on-aws/blob/dev/docs/postmortems/jan-2019-dns-outage.md", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Maximize learnings from a Kubernetes cluster failure - NU.nl - blog post 2019", "url": "https://www.tibobeijen.nl/2019/02/01/learning-from-kubernetes-cluster-failure/", "log_bearing": true, "log_lines_total": 4, "best_block_score": 1, "via": "codeblock", "sample": "$: kubectl get nodes\nNAME                                          STATUS     ROLES     AGE       VERSION\nip-10-150-34-78.eu-west-1.compute.internal    Ready      master    43d       v1.10.6\nip-10-150-35-189.eu-west-1.compute.internal   Ready      node      2h        v1.10.6\nip-10-150-36-156.eu-west-1.compute.internal   Ready      node      2h        v1.10.6\nip-10-150-37-179.eu-west-1.compute.internal   NotReady   node      2h        v1.10.6\nip-10-150-37-37.eu-west-1.compute.internal    Ready      master    43d       v1.10.6\nip-10-150-38-190.eu-west-1.compute.internal   Ready      node      4h"}
+{"source": "k8s-failure-stories", "title": "Kubernetes Load Balancer Configuration - Beware when draining nodes - DevOps Hof - blog post 2019", "url": "https://www.devops-hof.de/kubernetes-load-balancer-konfiguration-beware-when-draining-nodes/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "On Infrastructure at Scale: A Cascading Failure of Distributed Systems - Target - Medium post January 2019", "url": "https://medium.com/@daniel.p.woods/on-infrastructure-at-scale-a-cascading-failure-of-distributed-systems-7cff2a3cd2df", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Outages? Downtime? - Veracode - blog post 2018", "url": "https://sethmccombs.github.io/work/2018/12/03/Outages.html", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "NRE Labs Outage Post-Mortem - NRE Labs - blog post 2018", "url": "https://keepingitclassless.net/2018/12/december-4-nre-labs-outage-post-mortem/", "log_bearing": true, "log_lines_total": 12, "best_block_score": 2, "via": "codeblock", "sample": "2018-12-04 22:47:14.729606 I | embed: serving client requests on 127.0.0.1:2379\n2018-12-04 22:48:46.050580 N | pkg/osutil: received terminated signal, shutting down..."}
+{"source": "k8s-failure-stories", "title": "A Perfect DNS Storm - Toyota Connected - blog post 2018", "url": "https://www.adammargherio.com/a-perfect-dns-storm/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Kubernetes and the Menace ELB, the tale of an outage - Turnitin - blog post 2018", "url": "https://itnext.io/kubernetes-and-the-menace-elb-the-tale-of-an-outage-c00bef678fc0", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "AirMap Platform Service Outage - AirMap - incident report 2018", "url": "https://www.airmap.com/incident-180719/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Experiences with running PostgreSQL on Kubernetes - Gravitational - blog post 2018", "url": "https://gravitational.com/blog/running-postgresql-on-kubernetes/", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Major Outage: Current account payments may fail - Monzo - Monzo Community post 2017", "url": "https://community.monzo.com/t/resolved-current-account-payments-may-fail-major-outage-27-10-2017/26296/95", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Search and Reporting Outage - Universe - incident report 2017", "url": "http://status.universe.com/incidents/115n3vxqwzcf", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Our First Kubernetes Outage - Saltside - blog post 2017", "url": "https://engineering.saltside.se/our-first-kubernetes-outage-c6b9249cfd3a", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "Our Failure Migrating to Kubernetes - Saltside - blog post 2017", "url": "https://engineering.saltside.se/our-failure-migrating-to-kubernetes-25c28e6dd604", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "SaleMove US System Issue - SaleMove - incident report 2017", "url": "https://status.salemove.com/incidents/xf6cr710yrzn", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "see the blog post", "url": "https://srcco.de/posts/kubernetes-failure-stories.html", "log_bearing": false}
+{"source": "k8s-failure-stories", "title": "share a link to your failure story by opening a Pull Request!", "url": "https://codeberg.org/hjacobs/kubernetes-failure-stories/_edit/main/README.md", "log_bearing": false}

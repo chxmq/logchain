@@ -1,0 +1,7 @@
+{
+  "time": "2026-04-03T22:16:07.944910324Z",
+  "level": "ERROR",
+  "msg": "failed to set post cache item",
+  "uri": "at://did:plc:mhvcx2z27zq2jtb3i7f5beb7/app.bsky.feed.post/3mim4uloar22m",
+  "error": "dial tcp 127.32.0.1:0->127.0.0.1:11211: bind: address already in use"
+}

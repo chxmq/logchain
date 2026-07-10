@@ -1,0 +1,4 @@
+# CircleCI: jobs stuck from non-backwards-compatible schema change (2021-11-08)
+Root Cause: A database schema change rolled out to the PostgreSQL database behind CircleCI's job-distribution service was not backwards compatible: new work used the new data type while in-flight work used the old one, failing the distributor's strict schema validation; the immediate rollback then made rows written in the interim unreadable, so customer jobs stayed stuck in a not-running state from 18:50 to 19:43 UTC until a manually deployed build ignored the problematic field.
+Summary: Schema change (new data type) deployed to the job-distribution PostgreSQL -> strict validation failed on mixed old/new rows -> rollback made interim writes unreadable -> continued distribution failures. Mitigated by a hotfix build that ignored the field. All executors affected ~53 minutes.
+Source: https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890

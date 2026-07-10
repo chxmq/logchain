@@ -1,18 +1,18 @@
-2021-10-04T15:00:00Z [WARN] edge-server: HTTP 503 Service Unavailable for endpoint /api/v1/messages trace_id=req-ae76ad  
-2021-10-04T15:00:05Z [ERROR] message-router: Failed to connect to upstream service, retrying... attempt=1 trace_id=req-ae76ad  
-2021-10-04T15:00:15Z [CRITICAL] message-router: Maximum retries reached for upstream connection trace_id=req-ae76ad  
-2021-10-04T15:00:25Z [WARN] edge-server: High queue depth detected, current=300 threshold=250 trace_id=req-ec814d  
-2021-10-04T15:00:55Z [ERROR] media-storage: Read timeout on request to /uploads/trace_id=req-ec814d  
-2021-10-04T15:01:00Z [CRITICAL] edge-server: Connection refused from upstream service, marking as unhealthy trace_id=req-ec814d  
-2021-10-04T15:01:05Z [WARN] health-checker: Unhealthy status reported for message-router, triggering failover... trace_id=req-95cb2a  
-2021-10-04T15:01:15Z [ERROR] media-storage: Failed to write file, retrying... attempt=1 trace_id=req-ae76ad  
-2021-10-04T15:01:25Z [CRITICAL] edge-server: Latency spike detected, current=8s threshold=2s trace_id=req-ec814d  
-2021-10-04T15:01:35Z [ERROR] message-router: Failed to connect to backup upstream service, retrying... attempt=1 trace_id=req-ae76ad  
-2021-10-04T15:01:45Z [CRITICAL] edge-server: Health check failed for multiple services, escalating issue trace_id=req-95cb2a  
-2021-10-04T15:01:55Z [ERROR] media-storage: Maximum retries reached for write operation trace_id=req-ae76ad  
-2021-10-04T15:02:05Z [WARN] edge-server: Increased error rate detected, current=60% threshold=30% trace_id=req-ec814d  
-2021-10-04T15:02:15Z [ERROR] message-router: Failed to connect to all upstream services trace_id=req-ec814d  
-2021-10-04T15:02:25Z [CRITICAL] edge-server: Service outage detected, initiating failover for critical components trace_id=req-b1f6c1  
-2021-10-04T15:02:35Z [ERROR] media-storage: Connection refused on all retry attempts trace_id=req-ec814d  
-2021-10-04T15:02:55Z [WARN] health-checker: Persistent unhealthy status for message-router, failover complete trace_id=req-95cb2a  
-2021-10-04T15:03:05Z [CRITICAL] edge-server: Latency remains elevated despite failover, re-evaluating strategy trace_id=req-b1f6c1
+2021-10-04T15:00:00Z [WARN] edge-server: HTTP 503 Service Unavailable for endpoint /api/v1/messages trace_id=req-42490a  
+2021-10-04T15:00:05Z [ERROR] message-router: Failed to connect to upstream service, retrying... attempt=1 trace_id=req-42490a  
+2021-10-04T15:00:15Z [CRITICAL] message-router: Maximum retries reached for upstream connection trace_id=req-42490a  
+2021-10-04T15:00:25Z [WARN] edge-server: High queue depth detected, current=300 threshold=250 trace_id=req-b6b55b  
+2021-10-04T15:00:55Z [ERROR] media-storage: Read timeout on request to /uploads/trace_id=req-b6b55b  
+2021-10-04T15:01:00Z [CRITICAL] edge-server: Connection refused from upstream service, marking as unhealthy trace_id=req-b6b55b  
+2021-10-04T15:01:05Z [WARN] health-checker: Unhealthy status reported for message-router, triggering failover... trace_id=req-f0a4d1  
+2021-10-04T15:01:15Z [ERROR] media-storage: Failed to write file, retrying... attempt=1 trace_id=req-42490a  
+2021-10-04T15:01:25Z [CRITICAL] edge-server: Latency spike detected, current=8s threshold=2s trace_id=req-b6b55b  
+2021-10-04T15:01:35Z [ERROR] message-router: Failed to connect to backup upstream service, retrying... attempt=1 trace_id=req-42490a  
+2021-10-04T15:01:45Z [CRITICAL] edge-server: Health check failed for multiple services, escalating issue trace_id=req-f0a4d1  
+2021-10-04T15:01:55Z [ERROR] media-storage: Maximum retries reached for write operation trace_id=req-42490a  
+2021-10-04T15:02:05Z [WARN] edge-server: Increased error rate detected, current=60% threshold=30% trace_id=req-b6b55b  
+2021-10-04T15:02:15Z [ERROR] message-router: Failed to connect to all upstream services trace_id=req-b6b55b  
+2021-10-04T15:02:25Z [CRITICAL] edge-server: Service outage detected, initiating failover for critical components trace_id=req-24c770  
+2021-10-04T15:02:35Z [ERROR] media-storage: Connection refused on all retry attempts trace_id=req-b6b55b  
+2021-10-04T15:02:55Z [WARN] health-checker: Persistent unhealthy status for message-router, failover complete trace_id=req-f0a4d1  
+2021-10-04T15:03:05Z [CRITICAL] edge-server: Latency remains elevated despite failover, re-evaluating strategy trace_id=req-24c770

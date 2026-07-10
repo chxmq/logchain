@@ -1,15 +1,15 @@
-2023-09-20T14:48:00Z [ERROR] auth-service: Failed to authenticate user with ID 12345 status_code=403 trace_id=req-69741d  
-2023-09-20T14:48:01Z [WARN] web-gateway: High latency detected for request from IP 192.168.1.1 duration=1500ms trace_id=req-7a6283  
-2023-09-20T14:48:02Z [ERROR] auth-service: Failed to authenticate user with ID 67890 status_code=403 trace_id=req-f978b3  
-2023-09-20T14:48:05Z [WARN] web-gateway: Timeout while waiting for response from auth-service duration=5000ms trace_id=req-69741d  
-2023-09-20T14:48:07Z [CRITICAL] api-server: Failed to process request due to timeout status_code=504 trace_id=req-7a6283  
-2023-09-20T14:48:10Z [ERROR] auth-service: Failed to authenticate user with ID 112233 status_code=403 trace_id=req-f978b3  
-2023-09-20T14:48:15Z [WARN] web-gateway: Multiple timeouts detected from IP 192.168.1.1 count=5 duration=7000ms trace_id=req-3dbbd7  
-2023-09-20T14:48:20Z [ERROR] auth-service: Failed to authenticate user with ID 445566 status_code=403 trace_id=req-69741d  
-2023-09-20T14:48:25Z [CRITICAL] api-server: System overload detected due to failed requests queue_depth=100 trace_id=req-7a6283  
-2023-09-20T14:48:30Z [ERROR] auth-service: Failed to authenticate user with ID 778899 status_code=403 trace_id=req-f978b3  
-2023-09-20T14:48:35Z [WARN] web-gateway: High latency detected for request from IP 192.168.1.2 duration=1500ms trace_id=req-3dbbd7  
-2023-09-20T14:48:40Z [ERROR] auth-service: Failed to authenticate user with ID 13579 status_code=403 trace_id=req-69741d  
-2023-09-20T14:48:45Z [CRITICAL] api-server: Failed to process request due to timeout status_code=504 trace_id=req-7a6283  
-2023-09-20T14:48:50Z [ERROR] auth-service: Failed to authenticate user with ID 24680 status_code=403 trace_id=req-f978b3  
-2023-09-20T14:48:55Z [WARN] web-gateway: Multiple timeouts detected from IP 192.168.1.2 count=5 duration=7000ms trace_id=req-3dbbd7
+2023-09-20T14:48:00Z [ERROR] auth-service: Failed to authenticate user with ID 12345 status_code=403 trace_id=req-1e89c9  
+2023-09-20T14:48:01Z [WARN] web-gateway: High latency detected for request from IP 192.168.1.1 duration=1500ms trace_id=req-754ceb  
+2023-09-20T14:48:02Z [ERROR] auth-service: Failed to authenticate user with ID 67890 status_code=403 trace_id=req-a1c8db  
+2023-09-20T14:48:05Z [WARN] web-gateway: Timeout while waiting for response from auth-service duration=5000ms trace_id=req-1e89c9  
+2023-09-20T14:48:07Z [CRITICAL] api-server: Failed to process request due to timeout status_code=504 trace_id=req-754ceb  
+2023-09-20T14:48:10Z [ERROR] auth-service: Failed to authenticate user with ID 112233 status_code=403 trace_id=req-a1c8db  
+2023-09-20T14:48:15Z [WARN] web-gateway: Multiple timeouts detected from IP 192.168.1.1 count=5 duration=7000ms trace_id=req-e76477  
+2023-09-20T14:48:20Z [ERROR] auth-service: Failed to authenticate user with ID 445566 status_code=403 trace_id=req-1e89c9  
+2023-09-20T14:48:25Z [CRITICAL] api-server: System overload detected due to failed requests queue_depth=100 trace_id=req-754ceb  
+2023-09-20T14:48:30Z [ERROR] auth-service: Failed to authenticate user with ID 778899 status_code=403 trace_id=req-a1c8db  
+2023-09-20T14:48:35Z [WARN] web-gateway: High latency detected for request from IP 192.168.1.2 duration=1500ms trace_id=req-e76477  
+2023-09-20T14:48:40Z [ERROR] auth-service: Failed to authenticate user with ID 13579 status_code=403 trace_id=req-1e89c9  
+2023-09-20T14:48:45Z [CRITICAL] api-server: Failed to process request due to timeout status_code=504 trace_id=req-754ceb  
+2023-09-20T14:48:50Z [ERROR] auth-service: Failed to authenticate user with ID 24680 status_code=403 trace_id=req-a1c8db  
+2023-09-20T14:48:55Z [WARN] web-gateway: Multiple timeouts detected from IP 192.168.1.2 count=5 duration=7000ms trace_id=req-e76477

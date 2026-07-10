@@ -1,0 +1,10 @@
+{
+  "incident_id": "228",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/1037",
+  "root_cause": "The internal SSL certificate used by consul on all staging and production hosts expired on August 3 with no expiry monitoring; the failure surfaced days later when a restarted Patroni database node could not rejoin the consul cluster.",
+  "root_cause_timestamp": "2019-08-03T00:00:00Z",
+  "category": "Configuration",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

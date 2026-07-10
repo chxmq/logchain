@@ -1,0 +1,6 @@
+web-pages-05-sv-gprd.c.gitlab-production.internal Oct 17 10:56:07 web-pages-05-sv-gprd sudo:    honza : TTY=pts/0 ; PWD=/home/honza ; USER=root ; COMMAND=/usr/bin/gitlab-ctl restart
+web-pages-03-sv-gprd.c.gitlab-production.internal Oct 17 10:56:07 web-pages-03-sv-gprd sudo:    honza : TTY=pts/0 ; PWD=/home/honza ; USER=root ; COMMAND=/usr/bin/gitlab-ctl restart
+web-pages-06-sv-gprd.c.gitlab-production.internal Oct 17 10:56:07 web-pages-06-sv-gprd sudo:    honza : TTY=pts/0 ; PWD=/home/honza ; USER=root ; COMMAND=/usr/bin/gitlab-ctl restart
+web-pages-01-sv-gprd.c.gitlab-production.internal Oct 17 10:56:07 web-pages-01-sv-gprd sudo:    honza : TTY=pts/0 ; PWD=/home/honza ; USER=root ; COMMAND=/usr/bin/gitlab-ctl restart
+web-pages-04-sv-gprd.c.gitlab-production.internal Oct 17 10:56:07 web-pages-04-sv-gprd sudo:    honza : TTY=pts/0 ; PWD=/home/honza ; USER=root ; COMMAND=/usr/bin/gitlab-ctl restart
+web-pages-02-sv-gprd.c.gitlab-production.internal Oct 17 10:56:07 web-pages-02-sv-gprd sudo:    honza : TTY=pts/0 ; PWD=/home/honza ; USER=root ; COMMAND=/usr/bin/gitlab-ctl restart

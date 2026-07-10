@@ -1,0 +1,10 @@
+{
+  "incident_id": "208",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/20140714-Etherpad",
+  "root_cause": "An external client ran a scanner script against the service host; scanner-driven requests triggered a failed assertion in Etherpad's Changeset code (\"Can't have op.lines of 2 in attribution lines\"), crashing the backend daemon twice for ~10 minutes total downtime.",
+  "root_cause_timestamp": "2014-07-14T19:50:31Z",
+  "category": "Software",
+  "severity": "Low",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

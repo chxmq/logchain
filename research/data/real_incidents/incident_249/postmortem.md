@@ -1,0 +1,4 @@
+# RavenDB Cloud: partial outage from cached expiring root certificate (2021-09)
+Root Cause: A ca-certificates security update removed the expiring Let's Encrypt DST Root CA X3 from system stores ahead of its actual expiry, while RavenDB's four-year-old resilience mechanism had cached the old certificate chain in its .NET X509 store; instances kept serving the stale, now-untrusted chain, so client connections across RavenDB Cloud failed certificate validation.
+Evidence: client-side curl 'SSL certificate problem: unable to get local issuer certificate', openssl s_client verify error num=20 on the served chain, and the .NET AuthenticationException for the invalid certificate chain.
+Source: https://ayende.com/blog/194785-B/postmortem-partial-ravendb-cloud-outage (logs copied verbatim from the published post)

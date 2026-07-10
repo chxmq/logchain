@@ -1,0 +1,16 @@
+2022-01-13 14:05:00 INFO Mozilla Telemetry Load Balancer Starting to collect telemetry data
+2022-01-13 14:05:00 INFO Mozilla Telemetry Load Balancer Established connection with Google Cloud
+2022-01-13 14:05:10 DEBUG Mozilla Telemetry Load Balancer Received response from Google Cloud, headers included
+2022-01-13 14:05:10 WARNING Mozilla Telemetry Load Balancer Invalid header case detected for Content-Length
+2022-01-13 14:05:15 ERROR Mozilla Telemetry Load Balancer Unhandled exception in HTTP/3 upload code, socket thread blocked
+2022-01-13 14:06:00 INFO Mozilla Telemetry Load Balancer Socket thread still blocked after 30 minutes of silence
+2022-01-13 14:10:00 INFO Mozilla Telemetry Load Balancer Google Cloud reported HTTP/3 as enabled by default on load balancer
+2022-01-13 14:11:00 DEBUG Mozilla Telemetry Load Balancer Analyzing possible cause of stuck socket thread, lowercased all headers
+2022-01-13 14:12:00 WARNING Mozilla Telemetry Load Balancer Unhandled exception in HTTP/3 upload code still present after lowering headers
+2022-01-13 14:15:00 INFO Mozilla Telemetry Load Balancer Researched alternative solutions to bypass stuck socket thread
+2022-01-13 14:20:00 DEBUG Mozilla Telemetry Load Balancer Attempting workaround using HTTP/2 fallback
+2022-01-13 14:25:00 INFO Mozilla Telemetry Load Balancer Workaround with HTTP/2 fallback implemented, socket thread released
+2022-01-13 14:30:00 INFO Mozilla Telemetry Load Balancer Socket thread still blocked after workaround attempt, investigate further
+2022-01-13 15:10:00 WARNING Mozilla Telemetry Load Balancer Google Cloud reported HTTP/3 as enabled by default on load balancer, consider blocking until resolved
+2022-01-13 15:20:00 DEBUG Mozilla Telemetry Load Balancer Analyzing alternative solutions to block HTTP/3 traffic while waiting for fix
+2022-01-13 16:10:00 INFO Mozilla Telemetry Load Balancer Block HTTP/3 traffic implemented, users should see improved performance

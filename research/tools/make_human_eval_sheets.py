@@ -27,7 +27,7 @@ import random
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-EXP08_DIR = PROJECT_ROOT / "experiments" / "08_rag_real_world" / "data"
+EXP08_DIR = PROJECT_ROOT / "experiments" / "rag_real_world" / "data"
 INCIDENT_DIR = PROJECT_ROOT / "data" / "real_incidents"
 OUT_DIR = Path(__file__).parent / "human_eval"
 SEED = 1337  # different from the experiment seed on purpose

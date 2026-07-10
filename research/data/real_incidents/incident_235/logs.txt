@@ -1,0 +1,89 @@
+{
+  "protoPayload": {
+    "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+    "status": {
+      "message": "Instance terminated by Compute Engine."
+    },
+    "authenticationInfo": {
+      "principalEmail": "system@google.com"
+    },
+    "serviceName": "compute.googleapis.com",
+    "methodName": "compute.instances.hostError",
+    "resourceName": "projects/gitlab-production/zones/us-east1-b/instances/file-51-stor-gprd",
+    "request": {
+      "@type": "type.googleapis.com/compute.instances.hostError"
+    }
+  },
+  "insertId": "-a9fbq1e1qfr8",
+  "resource": {
+    "type": "gce_instance",
+    "labels": {
+      "project_id": "gitlab-production",
+      "instance_id": "2839945073911616881",
+      "zone": "us-east1-b"
+    }
+  },
+  "timestamp": "2021-11-05T19:50:44.466392Z",
+  "severity": "INFO",
+  "logName": "projects/gitlab-production/logs/cloudaudit.googleapis.com%2Fsystem_event",
+  "operation": {
+    "id": "systemevent-1636141832942-5d00ff4c13296-d9944145-b66fad07",
+    "producer": "compute.instances.hostError",
+    "first": true,
+    "last": true
+  },
+  "receiveTimestamp": "2021-11-05T19:50:44.772275777Z"
+}
+
+{
+  "protoPayload": {
+    "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+    "status": {
+      "message": "Instance terminated by Compute Engine."
+    },
+    "authenticationInfo": {
+      "principalEmail": "system@google.com"
+    },
+    "serviceName": "compute.googleapis.com",
+    "methodName": "compute.instances.hostError",
+    "resourceName": "projects/gitlab-production/zones/us-east1-b/instances/file-51-stor-gprd",
+    "request": {
+      "@type": "type.googleapis.com/compute.instances.hostError"
+    }
+  },
+  "insertId": "-a9fbq1e1qfr8",
+  "resource": {
+    "type": "gce_instance",
+    "labels": {
+      "zone": "us-east1-b",
+      "instance_id": "2839945073911616881",
+      "project_id": "gitlab-production"
+    }
+  },
+  "timestamp": "2021-11-05T19:50:44.466392Z",
+  "severity": "INFO",
+  "logName": "projects/gitlab-production/logs/cloudaudit.googleapis.com%2Fsystem_event",
+  "operation": {
+    "id": "systemevent-1636141832942-5d00ff4c13296-d9944145-b66fad07",
+    "producer": "compute.instances.hostError",
+    "first": true,
+    "last": true
+  },
+  "receiveTimestamp": "2021-11-05T19:50:44.772275777Z"
+}
+
+64 bytes from file-51-stor-gprd.c.gitlab-production.internal (10.221.2.151): icmp_seq=277 ttl=64 time=0.392 ms
+64 bytes from file-51-stor-gprd.c.gitlab-production.internal (10.221.2.151): icmp_seq=278 ttl=64 time=0.462 ms
+64 bytes from file-51-stor-gprd.c.gitlab-production.internal (10.221.2.151): icmp_seq=279 ttl=64 time=0.477 ms
+64 bytes from file-51-stor-gprd.c.gitlab-production.internal (10.221.2.151): icmp_seq=280 ttl=64 time=0.384 ms
+^C
+--- file-51-stor-gprd.c.gitlab-production.internal ping statistics ---
+280 packets transmitted, 27 received, 90% packet loss, time 285666ms
+rtt min/avg/max/mdev = 0.311/0.425/1.051/0.137 ms
+mchacon@bastion-01-inf-gprd.c.gitlab-production.internal:~$ date
+Fri Nov  5 19:53:42 UTC 2021
+
+mchacon@file-51-stor-gprd.c.gitlab-production.internal:~$ sudo gitlab-ctl status gitaly
+run: gitaly: (pid 2876) 34s; run: log: (pid 2873) 34s
+mchacon@file-51-stor-gprd.c.gitlab-production.internal:~$ date
+Fri Nov  5 19:58:50 UTC 2021

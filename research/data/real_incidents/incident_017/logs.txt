@@ -1,18 +1,18 @@
-2015-07-23T00:00:00Z [WARN] autovacuum: High queue depth detected queue_depth=54 trace_id=req-286faf
-2015-07-23T00:01:15Z [ERROR] web-app: Failed to write record timeout=5s trace_id=req-485527
-2015-07-23T00:02:00Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=2 trace_id=req-485527
-2015-07-23T00:02:30Z [WARN] autovacuum: Failed to vacuum table error_code=E0001 trace_id=req-286faf
-2015-07-23T00:03:00Z [ERROR] web-app: Write operation timed out timeout=6s trace_id=req-00bb6d
-2015-07-23T00:04:10Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=3 trace_id=req-00bb6d
-2015-07-23T00:05:45Z [ERROR] web-app: Write operation failed error_code=E0002 trace_id=req-54394f
-2015-07-23T00:06:00Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=1 trace_id=req-54394f
-2015-07-23T00:07:20Z [ERROR] web-app: Failed to write record timeout=6s trace_id=req-1d555e
-2015-07-23T00:08:30Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=4 trace_id=req-1d555e
-2015-07-23T00:09:00Z [ERROR] web-app: Write operation failed error_code=E0003 trace_id=req-5bbf00
-2015-07-23T00:10:15Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=2 trace_id=req-5bbf00
-2015-07-23T00:11:45Z [ERROR] web-app: Failed to write record timeout=7s trace_id=req-f3538c
-2015-07-23T00:13:00Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=5 trace_id=req-f3538c
-2015-07-23T00:14:30Z [ERROR] web-app: Write operation failed error_code=E0004 trace_id=req-ed1ff7
-2015-07-23T00:15:45Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=3 trace_id=req-ed1ff7
-2015-07-23T00:17:00Z [ERROR] web-app: Failed to write record timeout=8s trace_id=req-7fd696
-2015-07-23T00:18:15Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=6 trace_id=req-7fd696
+2015-07-23T00:00:00Z [WARN] autovacuum: High queue depth detected queue_depth=54 trace_id=req-36432d
+2015-07-23T00:01:15Z [ERROR] web-app: Failed to write record timeout=5s trace_id=req-9830ca
+2015-07-23T00:02:00Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=2 trace_id=req-9830ca
+2015-07-23T00:02:30Z [WARN] autovacuum: Failed to vacuum table error_code=E0001 trace_id=req-36432d
+2015-07-23T00:03:00Z [ERROR] web-app: Write operation timed out timeout=6s trace_id=req-2217e3
+2015-07-23T00:04:10Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=3 trace_id=req-2217e3
+2015-07-23T00:05:45Z [ERROR] web-app: Write operation failed error_code=E0002 trace_id=req-21edb3
+2015-07-23T00:06:00Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=1 trace_id=req-21edb3
+2015-07-23T00:07:20Z [ERROR] web-app: Failed to write record timeout=6s trace_id=req-ced47e
+2015-07-23T00:08:30Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=4 trace_id=req-ced47e
+2015-07-23T00:09:00Z [ERROR] web-app: Write operation failed error_code=E0003 trace_id=req-cf7d52
+2015-07-23T00:10:15Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=2 trace_id=req-cf7d52
+2015-07-23T00:11:45Z [ERROR] web-app: Failed to write record timeout=7s trace_id=req-e244b7
+2015-07-23T00:13:00Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=5 trace_id=req-e244b7
+2015-07-23T00:14:30Z [ERROR] web-app: Write operation failed error_code=E0004 trace_id=req-27d89b
+2015-07-23T00:15:45Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=3 trace_id=req-27d89b
+2015-07-23T00:17:00Z [ERROR] web-app: Failed to write record timeout=8s trace_id=req-a5adb4
+2015-07-23T00:18:15Z [CRITICAL] api-gateway: HTTP 500 error on request retry_count=6 trace_id=req-a5adb4

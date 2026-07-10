@@ -1,0 +1,10 @@
+{
+  "incident_id": "224",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/518",
+  "root_cause": "A takeoff deployment executed gitlab-ctl restart simultaneously across the entire GitLab Pages fleet instead of rolling; Pages daemons take ~4 minutes to start, producing ~5-minute full outages of the Pages service on both deploy days.",
+  "root_cause_timestamp": "2018-10-17T10:56:00Z",
+  "category": "CI-CD",
+  "severity": "Low",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

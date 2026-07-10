@@ -48,7 +48,7 @@ BANNED_PHRASES = (
     "the cause of",
 )
 
-# Leakage tiers used in the paper's stratified analysis.
+# Leakage tiers used in the stratified analysis.
 HIGH_THRESHOLD = 0.70
 MEDIUM_THRESHOLD = 0.40
 

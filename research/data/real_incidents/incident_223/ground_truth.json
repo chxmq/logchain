@@ -1,0 +1,10 @@
+{
+  "incident_id": "223",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/414",
+  "root_cause": "Automated wal-e PostgreSQL backups silently stopped after the GCP migration on August 11; nothing alerted, and the gap was discovered only by manually inspecting the automated restore host, whose restore had halted because the newest backup was too old.",
+  "root_cause_timestamp": "2018-08-11T00:00:00Z",
+  "category": "Database",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

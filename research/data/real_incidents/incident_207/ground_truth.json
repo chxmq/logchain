@@ -1,0 +1,10 @@
+{
+  "incident_id": "207",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2023-01-14_asw-b2-codfw_failure",
+  "root_cause": "Access switch asw-b2-codfw suffered a hardware failure; the virtual-chassis master failed over to b7 as designed, but every server in rack B2 stayed offline, and lvs2008 reached all of row B via the failed switch, complicating recovery. Swift and Thanos frontends in B2 were depooled, leaving the site at reduced redundancy.",
+  "root_cause_timestamp": "2023-01-14T00:00:00Z",
+  "category": "Network",
+  "severity": "Medium",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

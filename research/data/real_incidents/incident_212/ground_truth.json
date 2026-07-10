@@ -1,0 +1,10 @@
+{
+  "incident_id": "212",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/20150806-poolcounter",
+  "root_cause": "A merged firewall change failed to start the ferm service on helium (the poolcounter host); when iptables rules loaded, connection tracking engaged and the conntrack table filled up, dropping packets and connections to poolcounter and causing an API outage for uncached requests.",
+  "root_cause_timestamp": "2015-08-06T20:29:51Z",
+  "category": "Configuration",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

@@ -27,8 +27,8 @@ After a full run, ALWAYS finish the pipeline (both steps are idempotent):
   python research/tools/fix_log_artifacts.py      # dedupe trace ids, align dates
   python research/tools/check_log_leakage.py      # gate: must exit 0
 Then rerun experiments 07 and 08:
-  python research/experiments/07_multi_judge_validation/run_experiment.py
-  python research/experiments/08_rag_real_world/run_experiment.py --judge all
+  python research/experiments/multi_judge_validation/run_experiment.py
+  python research/experiments/rag_real_world/run_experiment.py --judge all
 """
 
 import argparse
@@ -257,7 +257,7 @@ def main():
         "needs_review": needs_review,
         "skipped_real_logs": skipped,
     }
-    report_file = Path(__file__).parent / "regeneration_report.json"
+    report_file = Path(__file__).parent / "reports" / "regeneration_report.json"
     report_file.write_text(json.dumps(report, indent=2))
     print(f"\nDone: {accepted} accepted, {needs_review} need review, {skipped} skipped (real logs)")
     print(f"Report: {report_file}")

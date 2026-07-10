@@ -1,0 +1,10 @@
+{
+  "incident_id": "206",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2020-06-11_sessionstore+kubernetes",
+  "root_cause": "The sessionstore service (Kask on Kubernetes/Cassandra) had insufficient capacity to absorb a sudden increase in requests reaching MediaWiki; the saturated service failed session reads/writes, preventing logged-in users from submitting edits (~32 million requests lost between 18:36 and 19:20).",
+  "root_cause_timestamp": "2020-06-11T18:36:00Z",
+  "category": "Infrastructure",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": false
+}

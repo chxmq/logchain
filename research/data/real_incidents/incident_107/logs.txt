@@ -1,17 +1,17 @@
-2019-01-18T15:30:00Z [WARN] elasticsearch-service: Timeout while waiting for response from node-1 timeout=60s trace_id=req-03a831  
-2019-01-18T15:30:30Z [ERROR] kibana-proxy: Failed to connect to backend service error=connection refused trace_id=req-75daf4  
-2019-01-18T15:31:00Z [CRITICAL] load-balancer: High queue depth detected depth=120 threshold=100 trace_id=req-03a831  
-2019-01-18T15:31:15Z [ERROR] elasticsearch-service: Node failure detected node=node-2 status=unreachable trace_id=req-b21e5c  
-2019-01-18T15:31:45Z [WARN] kibana-proxy: Increased latency observed duration=1.5s threshold=1s trace_id=req-75daf4  
-2019-01-18T15:32:00Z [CRITICAL] elasticsearch-service: Exceeded maximum retries retries=5 max_retries=5 trace_id=req-03a831  
-2019-01-18T15:32:30Z [ERROR] kibana-proxy: Backend service returned error status_code=503 message="Service Unavailable" trace_id=req-75daf4  
-2019-01-18T15:33:00Z [WARN] elasticsearch-service: Timeout while waiting for response from node-3 timeout=60s trace_id=req-32b5c3  
-2019-01-18T15:33:15Z [ERROR] kibana-proxy: Failed to connect to backend service error=connection refused trace_id=req-32b5c3  
-2019-01-18T15:34:00Z [CRITICAL] load-balancer: High queue depth detected depth=150 threshold=100 trace_id=req-32b5c3  
-2019-01-18T15:34:30Z [ERROR] elasticsearch-service: Node failure detected node=node-4 status=unreachable trace_id=req-32b5c3  
-2019-01-18T15:35:00Z [WARN] kibana-proxy: Increased latency observed duration=2s threshold=1s trace_id=req-75daf4  
-2019-01-18T15:36:00Z [CRITICAL] elasticsearch-service: Exceeded maximum retries retries=5 max_retries=5 trace_id=req-32b5c3  
-2019-01-18T15:37:00Z [ERROR] kibana-proxy: Backend service returned error status_code=503 message="Service Unavailable" trace_id=req-75daf4  
-2019-01-18T15:38:00Z [WARN] elasticsearch-service: Timeout while waiting for response from node-5 timeout=60s trace_id=req-6bd2fc  
-2019-01-18T15:40:00Z [ERROR] kibana-proxy: Failed to connect to backend service error=connection refused trace_id=req-6bd2fc  
-2019-01-18T15:41:00Z [CRITICAL] load-balancer: High queue depth detected depth=180 threshold=100 trace_id=req-6bd2fc
+2019-01-18T15:30:00Z [WARN] elasticsearch-service: Timeout while waiting for response from node-1 timeout=60s trace_id=req-e2cceb  
+2019-01-18T15:30:30Z [ERROR] kibana-proxy: Failed to connect to backend service error=connection refused trace_id=req-c25956  
+2019-01-18T15:31:00Z [CRITICAL] load-balancer: High queue depth detected depth=120 threshold=100 trace_id=req-e2cceb  
+2019-01-18T15:31:15Z [ERROR] elasticsearch-service: Node failure detected node=node-2 status=unreachable trace_id=req-4643d4  
+2019-01-18T15:31:45Z [WARN] kibana-proxy: Increased latency observed duration=1.5s threshold=1s trace_id=req-c25956  
+2019-01-18T15:32:00Z [CRITICAL] elasticsearch-service: Exceeded maximum retries retries=5 max_retries=5 trace_id=req-e2cceb  
+2019-01-18T15:32:30Z [ERROR] kibana-proxy: Backend service returned error status_code=503 message="Service Unavailable" trace_id=req-c25956  
+2019-01-18T15:33:00Z [WARN] elasticsearch-service: Timeout while waiting for response from node-3 timeout=60s trace_id=req-36d936  
+2019-01-18T15:33:15Z [ERROR] kibana-proxy: Failed to connect to backend service error=connection refused trace_id=req-36d936  
+2019-01-18T15:34:00Z [CRITICAL] load-balancer: High queue depth detected depth=150 threshold=100 trace_id=req-36d936  
+2019-01-18T15:34:30Z [ERROR] elasticsearch-service: Node failure detected node=node-4 status=unreachable trace_id=req-36d936  
+2019-01-18T15:35:00Z [WARN] kibana-proxy: Increased latency observed duration=2s threshold=1s trace_id=req-c25956  
+2019-01-18T15:36:00Z [CRITICAL] elasticsearch-service: Exceeded maximum retries retries=5 max_retries=5 trace_id=req-36d936  
+2019-01-18T15:37:00Z [ERROR] kibana-proxy: Backend service returned error status_code=503 message="Service Unavailable" trace_id=req-c25956  
+2019-01-18T15:38:00Z [WARN] elasticsearch-service: Timeout while waiting for response from node-5 timeout=60s trace_id=req-3f91b1  
+2019-01-18T15:40:00Z [ERROR] kibana-proxy: Failed to connect to backend service error=connection refused trace_id=req-3f91b1  
+2019-01-18T15:41:00Z [CRITICAL] load-balancer: High queue depth detected depth=180 threshold=100 trace_id=req-3f91b1

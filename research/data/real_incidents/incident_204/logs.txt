@@ -1,0 +1,20 @@
+[root@be-851c76f696-alf8z /]# while true; do dig "elastic.spain.adevinta.com" | grep time; sleep 2; done
+;; Query time: 22 msec
+;; Query time: 22 msec
+;; Query time: 29 msec
+;; Query time: 21 msec
+;; Query time: 28 msec
+;; Query time: 43 msec
+;; Query time: 39 msec
+
+bash-4.4# while true; do dig "elastic.spain.adevinta.com" | grep time; sleep 2; done
+;; Query time: 77 msec
+;; Query time: 0 msec
+;; Query time: 0 msec
+;; Query time: 0 msec
+;; Query time: 0 msec
+
+[root@be-851c76f696-alf8z /]# tcpdump -leni any -w capture.pcap
+
+/ # curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
+arn:aws:iam::<account_id>:role/some_role

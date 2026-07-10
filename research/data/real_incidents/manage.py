@@ -2,7 +2,7 @@
 """
 Real Incidents Dataset Manager
 
-Utility for managing the real-world incident dataset used in GraphRCA experiments.
+Utility for managing the real-world incident dataset used in LogChain experiments.
 
 Commands:
   python manage.py stats           Show dataset statistics
@@ -35,7 +35,7 @@ class IncidentDataset:
     SYNTHETIC_LOGS_FILE = "synthetic_logs.txt"
     POSTMORTEM_CONTEXT_LIMIT = 2000
     PROMPT_CONTEXT_LIMIT = 500
-    SRE_WEEKLY_USER_AGENT = "GraphRCA-ResearchCollector/1.0 (+https://github.com/champ/GraphRCA)"
+    SRE_WEEKLY_USER_AGENT = "LogChain-ResearchCollector/1.0 (+https://github.com/KTS-o7/graph-rca)"
     POSTMORTEMS_REPO_URL = "https://github.com/danluu/post-mortems"
     POSTMORTEMS_REPO_PIN = "9f2a9d8d21d6b068f0d2f8e5bb56d4e5d2ac98ab"  # example pinned commit
     

@@ -1,0 +1,4 @@
+[2015-12-14T11:03:44Z] PROBLEM - mathoid endpoints health on sca1001 is CRITICAL: / is CRITICAL: Could not fetch url http://10.64.32.153:10042/: Timeout on connection while downloading http://10.64.32.153:10042/
+[2015-12-14T11:05:33Z] RECOVERY - mathoid endpoints health on sca1001 is OK: All endpoints are healthy
+[2015-12-14T11:23:43Z] PROBLEM - mathoid endpoints health on sca1002 is CRITICAL: CHECK_NRPE: Socket timeout after 10 seconds.
+[2015-12-14T12:25:33Z] RECOVERY - mathoid endpoints health on sca1002 is OK: All endpoints are healthy

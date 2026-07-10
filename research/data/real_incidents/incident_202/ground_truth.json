@@ -1,0 +1,10 @@
+{
+  "incident_id": "202",
+  "source": "https://deploy.live/blog/when-gke-ran-out-of-ip-addresses/",
+  "root_cause": "GKE pre-allocates a /24 (256 pod IPs) per node from the cluster's secondary pod range, so a /16 range capped the cluster at 256 nodes; with the IP space exhausted the cluster autoscaler could not create new instances and pods became unschedulable.",
+  "root_cause_timestamp": "2020-02-03T00:00:00Z",
+  "category": "Infrastructure",
+  "severity": "High",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

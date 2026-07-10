@@ -1,7 +1,7 @@
 {
   "incident_id": "172",
   "source": "https://www.stackdriver.com/post-mortem-october-23-stackdriver-outage/",
-  "root_cause": "In October 2013, [Stackdriver](https://www",
+  "root_cause": "The Cassandra cluster ingesting data published to the message bus crashed; producers blocked on queue insert operations as backpressure spread, cascading into failure of the entire Stackdriver application.",
   "root_cause_timestamp": "Unknown",
   "category": "Database",
   "severity": "Medium",

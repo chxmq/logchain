@@ -1,0 +1,4 @@
+# Datadog: service-discovery quorum loss from DNS thundering herd (2020-09-24)
+Root Cause: A routine scaling operation on an internal latency-measuring cluster triggered a thundering herd of DNS requests (10x in ten seconds) that overwhelmed service discovery; the distributed consensus cluster behind it lost quorum, so services platform-wide could not discover dependencies or load configuration, leaving the web tier at 60-90 percent error rates for about ten hours.
+Summary: Scaling operation -> 10x DNS request spike in 10 seconds -> service-discovery consensus cluster lost quorum -> dependency discovery and config loading failed platform-wide. Web tier intermittently unavailable (60-90% errors); logs, monitors, alerts and APM degraded. ~10h to full recovery.
+Source: https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/

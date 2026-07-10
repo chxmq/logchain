@@ -1,0 +1,4 @@
+# Wikimedia: etcd-mirror replication halt (2024-02-28)
+Root Cause: etcd-mirror replication from eqiad to codfw halted because the replication index it tracked was compacted away in the source etcd cluster: a burst of non-conftool events (newly added Spicerack reimage locks on a busy day) advanced the global etcd index past the 1,000-event retention window while no conftool events occurred, so the stored index became unavailable and the intentionally brittle mirror stopped and paged.
+Evidence: etcdmirror journal shows 'CRITICAL: The current replication index is not available anymore in the etcd source cluster' followed by systemd restart attempts reading the stale index.
+Source: https://wikitech.wikimedia.org/wiki/Incidents/2024-02-28_etcd-mirror (Wikimedia incident documentation, CC BY-SA; logs copied verbatim)

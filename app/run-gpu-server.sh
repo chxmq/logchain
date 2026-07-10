@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Graph-RCA Setup Script for GPU Servers (No Docker Required)
+# LogChain Setup Script for GPU Servers (No Docker Required)
 # This script sets up the project to run directly on GPU servers with NVIDIA drivers
 
 set -e
@@ -18,7 +18,7 @@ cd "$SCRIPT_DIR"
 
 echo ""
 echo "=============================================="
-echo "      Graph-RCA GPU Server Setup"
+echo "      LogChain GPU Server Setup"
 echo "   (Docker-free with Direct GPU Access)"
 echo "=============================================="
 echo ""

@@ -1,5 +1,5 @@
 """
-Centralized configuration for the GraphRCA backend.
+Centralized configuration for the LogChain backend.
 
 All environment-dependent values live here so they can be changed in one place.
 Modules should import from this module instead of reading os.environ directly.

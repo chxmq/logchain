@@ -1,18 +1,18 @@
-2023-01-04T00:15:00Z [WARN] auth-service: Failed to validate SSO token for user=user_123 trace_id=req-fee54e  
-2023-01-04T00:16:10Z [ERROR] build-service: Job failed due to authentication error job_id=job-789 trace_id=req-69ae8b  
-2023-01-04T00:16:15Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.100 trace_id=req-69ae8b  
-2023-01-04T00:17:00Z [WARN] auth-service: Failed to validate SSO token for user=user_456 trace_id=req-636470  
-2023-01-04T00:18:20Z [ERROR] build-service: Job failed due to authentication error job_id=job-101 trace_id=req-636470  
-2023-01-04T00:19:30Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.101 trace_id=req-636470  
-2023-01-04T00:20:05Z [ERROR] auth-service: SSO session expired for user=user_789 trace_id=req-d3f8e1  
-2023-01-04T00:21:10Z [WARN] build-service: Job failed due to authentication error job_id=job-102 trace_id=req-d3f8e1  
-2023-01-04T00:21:45Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.102 trace_id=req-d3f8e1  
-2023-01-04T00:22:20Z [WARN] auth-service: Failed to validate SSO token for user=user_123 trace_id=req-4f78df  
-2023-01-04T00:23:15Z [ERROR] build-service: Job failed due to authentication error job_id=job-103 trace_id=req-4f78df  
-2023-01-04T00:24:00Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.103 trace_id=req-4f78df  
-2023-01-04T00:25:30Z [ERROR] auth-service: SSO session expired for user=user_456 trace_id=req-2817b1  
-2023-01-04T00:26:10Z [WARN] build-service: Job failed due to authentication error job_id=job-104 trace_id=req-2817b1  
-2023-01-04T00:27:50Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.104 trace_id=req-2817b1  
-2023-01-04T00:28:10Z [ERROR] auth-service: Failed to validate SSO token for user=user_789 trace_id=req-7be561  
-2023-01-04T00:29:05Z [WARN] build-service: Job failed due to authentication error job_id=job-105 trace_id=req-7be561  
-2023-01-04T00:30:20Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.105 trace_id=req-7be561
+2023-01-04T00:15:00Z [WARN] auth-service: Failed to validate SSO token for user=user_123 trace_id=req-9908e7  
+2023-01-04T00:16:10Z [ERROR] build-service: Job failed due to authentication error job_id=job-789 trace_id=req-4da368  
+2023-01-04T00:16:15Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.100 trace_id=req-4da368  
+2023-01-04T00:17:00Z [WARN] auth-service: Failed to validate SSO token for user=user_456 trace_id=req-5a1439  
+2023-01-04T00:18:20Z [ERROR] build-service: Job failed due to authentication error job_id=job-101 trace_id=req-5a1439  
+2023-01-04T00:19:30Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.101 trace_id=req-5a1439  
+2023-01-04T00:20:05Z [ERROR] auth-service: SSO session expired for user=user_789 trace_id=req-d957cf  
+2023-01-04T00:21:10Z [WARN] build-service: Job failed due to authentication error job_id=job-102 trace_id=req-d957cf  
+2023-01-04T00:21:45Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.102 trace_id=req-d957cf  
+2023-01-04T00:22:20Z [WARN] auth-service: Failed to validate SSO token for user=user_123 trace_id=req-98d0fa  
+2023-01-04T00:23:15Z [ERROR] build-service: Job failed due to authentication error job_id=job-103 trace_id=req-98d0fa  
+2023-01-04T00:24:00Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.103 trace_id=req-98d0fa  
+2023-01-04T00:25:30Z [ERROR] auth-service: SSO session expired for user=user_456 trace_id=req-c435dc  
+2023-01-04T00:26:10Z [WARN] build-service: Job failed due to authentication error job_id=job-104 trace_id=req-c435dc  
+2023-01-04T00:27:50Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.104 trace_id=req-c435dc  
+2023-01-04T00:28:10Z [ERROR] auth-service: Failed to validate SSO token for user=user_789 trace_id=req-cf27b7  
+2023-01-04T00:29:05Z [WARN] build-service: Job failed due to authentication error job_id=job-105 trace_id=req-cf27b7  
+2023-01-04T00:30:20Z [CRITICAL] web-api: Unauthorized access attempt detected ip=192.168.1.105 trace_id=req-cf27b7

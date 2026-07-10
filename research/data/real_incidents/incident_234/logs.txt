@@ -1,0 +1,79 @@
+fatal: [deploy-cny-01-sv-gprd.c.gitlab-production.internal]: FAILED! => changed=true 
+  cmd:
+  - /usr/bin/gitlab-rake
+  - db:migrate
+  delta: '0:00:51.935783'
+  end: '2021-03-30 12:16:54.983312'
+  msg: non-zero return code
+  rc: 1
+  start: '2021-03-30 12:16:03.047529'
+  stderr: |-
+    rake aborted!
+    StandardError: An error has occurred, all later migrations canceled:
+  
+    PG::QueryCanceled: ERROR:  canceling statement due to statement timeout
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:76:in `copy_between'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:30:in `block in perform'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:94:in `block in each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `step'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:27:in `perform'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:408:in `block (2 levels) in copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:402:in `block in copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:94:in `block in each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `step'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:401:in `copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:172:in `finalize_backfilling_partitioned_table'
+    /opt/gitlab/embedded/service/gitlab-rails/db/post_migrate/20210326121537_backfill_cleanup_for_partitioned_web_hook_logs.rb:11:in `up'
+    /opt/gitlab/embedded/bin/bundle:23:in `load'
+    /opt/gitlab/embedded/bin/bundle:23:in `<main>'
+  
+    Caused by:
+    ActiveRecord::QueryCanceled: PG::QueryCanceled: ERROR:  canceling statement due to statement timeout
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:76:in `copy_between'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:30:in `block in perform'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:94:in `block in each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `step'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:27:in `perform'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:408:in `block (2 levels) in copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:402:in `block in copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:94:in `block in each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `step'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:401:in `copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:172:in `finalize_backfilling_partitioned_table'
+    /opt/gitlab/embedded/service/gitlab-rails/db/post_migrate/20210326121537_backfill_cleanup_for_partitioned_web_hook_logs.rb:11:in `up'
+    /opt/gitlab/embedded/bin/bundle:23:in `load'
+    /opt/gitlab/embedded/bin/bundle:23:in `<main>'
+  
+    Caused by:
+    PG::QueryCanceled: ERROR:  canceling statement due to statement timeout
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:76:in `copy_between'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:30:in `block in perform'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:94:in `block in each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `step'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/backfill_partitioned_table.rb:27:in `perform'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:408:in `block (2 levels) in copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:402:in `block in copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:94:in `block in each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `step'
+    /opt/gitlab/embedded/service/gitlab-rails/app/models/concerns/each_batch.rb:68:in `each_batch'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:401:in `copy_missed_records'
+    /opt/gitlab/embedded/service/gitlab-rails/lib/gitlab/database/partitioning_migration_helpers/table_management_helpers.rb:172:in `finalize_backfilling_partitioned_table'
+    /opt/gitlab/embedded/service/gitlab-rails/db/post_migrate/20210326121537_backfill_cleanup_for_partitioned_web_hook_logs.rb:11:in `up'
+    /opt/gitlab/embedded/bin/bundle:23:in `load'
+    /opt/gitlab/embedded/bin/bundle:23:in `<main>'
+    Tasks: TOP => db:migrate
+    (See full trace by running task with --trace)
+  stderr_lines: <omitted>
+  stdout: |-
+    == 20210326121537 BackfillCleanupForPartitionedWebHookLogs: migrating =========
+    -- transaction_open?()
+       -> 0.0000s
+    -- table_exists?("web_hook_logs_part_0c5294f417")
+       -> 0.0012s
+    -- Backfilling data into partitioned table for ids from 653624099 to 653675880
+  stdout_lines: <omitted>

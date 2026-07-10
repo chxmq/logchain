@@ -1,0 +1,6 @@
+File "core/mysql.py", line 299, in __read_result_set
+    header = await self.__read_packet(timeout=timeout)
+File "core/mysql.py", line 532, in __read_packet
+    header = await self.conn.read_exactly(4, timeout=timeout)
+File "core/runtime_asyncio.py", line 1125, in read_exactly
+    raise EOFError() from None

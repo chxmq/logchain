@@ -1,0 +1,10 @@
+{
+  "incident_id": "232",
+  "source": "https://gitlab.com/gitlab-com/gl-infra/production/-/issues/2475",
+  "root_cause": "A weekend post-deployment database migration in staging exceeded the PostgreSQL statement timeout (likely cold caches on the affected table), failing the migration job and blocking all subsequent staging deployments until the job was retried successfully on Monday.",
+  "root_cause_timestamp": "2020-08-02T06:49:00Z",
+  "category": "CI-CD",
+  "severity": "Low",
+  "logs_available": true,
+  "root_cause_in_logs": true
+}

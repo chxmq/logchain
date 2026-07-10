@@ -1,0 +1,24 @@
+System.Security.Authentication.AuthenticationException: The remote certificate is invalid because of errors in the certificate chain
+
+ayende@oren-pc:~$ curl https://a.free.ayende.ravendb.cloud
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.haxx.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+
+ayende@oren-pc:~$ openssl s_client -connect a.free.ayende.ravendb.cloud:443
+CONNECTED(00000003)
+depth=1 C = US, O = Let's Encrypt, CN = R3
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 CN = *.free.ayende.ravendb.cloud
+verify return:1
+---
+Certificate chain
+ 0 s:CN = *.free.ayende.ravendb.cloud
+   i:C = US, O = Let's Encrypt, CN = R3
+ 1 s:C = US, O = Let's Encrypt, CN = R3
+   i:O = Digital Signature Trust Co., CN = DST Root CA X3
+---
