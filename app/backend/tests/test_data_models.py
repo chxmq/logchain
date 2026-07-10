@@ -150,3 +150,21 @@ def test_timestamp_accepts_yymmdd_dates():
     assert (e1.timestamp.year, e1.timestamp.month, e1.timestamp.day) == (2008, 11, 9)
     e2 = LogEntry(timestamp="081109 203615", message="m", level="INFO")
     assert (e2.timestamp.hour, e2.timestamp.minute) == (20, 36)
+
+
+def test_timestamp_salvages_prefix_from_full_line():
+    """Small parser models sometimes emit the whole raw line as the timestamp;
+    a leading syslog or ISO timestamp must be salvaged, not rejected."""
+    from app.models import LogEntry
+    e1 = LogEntry(
+        timestamp="Apr 27 10:30:14 db1138 mysqld[3848]: InnoDB: Warning: a long semaphore wait:",
+        message="m", level="WARNING",
+    )
+    assert (e1.timestamp.month, e1.timestamp.day, e1.timestamp.hour) == (4, 27, 10)
+    e2 = LogEntry(
+        timestamp="2021-04-27 10:29:59 139919263487744 [Note] Threadpool has been blocked",
+        message="m", level="INFO",
+    )
+    assert (e2.timestamp.year, e2.timestamp.minute) == (2021, 29)
+    e3 = LogEntry(timestamp="Apr 27T10:30:14Z", message="m", level="INFO")
+    assert (e3.timestamp.month, e3.timestamp.day) == (4, 27)

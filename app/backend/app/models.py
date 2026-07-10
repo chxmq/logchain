@@ -17,6 +17,11 @@ from uuid import uuid4
 
 # YYMMDD followed by a time separator (T or space): 081109T20:36:15, 081109 203615
 _YYMMDD_RE = re.compile(r"^\d{6}[T ]\d{2}")
+# Salvage patterns: small parser models sometimes emit the whole raw log line
+# in the timestamp field. The timestamp is still there as a prefix, so match
+# it and discard the trailing text instead of rejecting the entry outright.
+_ISO_PREFIX_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?)")
+_SYSLOG_PREFIX_RE = re.compile(r"^([A-Z][a-z]{2} {1,2}\d{1,2})[T ](\d{2}:\d{2}:\d{2})")
 
 
 # ---------------------------------------------------------------------------
@@ -82,6 +87,21 @@ class LogEntry(BaseModel):
                     break
                 except (ValueError, TypeError):
                     continue
+        if parsed is None and isinstance(v, str):
+            m = _ISO_PREFIX_RE.match(v)
+            if m:
+                try:
+                    parsed = datetime.fromisoformat(m.group(1).replace(" ", "T"))
+                except ValueError:
+                    pass
+            if parsed is None:
+                m = _SYSLOG_PREFIX_RE.match(v)
+                if m:
+                    try:
+                        parsed = datetime.strptime(f"{m.group(1)} {m.group(2)}", "%b %d %H:%M:%S")
+                        parsed = parsed.replace(year=datetime.now(timezone.utc).year)
+                    except ValueError:
+                        pass
         if parsed is None:
             raise ValueError(f"timestamp '{v}' is not a valid ISO 8601 or common datetime format")
         if parsed.tzinfo is None:
