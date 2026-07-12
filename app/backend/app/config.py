@@ -32,6 +32,14 @@ OLLAMA_MODEL: str = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
 EMBEDDING_MODEL: str = os.environ.get("EMBEDDING_MODEL", "nomic-embed-text")
 OLLAMA_TIMEOUT: float = _get_float("OLLAMA_TIMEOUT", 30.0)
 OLLAMA_TEMPERATURE: float = _get_float("OLLAMA_TEMPERATURE", 0.2)
+# --- Parser determinism ---
+# The log parser MUST be reproducible: which incidents parse (and therefore the
+# benchmark's sample size) must not drift run-to-run.  Sampling temperature 0
+# plus a fixed seed makes Ollama's decoding deterministic for a given model +
+# prompt.  These are parser-only knobs so downstream RAG generation (rag.py) is
+# left untouched at its own OLLAMA_TEMPERATURE.
+OLLAMA_PARSE_TEMPERATURE: float = _get_float("OLLAMA_PARSE_TEMPERATURE", 0.0)
+OLLAMA_PARSE_SEED: int = _get_int("OLLAMA_PARSE_SEED", 0)
 # Parser batches (16 lines in, 11 JSON fields out per line) overflow Ollama's
 # default 2048-token context, truncating output mid-array and failing the
 # whole batch.  8192 leaves comfortable headroom.

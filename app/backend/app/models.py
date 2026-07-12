@@ -75,7 +75,9 @@ class LogEntry(BaseModel):
                 "%Y-%m-%dT%H:%M:%S",
                 "%Y-%m-%d %H:%M:%S.%f",
                 "%b %d %H:%M:%S",
+                "%a %b %d %H:%M:%S %Y",
                 "%Y-%m-%d %H%M%S",
+                "%Y-%m-%d_%H:%M:%S",  # Patroni underscore date: 2018-12-30_13:07:08
             ):
                 try:
                     if fmt is None:
