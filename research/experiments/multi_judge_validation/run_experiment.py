@@ -38,7 +38,7 @@ import ollama
 CONFIG = {
     "ollama_host": os.environ.get("OLLAMA_HOST", "http://localhost:11435"),
     "model": "llama3.2:3b",
-    "temperature": 0.2,
+    "temperature": 0.0,
     "runs_per_incident": 3,
     "train_ratio": 0.75,
     "random_seed": 42,
@@ -154,7 +154,7 @@ Respond with ONLY a number between 0.0 and 1.0:"""
                     response = self.client.generate(
                         model=model,
                         prompt=prompt,
-                        options={"temperature": 0.0}
+                        options={"temperature": 0.0, "seed": CONFIG["random_seed"]}
                     )
                     text = response.response.strip()
                     # Strip <think>...</think> blocks from qwen3 responses
@@ -246,7 +246,7 @@ def run_logchain(logs: str) -> dict:
                 model=CONFIG["model"],
                 prompt=summary_prompt("\n".join(context.causal_chain)),
                 format="json",
-                options={"temperature": CONFIG["temperature"], "num_ctx": 8192},
+                options={"temperature": CONFIG["temperature"], "seed": CONFIG["random_seed"], "num_ctx": 8192},
             )
             narrative = json.loads(resp.response).get("root_cause", "") or ""
         except Exception as e:

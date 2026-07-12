@@ -18,30 +18,30 @@
     {
       "id": "incident_002",
       "category": "Network",
-      "prediction": "The root cause is a catastrophic backtracking issue in the WAF rule regex pattern .*(?:.*=.*)*, which led to CPU exhaustion and infinite loop on multiple edge r",
-      "prediction_line": "[INFO] waf-service: Deploying new WAF rule update to edge routers",
-      "avg_score": 0.95,
-      "line_score": 0.2,
-      "correct": true,
+      "prediction": "The system has been compromised by a malicious actor, potentially through a vulnerable component or exploited weakness. Further investigation is required to det",
+      "prediction_line": "[INFO]",
+      "avg_score": 0.0,
+      "line_score": 0.0,
+      "correct": false,
       "correct_line": false,
       "parse_stats": {
-        "parsed_lines": 12,
-        "total_lines": 13,
+        "parsed_lines": 19,
+        "total_lines": 20,
         "parse_errors": 0
       }
     },
     {
       "id": "incident_003",
       "category": "Network",
-      "prediction": "A configuration typo in the prefix-list update for router ATL-01 led to a cascade of events, including the deactivation of the prefix-list, leakage of BGP route",
-      "prediction_line": "[ERROR] bgp-service: Configuration typo detected - deactivated prefix-list instead of term",
-      "avg_score": 0.9,
-      "line_score": 0.8,
-      "correct": true,
-      "correct_line": true,
+      "prediction": "The root cause appears to be a combination of issues with the load balancer and DNS resolver. The load balancer is unable to find healthy backend servers, while",
+      "prediction_line": "[ERROR] httpd: Timeout while fetching content from backend server trace_id=req-e11518",
+      "avg_score": 0.0,
+      "line_score": 0.0,
+      "correct": false,
+      "correct_line": false,
       "parse_stats": {
-        "parsed_lines": 12,
-        "total_lines": 13,
+        "parsed_lines": 15,
+        "total_lines": 16,
         "parse_errors": 0
       }
     },
@@ -153,30 +153,30 @@
     {
       "id": "incident_011",
       "category": "Security",
-      "prediction": "A GitHub personal access token with write scopes was found in the Jenkins build log, which was then used to push changes to homebrew repositories, resulting in ",
-      "prediction_line": "[ERROR] jenkins-server: Jenkins API request using leaked token to push changes to homebrew repositories",
-      "avg_score": 0.9,
-      "line_score": 0.7,
-      "correct": true,
-      "correct_line": true,
+      "prediction": "The root cause of the incident is a combination of factors, including repository corruption, failed repository synchronization, and Git operation failures. The ",
+      "prediction_line": "[WARN] web-server: Failed to fetch repository updates from remote source error=timeout trace_id=req-e9b15f",
+      "avg_score": 0.0,
+      "line_score": 0.0,
+      "correct": false,
+      "correct_line": false,
       "parse_stats": {
-        "parsed_lines": 10,
-        "total_lines": 10,
+        "parsed_lines": 16,
+        "total_lines": 17,
         "parse_errors": 0
       }
     },
     {
       "id": "incident_012",
       "category": "Configuration",
-      "prediction": "The root cause of the incident appears to be a combination of incorrect VCL configuration and Manta backend unresponsiveness, leading to a failure in restarting",
-      "prediction_line": "[INFO] varnish: Received request to restart from VCL",
-      "avg_score": 0.6,
-      "line_score": 0.5,
+      "prediction": "The upstream service is experiencing a failure, causing multiple instances of failed health checks and increased latency. This is likely due to a network issue ",
+      "prediction_line": "[ERROR] load-balancer: Connection refused from upstream server trace_id=req-702031",
+      "avg_score": 0.2,
+      "line_score": 0.3,
       "correct": false,
       "correct_line": false,
       "parse_stats": {
-        "parsed_lines": 11,
-        "total_lines": 11,
+        "parsed_lines": 16,
+        "total_lines": 17,
         "parse_errors": 0
       }
     },
@@ -3709,7 +3709,7 @@
       "total": 10
     },
     "Network": {
-      "correct": 6,
+      "correct": 4,
       "total": 29
     },
     "CI-CD": {
@@ -3729,7 +3729,7 @@
       "total": 79
     },
     "Security": {
-      "correct": 1,
+      "correct": 0,
       "total": 18
     },
     "Memory": {
@@ -3744,23 +3744,23 @@
   "total_incidents": 250,
   "unscored_incidents": 0,
   "narrative": {
-    "mean_score": 0.271,
-    "accuracy_at_0.5": 0.208,
-    "accuracy_at_0.7": 0.048
+    "mean_score": 0.2584,
+    "accuracy_at_0.5": 0.192,
+    "accuracy_at_0.7": 0.036
   },
   "line": {
-    "mean_score": 0.1788,
-    "accuracy_at_0.5": 0.1008,
-    "accuracy_at_0.7": 0.0121
+    "mean_score": 0.1712,
+    "accuracy_at_0.5": 0.0887,
+    "accuracy_at_0.7": 0.004
   },
-  "overall_accuracy": 0.048,
-  "overall_accuracy_line": 0.0121,
+  "overall_accuracy": 0.036,
+  "overall_accuracy_line": 0.004,
   "config": {
     "pipeline_model": "llama3.2:3b",
     "judge_model": "qwen3:32b",
     "score_threshold": 0.7,
     "dataset": "symptom-only logs v2",
-    "run_date": "2026-07-09T01:47:14.289432"
+    "run_date": "2026-07-12T00:56:56.956960"
   },
   "judge": "qwen"
 }

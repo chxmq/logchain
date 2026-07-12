@@ -40,7 +40,7 @@ import ollama
 CONFIG = {
     "ollama_host": os.environ.get("OLLAMA_HOST", "http://localhost:11435"),
     "model": "llama3.2:3b",
-    "temperature": 0.2,
+    "temperature": 0.0,
     "train_ratio": 0.75,
     "random_seed": 42,
     "judges": {
@@ -158,7 +158,7 @@ Respond with ONLY a number between 0.0 and 1.0:"""
         try:
             if judge_type == "ollama":
                 response = self.client.generate(
-                    model=model, prompt=prompt, options={"temperature": 0.0}
+                    model=model, prompt=prompt, options={"temperature": 0.0, "seed": CONFIG["random_seed"]}
                 )
                 text = response.response.strip()
                 return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
@@ -187,7 +187,7 @@ Respond with ONLY a number between 0.0 and 1.0:"""
                     response = self.client.generate(
                         model=model,
                         prompt=prompt,
-                        options={"temperature": 0.0}
+                        options={"temperature": 0.0, "seed": CONFIG["random_seed"]}
                     )
                     text = response.response.strip()
                     # Strip <think>...</think> blocks from qwen3 responses
@@ -278,7 +278,7 @@ def run_pipeline(logs: str) -> dict:
             model=CONFIG["model"],
             prompt=summary_prompt(chain_text),
             format="json",
-            options={"temperature": CONFIG["temperature"], "num_ctx": 8192},
+            options={"temperature": CONFIG["temperature"], "seed": CONFIG["random_seed"], "num_ctx": 8192},
         )
         narrative = json.loads(resp.response).get("root_cause", "") or ""
     except Exception as e:
@@ -310,7 +310,7 @@ def refine_with_rag(narrative: str, chain_text: str, rag_context: str) -> str:
     response = client.generate(
         model=CONFIG["model"],
         prompt=prompt,
-        options={"temperature": CONFIG["temperature"], "num_ctx": 8192},
+        options={"temperature": CONFIG["temperature"], "seed": CONFIG["random_seed"], "num_ctx": 8192},
     )
     return response.response.strip()
 
