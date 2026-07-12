@@ -1,3 +1,4 @@
-# Homebrew Security Incident Aug 2018
-Root Cause: Token leak in Jenkins.
-An attacker found an API token in public build logs and used it to push to homebrew repositories.
+# Axis Communications: SquashFS panic from PL310 cache-coherency bug (2023-05-19)
+Root Cause: The ARM SoC's PL310 L2 cache controller defaulted to transforming non-cacheable memory transactions into cacheable no-allocate transactions. DMA buffers that had more than one mapping therefore returned stale cached data, corrupting the memory that the SquashFS root filesystem was read into; the decompressor then failed on the corrupt data and the kernel panicked. The fix was to add 'arm,shared-override' to the device tree so the controller honoured the non-cacheable attribute.
+Evidence: The console shows SQUASHFS errors ("zlib decompression failed, data probably corrupt", "Failed to read data block ... size 87427 starting at 0x17f712c") followed by a crash dump whose PANIC line is "Kernel panic - not syncing: squashfs read failed". These are downstream symptoms of the corrupted read; nothing in the telemetry names the PL310 cache controller or the coherency issue, which was found only by analysing the memory dump.
+Source: https://engineeringat.axis.com/kernel-debugging/ (Axis Communications engineering blog, "From crashdump to clarity: A kernel debugging adventure", published Nov 2023; console and crash-dump output transcribed verbatim from the post)

@@ -1,12 +1,8 @@
-2019-07-02 13:40:00 [INFO] waf-service: Deploying new WAF rule update to edge routers
-2019-07-02 13:41:00 [INFO] waf-service: WAF rule deployment completed across all edge locations
-2019-07-02 13:42:00 [WARNING] edge-router-001: High CPU utilization detected - 89%
-2019-07-02 13:42:15 [ERROR] edge-router-001: CPU exhaustion - regex processing taking excessive time
-2019-07-02 13:42:30 [CRITICAL] waf-service: Catastrophic backtracking detected in regex pattern .*(?:.*=.*)* 
-2019-07-02 13:42:45 [ERROR] edge-router-002: CPU at 100% - WAF rule regex causing infinite loop
-2019-07-02 13:43:00 [CRITICAL] load-balancer: Multiple edge routers unresponsive - activating failover
-2019-07-02 13:43:30 [ERROR] edge-router-003: WAF regex evaluation timeout exceeded
-2019-07-02 13:44:00 [WARNING] incident-response: Global traffic impact detected - 50% of requests failing
-2019-07-02 13:45:00 [INFO] ops-team: Initiating WAF rule rollback on all edge routers
-2019-07-02 13:46:00 [INFO] edge-router-001: WAF rule rollback completed - CPU normalizing
-2019-07-02 13:47:00 [INFO] monitoring: Edge router fleet recovering - traffic resuming
+13:47: Icinga reports: PROBLEM - PHP7 rendering on mw1256 is CRITICAL: HTTP CRITICAL: HTTP/1.1 500 Internal Server Error - 539 bytes in 0.041 second response time
+13:48: Icinga reports: PROBLEM - PHP7 rendering on mw1320 is CRITICAL: HTTP CRITICAL: HTTP/1.1 500 Internal Server Error - 106015 bytes in 0.181 second response time
+mw1320: ConfigException from line 53 of /srv/mediawiki/php-1.34.0-wmf.3/includes/config/GlobalVarConfig.php: GlobalVarConfig::get: undefined option: 'UseKeyHe`der'
+mw1256: Error from line 578 of /srv/mediawiki/php-1.34.0-wmf.3/includes/libs/rdbms/database/Database.php: Undefined class constant 'DBO_NOBUFFER'
+mw1271: Error from line 92 of /srv/mediawiki/php-1.34.0-wmf.3/vendor/wikibase/data-model-serialization/src/Deserializers/StatementDeserializer.php: Call to undefined method Wikibase\DataModel\Deserializers\StatementDeserializer:
+13:55: Icinga reports: PROBLEM - MediaWiki exceptions and fatals per minute on graphite1004 is CRITICAL: CRITICAL: 90.00% of data above the critical threshold [50.0]
+14:26: Icinga reports: RECOVERY - PHP7 rendering on mw1320 is OK: HTTP OK: HTTP/1.1 200 OK - 75404 bytes in 0.146 second response time
+14:44: Icinga reports: RECOVERY - PHP7 rendering on mw1256 is OK: HTTP OK: HTTP/1.1 200 OK - 75405 bytes in 1.031 second response time

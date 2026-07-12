@@ -1,8 +1,4 @@
-# Cloudflare Outage July 2, 2019
-Root Cause: CPU exhaustion caused by a single WAF rule regular expression that triggered catastrophic backtracking.
-Regex: `(?:(?:"|'|\]|\}|\d).*|.*(?:"|'|\]|\}|\d))$` (Simplified example from report)
-Timeline:
-- 13:42: WAF rule deployed
-- 13:43: Global CPU spike detected
-- 14:02: Global WAF disable implemented
-- 14:09: Restoration begins
+# Wikimedia: PHP7 opcache corruption after scap deploy (2019-05-07)
+Root Cause: During a routine MediaWiki configuration deployment via scap, PHP7's shared opcache became corrupted on several application servers. A race condition internal to PHP, triggered when scap invalidated the opcache, left stale and garbled compiled bytecode in memory, so affected servers raised fatal errors (a mangled config option name, a missing class constant, an undefined method) and returned HTTP 500s until each host's opcache was manually cleared with php7adm /opcache-free.
+Evidence: Icinga alerts show PHP7 rendering CRITICAL (HTTP 500) on mw1256/mw1320 and an exceptions-and-fatals spike; the per-host fatals are the tell-tale symptom of corrupted bytecode — a garbled option name ('UseKeyHe`der'), an undefined class constant ('DBO_NOBUFFER'), and a call to an undefined method — none of which name "opcache" or "corruption".
+Source: https://wikitech.wikimedia.org/wiki/Incidents/2019-05-07_opcache (Wikimedia incident documentation, CC BY-SA; telemetry transcribed verbatim from the report timeline)

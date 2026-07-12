@@ -1,10 +1,10 @@
 {
   "incident_id": "002",
-  "source": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
-  "root_cause": "A poorly written regular expression in a WAF rule caused CPU exhaustion (catastrophic backtracking) on edge routers.",
-  "root_cause_timestamp": "2019-07-02T13:42:00Z",
-  "category": "Network",
-  "severity": "Critical",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2019-05-07_opcache",
+  "root_cause": "During a routine MediaWiki configuration deployment via scap, PHP7's shared opcache became corrupted on several application servers. A race condition internal to PHP, triggered when scap invalidated the opcache, left stale and garbled compiled bytecode in memory, so affected servers raised fatal errors (a mangled config option name, a missing class constant, an undefined method) and returned HTTP 500s until each host's opcache was manually cleared with php7adm /opcache-free.",
+  "root_cause_timestamp": "2019-05-07T13:45:00Z",
+  "category": "Software",
+  "severity": "High",
   "logs_available": true,
-  "root_cause_in_logs": true
+  "root_cause_in_logs": false
 }

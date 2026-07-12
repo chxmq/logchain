@@ -1,10 +1,22 @@
-2018-08-05 14:30:00 [INFO] jenkins-server: Jenkins job 'homebrew-release' started successfully
-2018-08-05 14:31:15 [WARNING] jenkins-server: Jenkins API request detected from unknown IP address
-2018-08-05 14:31:20 [INFO] jenkins-server: Found GitHub personal access token in build log with write scopes
-2018-08-05 14:31:25 [ERROR] jenkins-server: Jenkins API request using leaked token to push changes to homebrew repositories
-2018-08-05 14:31:30 [CRITICAL] jenkins-server: Malicious commits detected and pushed to production branch
-2018-08-05 14:31:35 [INFO] security-alerts-service: New incident triggered - Security Incident detected
-2018-08-05 14:31:40 [WARNING] security-alerts-service: Potential token leak in Jenkins build logs
-2018-08-05 14:31:45 [ERROR] security-alerts-service: Token not properly secured, access revoked
-2018-08-05 14:32:00 [INFO] logging-service: Incident logged with severity Medium
-2018-08-05 14:32:10 [INFO] incident-response-team: Incident team notified and responding to the issue
+[   20.409287] SQUASHFS error: zlib end-of-stream not found (-3)
+[   20.409335] SQUASHFS error: zlib decompression failed, data probably corrupt
+[   20.409340] SQUASHFS error: Failed to read data block of (compressed) size 87427 starting at 0x17f712c
+
+KERNEL: vmlinux-4.9.206-axis5
+DUMPFILE: dump-20230519-123630.elf
+CPUS: 2 [OFFLINE: 1]
+DATE: Fri May 19 14:35:58 CEST 2023
+UPTIME: 00:00:20
+LOAD AVERAGE: 1.07, 0.24, 0.08
+TASKS: 276
+NODENAME: ax-accc8eda4b32
+RELEASE: 4.9.206-axis5
+VERSION: #1 SMP PREEMPT Thu Apr 27 01:32:02 UTC 2023
+MACHINE: armv7l (unknown Mhz)
+MEMORY: 512 MB
+PANIC: "Kernel panic - not syncing: squashfs read failed"
+PID: 893
+COMMAND: "smbd"
+TASK: d5479600 [THREAD_INFO: dc1b4000]
+CPU: 0
+STATE: TASK_RUNNING (PANIC)

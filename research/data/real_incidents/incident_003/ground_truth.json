@@ -1,10 +1,10 @@
 {
   "incident_id": "003",
-  "source": "https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
-  "root_cause": "Configuration typo in Atlanta router: deactivating a prefix-list instead of the term leaked all BGP routes with high local-preference.",
-  "root_cause_timestamp": "2020-07-17T21:12:00Z",
-  "category": "Network",
-  "severity": "Critical",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2019-09-23_s3_primary_db_master_crash",
+  "root_cause": "The s3 section's primary database master (db1075) suffered a RAID controller battery-backup-unit (BBU) failure that caused the host to crash completely. With the master gone, the s3 replicas could no longer connect and replication stopped, so the s3 wikis were switched to read-only until a replica was promoted to a new master.",
+  "root_cause_timestamp": "2019-09-22T18:40:38Z",
+  "category": "Infrastructure",
+  "severity": "High",
   "logs_available": true,
-  "root_cause_in_logs": true
+  "root_cause_in_logs": false
 }

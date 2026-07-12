@@ -1,3 +1,4 @@
-# NPM Outage Jan 28, 2014
-Root Cause: Varnish restart behavior.
-The `restart` command in VCL reset `req.backend` to the top-most defined backend.
+# Wikimedia: eqsin data centre isolated by dual transport-link loss (2023-01-10)
+Root Cause: The eqsin (Singapore) edge data centre reaches the core data centres over two transport links. One link was already down from a long-running fiber cut; the second link went down during planned maintenance by the transport provider, leaving eqsin with no path to the rest of the network. All eqsin hosts became unreachable and eqsin was depooled from DNS until a transport link was restored.
+Evidence: Icinga first reports BGP CRITICAL on cr3-eqsin and cr2-eqsin, then a cascade of "Host ... is DOWN: PING CRITICAL - Packet loss = 100%" across every eqsin host (bastion, DNS, prometheus, ncredir, load balancers, the routers themselves), followed by RECOVERY lines once traffic re-routed. The telemetry shows only lost reachability and dropped BGP sessions; the fiber cut and the provider's planned maintenance are not stated in any log line.
+Source: https://wikitech.wikimedia.org/wiki/Incidents/2023-01-10_eqsin_network_outage (Wikimedia incident documentation, CC BY-SA; telemetry transcribed verbatim from the report timeline)

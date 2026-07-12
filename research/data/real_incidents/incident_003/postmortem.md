@@ -1,7 +1,4 @@
-# Cloudflare Outage July 17, 2020
-Root Cause: BGP Route Leak in Atlanta. 
-Config Error: Removed prefix-list 6-SITE-LOCAL from the 'from' clause of a policy, causing it to match and export ALL routes.
-Timeline:
-- 20:25: Backbone link Newark-Chicago lost
-- 21:12: Atlanta config change (Start of outage)
-- 21:39: Atlanta router disabled, service restored
+# Wikimedia: s3 primary DB master crash (BBU failure) (2019-09-22)
+Root Cause: The s3 section's primary database master (db1075) suffered a RAID controller battery-backup-unit (BBU) failure that caused the host to crash completely. With the master gone, the s3 replicas could no longer connect and replication stopped, so the s3 wikis were switched to read-only until a replica was promoted to a new master.
+Evidence: A mysqld connection error on db1115 and an Icinga "Host db1075 is DOWN: PING CRITICAL - Packet loss = 100%" mark the master's disappearance, followed by MariaDB Slave IO CRITICAL alerts (Errno 2003, error reconnecting to master) fanning out across the s3 replicas (db2105, dbstore1004, db1095). The telemetry reports only connection loss and stopped replication; the underlying hardware BBU failure is not stated in any log line.
+Source: https://wikitech.wikimedia.org/wiki/Incidents/2019-09-23_s3_primary_db_master_crash (Wikimedia incident documentation, CC BY-SA; telemetry transcribed verbatim from the report)

@@ -1,10 +1,10 @@
 {
   "incident_id": "011",
-  "source": "https://brew.sh/2018/08/05/security-incident-disclosure/",
-  "root_cause": "A GitHub personal access token with write scopes was leaked in Jenkins build logs, allowing an attacker to push malicious commits.",
-  "root_cause_timestamp": "2018-08-05T00:00:00Z",
-  "category": "Security",
+  "source": "https://engineeringat.axis.com/kernel-debugging/",
+  "root_cause": "The ARM SoC's PL310 L2 cache controller defaulted to transforming non-cacheable memory transactions into cacheable no-allocate transactions. DMA buffers that had more than one mapping therefore returned stale cached data, corrupting the memory that the SquashFS root filesystem was read into; the decompressor then failed on the corrupt data and the kernel panicked. The fix was to add 'arm,shared-override' to the device tree so the controller honoured the non-cacheable attribute.",
+  "root_cause_timestamp": "2023-05-19T14:35:58Z",
+  "category": "Memory",
   "severity": "Medium",
   "logs_available": true,
-  "root_cause_in_logs": true
+  "root_cause_in_logs": false
 }

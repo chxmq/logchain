@@ -1,10 +1,10 @@
 {
   "incident_id": "012",
-  "source": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html",
-  "root_cause": "Fastly/Varnish 'restart' command reset the request backend to the first one in the VCL list (Manta) instead of the intended pool.",
-  "root_cause_timestamp": "2014-01-28T00:00:00Z",
-  "category": "Configuration",
+  "source": "https://wikitech.wikimedia.org/wiki/Incidents/2023-01-10_eqsin_network_outage",
+  "root_cause": "The eqsin (Singapore) edge data centre reaches the core data centres over two transport links. One link was already down from a long-running fiber cut; the second link went down during planned maintenance by the transport provider, leaving eqsin with no path to the rest of the network. All eqsin hosts became unreachable and eqsin was depooled from DNS until a transport link was restored.",
+  "root_cause_timestamp": "2023-01-10T16:44:00Z",
+  "category": "Network",
   "severity": "High",
   "logs_available": true,
-  "root_cause_in_logs": true
+  "root_cause_in_logs": false
 }
