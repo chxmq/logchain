@@ -1,0 +1,1000 @@
+{
+  "metadata": {
+    "description": "Dose-response between evidence explicitness E(i) and per-incident v1 judge score. E(i) = leakage_ratio(root_cause, logs_leaky.txt) from research/tools/check_log_leakage.py: fraction of root-cause content words (lower-cased [a-z]{4,} minus stopwords) present in the leaky v1 logs. v1 scores from the positive-control checkpoint (pipeline llama3.2:3b, judge gpt-4o-mini).",
+    "e_source": "research/data/real_incidents/<id>/logs_leaky.txt vs ground_truth.json root_cause",
+    "score_source": "research/results/positive_control/checkpoint.jsonl (v1_score)",
+    "statistic": "Spearman rank correlation (scipy.stats.spearmanr)",
+    "generated": "2026-07-11",
+    "generated_by": "research/results/leakage_dose/compute_dose_response.py"
+  },
+  "spearman_rho": 0.385745,
+  "p_value": 2.1695569851664745e-08,
+  "n": 197,
+  "incidents": [
+    {
+      "incident_id": "incident_001",
+      "E": 0.6875,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_004",
+      "E": 0.416667,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_005",
+      "E": 0.272727,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_006",
+      "E": 0.444444,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_007",
+      "E": 0.666667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_008",
+      "E": 0.533333,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_009",
+      "E": 0.5,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_010",
+      "E": 0.272727,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_013",
+      "E": 0.571429,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_014",
+      "E": 0.846154,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_015",
+      "E": 1.0,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_016",
+      "E": 0.666667,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_017",
+      "E": 1.0,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_018",
+      "E": 0.333333,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_019",
+      "E": 0.666667,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_020",
+      "E": 0.833333,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_021",
+      "E": 0.636364,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_022",
+      "E": 0.909091,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_023",
+      "E": 1.0,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_024",
+      "E": 0.636364,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_025",
+      "E": 0.3,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_026",
+      "E": 0.555556,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_027",
+      "E": 0.75,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_028",
+      "E": 0.583333,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_029",
+      "E": 0.9,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_030",
+      "E": 0.666667,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_031",
+      "E": 0.75,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_032",
+      "E": 0.727273,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_033",
+      "E": 0.777778,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_034",
+      "E": 0.727273,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_035",
+      "E": 0.818182,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_036",
+      "E": 0.769231,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_037",
+      "E": 0.857143,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_038",
+      "E": 0.818182,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_039",
+      "E": 0.846154,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_040",
+      "E": 0.666667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_041",
+      "E": 0.6,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_042",
+      "E": 0.785714,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_043",
+      "E": 0.75,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_044",
+      "E": 0.875,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_045",
+      "E": 0.636364,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_046",
+      "E": 0.75,
+      "v1_score": 0.1
+    },
+    {
+      "incident_id": "incident_047",
+      "E": 0.583333,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_048",
+      "E": 1.0,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_049",
+      "E": 0.375,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_050",
+      "E": 0.454545,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_051",
+      "E": 0.727273,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_052",
+      "E": 0.833333,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_053",
+      "E": 0.916667,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_054",
+      "E": 0.818182,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_055",
+      "E": 0.615385,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_056",
+      "E": 0.857143,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_057",
+      "E": 0.6,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_058",
+      "E": 0.888889,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_059",
+      "E": 0.8,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_060",
+      "E": 1.0,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_061",
+      "E": 0.583333,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_062",
+      "E": 0.583333,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_063",
+      "E": 0.75,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_064",
+      "E": 0.466667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_065",
+      "E": 0.25,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_066",
+      "E": 0.333333,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_067",
+      "E": 0.7,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_068",
+      "E": 1.0,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_069",
+      "E": 0.428571,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_070",
+      "E": 0.5,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_071",
+      "E": 0.5,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_072",
+      "E": 0.357143,
+      "v1_score": 0.5
+    },
+    {
+      "incident_id": "incident_073",
+      "E": 0.0,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_074",
+      "E": 1.0,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_075",
+      "E": 0.666667,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_076",
+      "E": 0.727273,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_077",
+      "E": 0.8,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_078",
+      "E": 0.533333,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_079",
+      "E": 0.5,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_080",
+      "E": 0.266667,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_081",
+      "E": 0.5,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_082",
+      "E": 0.444444,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_083",
+      "E": 0.25,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_084",
+      "E": 0.375,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_085",
+      "E": 0.875,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_086",
+      "E": 0.222222,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_087",
+      "E": 0.444444,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_088",
+      "E": 1.0,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_089",
+      "E": 0.538462,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_090",
+      "E": 0.357143,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_091",
+      "E": 0.384615,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_092",
+      "E": 0.636364,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_093",
+      "E": 0.444444,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_094",
+      "E": 0.5,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_095",
+      "E": 0.666667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_096",
+      "E": 0.25,
+      "v1_score": 0.5
+    },
+    {
+      "incident_id": "incident_097",
+      "E": 0.611111,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_098",
+      "E": 0.272727,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_099",
+      "E": 0.75,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_100",
+      "E": 1.0,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_101",
+      "E": 1.0,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_102",
+      "E": 0.4,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_103",
+      "E": 0.0,
+      "v1_score": 0.1
+    },
+    {
+      "incident_id": "incident_104",
+      "E": 0.571429,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_105",
+      "E": 0.666667,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_106",
+      "E": 0.7,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_107",
+      "E": 0.357143,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_108",
+      "E": 0.9,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_109",
+      "E": 0.8,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_110",
+      "E": 0.181818,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_111",
+      "E": 0.444444,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_112",
+      "E": 0.333333,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_113",
+      "E": 0.25,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_114",
+      "E": 0.615385,
+      "v1_score": 0.0
+    },
+    {
+      "incident_id": "incident_115",
+      "E": 0.285714,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_116",
+      "E": 0.375,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_117",
+      "E": 0.615385,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_118",
+      "E": 0.166667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_119",
+      "E": 0.75,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_120",
+      "E": 0.0625,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_121",
+      "E": 0.266667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_122",
+      "E": 0.3,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_123",
+      "E": 0.0,
+      "v1_score": 0.1
+    },
+    {
+      "incident_id": "incident_124",
+      "E": 0.285714,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_125",
+      "E": 0.647059,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_126",
+      "E": 0.5,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_127",
+      "E": 0.7,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_128",
+      "E": 0.384615,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_129",
+      "E": 0.142857,
+      "v1_score": 0.5
+    },
+    {
+      "incident_id": "incident_130",
+      "E": 0.642857,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_131",
+      "E": 0.0,
+      "v1_score": 0.0
+    },
+    {
+      "incident_id": "incident_132",
+      "E": 0.266667,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_133",
+      "E": 0.333333,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_134",
+      "E": 0.25,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_135",
+      "E": 0.727273,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_136",
+      "E": 0.333333,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_137",
+      "E": 0.083333,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_138",
+      "E": 0.3,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_139",
+      "E": 0.571429,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_140",
+      "E": 0.533333,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_141",
+      "E": 0.75,
+      "v1_score": 0.1
+    },
+    {
+      "incident_id": "incident_142",
+      "E": 0.2,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_143",
+      "E": 1.0,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_144",
+      "E": 0.4,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_145",
+      "E": 0.666667,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_146",
+      "E": 1.0,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_147",
+      "E": 0.571429,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_148",
+      "E": 0.461538,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_149",
+      "E": 0.75,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_150",
+      "E": 0.375,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_151",
+      "E": 0.166667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_154",
+      "E": 0.529412,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_155",
+      "E": 0.428571,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_156",
+      "E": 0.5,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_157",
+      "E": 0.5,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_158",
+      "E": 0.75,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_159",
+      "E": 1.0,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_160",
+      "E": 0.625,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_161",
+      "E": 0.5,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_162",
+      "E": 0.909091,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_163",
+      "E": 0.222222,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_164",
+      "E": 0.857143,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_165",
+      "E": 0.166667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_166",
+      "E": 0.7,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_167",
+      "E": 0.333333,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_168",
+      "E": 0.666667,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_169",
+      "E": 0.666667,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_170",
+      "E": 0.428571,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_171",
+      "E": 0.571429,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_172",
+      "E": 0.444444,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_173",
+      "E": 0.5,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_174",
+      "E": 0.538462,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_175",
+      "E": 1.0,
+      "v1_score": 0.1
+    },
+    {
+      "incident_id": "incident_176",
+      "E": 0.666667,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_177",
+      "E": 0.833333,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_178",
+      "E": 0.4,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_179",
+      "E": 0.1875,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_180",
+      "E": 0.375,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_181",
+      "E": 0.857143,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_182",
+      "E": 0.181818,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_183",
+      "E": 0.909091,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_184",
+      "E": 0.545455,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_185",
+      "E": 0.625,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_186",
+      "E": 1.0,
+      "v1_score": 0.6
+    },
+    {
+      "incident_id": "incident_187",
+      "E": 0.4375,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_188",
+      "E": 0.0,
+      "v1_score": 0.2
+    },
+    {
+      "incident_id": "incident_189",
+      "E": 0.416667,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_190",
+      "E": 0.4,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_191",
+      "E": 1.0,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_193",
+      "E": 0.571429,
+      "v1_score": 0.3
+    },
+    {
+      "incident_id": "incident_194",
+      "E": 0.5,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_195",
+      "E": 0.714286,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_196",
+      "E": 1.0,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_197",
+      "E": 0.727273,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_198",
+      "E": 0.555556,
+      "v1_score": 0.9
+    },
+    {
+      "incident_id": "incident_199",
+      "E": 0.571429,
+      "v1_score": 0.1
+    },
+    {
+      "incident_id": "incident_200",
+      "E": 0.666667,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_236",
+      "E": 0.552632,
+      "v1_score": 0.4
+    },
+    {
+      "incident_id": "incident_237",
+      "E": 0.53125,
+      "v1_score": 0.7
+    },
+    {
+      "incident_id": "incident_238",
+      "E": 0.414634,
+      "v1_score": 0.8
+    },
+    {
+      "incident_id": "incident_239",
+      "E": 0.394737,
+      "v1_score": 0.7
+    }
+  ]
+}
