@@ -9,7 +9,7 @@ the ground-truth root cause. Incidents added after the repair never had v1
 logs, so the positive control (exp11) cannot include them unless the leaky
 condition is generated deliberately, as a controlled treatment. This script
 reproduces the original prompt shape and model (llama3.2:3b, temperature
-0.7) and writes to logs_leaky_v1.txt ONLY. It never touches logs.txt, and
+0.7) and writes to logs_leaky.txt ONLY. It never touches logs.txt, and
 check_log_leakage.py continues to gate logs.txt as usual.
 
 Usage:
@@ -46,7 +46,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="single incident, e.g. incident_236")
     ap.add_argument("--missing", action="store_true",
-                    help="all synthetic incidents lacking logs_leaky_v1.txt")
+                    help="all synthetic incidents lacking logs_leaky.txt")
     args = ap.parse_args()
 
     client = ollama.Client(host=os.environ.get("OLLAMA_HOST", "http://localhost:11435"),
@@ -57,7 +57,7 @@ def main():
     done = 0
     for d in dirs:
         gt_path, pm_path = d / "ground_truth.json", d / "postmortem.md"
-        out = d / "logs_leaky_v1.txt"
+        out = d / "logs_leaky.txt"
         if not gt_path.exists():
             continue
         gt = json.loads(gt_path.read_text())

@@ -87,7 +87,7 @@ def main():
     oc = OpenAI()
 
     cases = sorted(d for d in INCIDENT_DIR.glob("incident_*")
-                   if (d / "logs_leaky_v1.txt").exists() and d.name in v2_scores)
+                   if (d / "logs_leaky.txt").exists() and d.name in v2_scores)
     if os.environ.get("SMOKE_TEST"):
         cases = cases[:5]
     print(f"Positive control over {len(cases)} incidents with v1 logs + v2 scores")
@@ -99,7 +99,7 @@ def main():
             continue
         gt = json.loads((d / "ground_truth.json").read_text())["root_cause"]
         try:
-            pred = narrative_for((d / "logs_leaky_v1.txt").read_text(), client)
+            pred = narrative_for((d / "logs_leaky.txt").read_text(), client)
             s = judge(oc, pred, gt)
         except Exception as e:
             print(f"[{i}/{len(cases)}] {d.name}: FAILED {type(e).__name__}: {e}")

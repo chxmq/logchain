@@ -13,7 +13,7 @@ This script regenerates logs so that they:
   - pass the leakage validator in check_log_leakage.py before being
     accepted (retrying up to --attempts times per incident).
 
-Originals are preserved as logs_leaky_v1.txt the first time an incident
+Originals are preserved as logs_leaky.txt the first time an incident
 is regenerated.  Incidents whose ground_truth.json has
 "logs_available": true (real production logs) are never touched.
 
@@ -55,11 +55,11 @@ import ollama
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 INCIDENT_DIR = PROJECT_ROOT / "data" / "real_incidents"
-BACKUP_NAME = "logs_leaky_v1.txt"
+BACKUP_NAME = "logs_leaky.txt"
 
 CONFIG = {
     "ollama_host": os.environ.get("OLLAMA_HOST", "http://localhost:11435"),
-    "model": "llama3.2:3b",
+    "model": "qwen2.5-coder:32b",
     "temperature": 0.7,
     "attempts": 6,
     "max_leakage_ratio": 0.35,

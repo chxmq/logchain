@@ -1,6 +1,6 @@
 # Real-World Incidents Dataset
 
-A curated dataset of **200 real-world production incidents** from 50+ companies, used to evaluate LogChain's root cause analysis capabilities.
+A curated dataset of **250 incidents** (200 synthetic-log + 50 real-log) drawn from **113 organizations**, used to evaluate LogChain's root cause analysis capabilities. Incident IDs run `incident_001`..`incident_250`.
 
 ## Dataset Structure
 
@@ -15,8 +15,12 @@ real_incidents/
 │   └── ground_truth.json  # Annotated root cause
 ├── incident_002/
 │   └── ...
-└── incident_200/
+└── incident_250/          # IDs run incident_001..incident_250
 ```
+
+The corpus spans two strata: 200 synthetic-log incidents (LLM-generated
+logs) and 50 real-log incidents. Per-incident `logs.txt` content differs
+accordingly.
 
 ## Usage
 
