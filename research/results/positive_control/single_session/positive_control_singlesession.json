@@ -1,0 +1,43 @@
+{
+  "description": "Single-session positive control: leaky-arm narratives regenerated tonight with the identical pipeline (llama3.2:3b, T=0.2); BOTH arms then judged interleaved in one session by one judge (gpt-4o-mini, T=0) with the experiments' existing judge prompt. Removes the cross-run judging confound; note the leaky arm's narratives are regenerated (full text was never stored), so generation-session identity for that arm is inherently unrecoverable.",
+  "n": 197,
+  "excluded_regen_failures": [],
+  "v1_mean": 0.6081,
+  "v2_mean": 0.2223,
+  "inflation_ratio": 2.735,
+  "inflation_ratio_ci95": [
+    2.485,
+    3.007
+  ],
+  "spearman_dose_response": {
+    "rho": 0.3835,
+    "p_value": 2.6524643835354424e-08,
+    "n": 197
+  },
+  "paper_reference_values": {
+    "inflation_ratio": 2.692,
+    "ci95": [
+      2.449,
+      2.957
+    ],
+    "spearman_rho": 0.386
+  },
+  "cross_session_diagnostics": {
+    "stored_v1_mean": 0.6041,
+    "stored_v2_mean": 0.2244,
+    "stored_ratio": 2.692,
+    "mean_abs_diff_v1_fresh_vs_stored": 0.1137,
+    "mean_abs_diff_v2_fresh_vs_stored": 0.0051,
+    "note_v1": "v1 diff conflates judge-session change AND narrative regeneration; v2 diff isolates the judge-session effect on identical text."
+  },
+  "v1_regeneration_prefix_similarity": {
+    "mean": 0.5844,
+    "median": 0.5563,
+    "note": "difflib ratio between stored 160-char v1 prediction prefix and tonight's regenerated narrative prefix"
+  },
+  "judge": "gpt-4o-mini",
+  "judge_temperature": 0.0,
+  "pipeline_model": "llama3.2:3b",
+  "seed": 42,
+  "bootstrap_resamples": 10000
+}

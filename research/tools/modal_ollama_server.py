@@ -41,23 +41,38 @@ import modal
 GPU_TYPE = os.environ.get("MODAL_GPU", "A10G")  # A10G / L4 / L40S / A100
 OLLAMA_PORT = 11434
 
-app = modal.App("graphrca-ollama")
+# APP_NAME / MODAL_VOLUME / MODAL_MODELS let a second, larger-GPU server run
+# alongside the default one, e.g. for llama3.3:70b:
+#   APP_NAME=graphrca-ollama-70b MODAL_GPU=A100-80GB MODAL_VOLUME=graphrca-ollama-70b-models \
+#   MODAL_MODELS=llama3.3:70b modal deploy research/tools/modal_ollama_server.py
+SERVER_ENV = {
+    "APP_NAME": os.environ.get("APP_NAME", "graphrca-ollama"),
+    "MODAL_VOLUME": os.environ.get("MODAL_VOLUME", "graphrca-ollama-models"),
+    "MODAL_MODELS": os.environ.get("MODAL_MODELS", "llama3.2:3b,qwen2.5-coder:32b,qwen3:32b,nomic-embed-text"),
+    # concurrent request slots per loaded model (ollama default when unset)
+    "OLLAMA_NUM_PARALLEL": os.environ.get("OLLAMA_NUM_PARALLEL", ""),
+    # per-slot context; unset lets ollama size it to the GPU, which on an A100
+    # means the model maximum (40k for qwen3) and a slow, fragile load
+    "OLLAMA_CONTEXT_LENGTH": os.environ.get("OLLAMA_CONTEXT_LENGTH", ""),
+}
+app = modal.App(SERVER_ENV["APP_NAME"])
 
 image = (
     modal.Image.debian_slim()
     .apt_install("curl", "ca-certificates", "zstd", "pciutils")
     .run_commands("curl -fsSL https://ollama.com/install.sh | sh")
+    .env(SERVER_ENV)  # the container re-imports this module and must see the same settings
 )
 
 # Persistent model cache: survives container restarts so `ollama pull`
 # happens once per model, not once per session.
-models_volume = modal.Volume.from_name("graphrca-ollama-models", create_if_missing=True)
+models_volume = modal.Volume.from_name(SERVER_ENV["MODAL_VOLUME"], create_if_missing=True)
 
 
 # Models guaranteed available when the server reports ready.  First-time
 # downloads land in the volume and are committed, so later cold starts are
 # just a volume mount, not a re-download.
-REQUIRED_MODELS = ["llama3.2:3b", "qwen2.5-coder:32b", "qwen3:32b", "nomic-embed-text"]
+REQUIRED_MODELS = SERVER_ENV["MODAL_MODELS"].split(",")
 
 
 @app.function(
@@ -68,7 +83,7 @@ REQUIRED_MODELS = ["llama3.2:3b", "qwen2.5-coder:32b", "qwen3:32b", "nomic-embed
     scaledown_window=60 * 10,   # scale to zero after 10 idle minutes
     max_containers=1,           # single instance: no stale-volume split brain
 )
-@modal.web_server(port=OLLAMA_PORT, startup_timeout=60 * 30)
+@modal.web_server(port=OLLAMA_PORT, startup_timeout=60 * 30, requires_proxy_auth=False)
 def serve():
     import time
     import urllib.request
@@ -80,6 +95,9 @@ def serve():
     # Keep the model loaded between requests within a session; reloading a
     # 32B model per request would dominate runtime.
     env["OLLAMA_KEEP_ALIVE"] = "30m"
+    for key in ("OLLAMA_NUM_PARALLEL", "OLLAMA_CONTEXT_LENGTH"):
+        if SERVER_ENV[key]:
+            env[key] = SERVER_ENV[key]
     subprocess.Popen(["ollama", "serve"], env=env)
 
     # Wait for the local API before pulling.
