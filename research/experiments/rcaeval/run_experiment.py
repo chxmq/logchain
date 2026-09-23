@@ -181,6 +181,36 @@ def service_hit(ranked_component: str, gt_service: str) -> bool:
     return c == g or c.startswith(g + "-") or c.startswith(g + "_")
 
 
+def strict_hit(ranked_component: str, gt_service: str) -> bool:
+    """Sensitivity variant: exact container-name match only (no sidecars)."""
+    return ranked_component.lower() == gt_service.lower()
+
+
+# Fault directories are {service}_{fault}, optionally with an injection-variant
+# suffix (RE3-TT ships ts-route-service_f3_1).  A plain rsplit("_", 1) turns
+# that into service "ts-route-service_f3" / fault "1", which can never match.
+FAULT_DIR_RE = re.compile(
+    r"^(?P<service>.+?)_(?P<fault>cpu|mem|disk|delay|loss|socket|f\d)(?:_\d+)?$")
+
+
+def parse_fault_dir(name: str) -> tuple:
+    m = FAULT_DIR_RE.match(name)
+    if not m:
+        raise ValueError(f"unrecognized fault directory: {name}")
+    return m["service"], m["fault"]
+
+
+def score_rankings(rec: dict, gt_service: str) -> dict:
+    """(Re)derive accuracy flags from the stored top-5 rankings, so a label
+    correction never requires re-running the ranking over raw telemetry."""
+    for variant in ("graph", "mention"):
+        ranking = rec[f"top5_{variant}"]
+        for k in range(1, 6):
+            rec[f"{variant}_acc@{k}"] = any(service_hit(c, gt_service) for c in ranking[:k])
+            rec[f"{variant}_strict_acc@{k}"] = any(strict_hit(c, gt_service) for c in ranking[:k])
+    return rec
+
+
 def evaluate_case(case_dir: Path, gt_service: str) -> dict:
     entries, pre_rows, post_rows = load_case_entries(case_dir)
     rec = {
@@ -191,34 +221,16 @@ def evaluate_case(case_dir: Path, gt_service: str) -> dict:
     for variant, ranking in (("graph", rank_services(entries)),
                              ("mention", rank_by_mention_diff(pre_rows, post_rows))):
         rec[f"top5_{variant}"] = ranking[:5]
-        for k in range(1, 6):
-            rec[f"{variant}_acc@{k}"] = any(service_hit(c, gt_service) for c in ranking[:k])
-    return rec
+    return score_rankings(rec, gt_service)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", default=None, help="e.g. RE2-SS (default: all unzipped RE* dirs)")
+    parser.add_argument("--from-checkpoint", action="store_true",
+                        help="re-derive labels and re-score the checkpointed rankings "
+                             "without the raw telemetry (no unzip needed)")
     args = parser.parse_args()
-
-    datasets = ([DATA_DIR / args.dataset] if args.dataset
-                else sorted(p for p in DATA_DIR.iterdir() if p.is_dir() and p.name.startswith("RE")))
-    cases = []
-    for ds in datasets:
-        for inject in ds.rglob("inject_time.txt"):
-            case_dir = inject.parent
-            if not (case_dir / "logs.csv").exists():
-                continue
-            # dirname pattern: .../{service}_{fault}/{instance}
-            fault_dir = case_dir.parent.name        # e.g. payment_disk
-            gt_service = fault_dir.rsplit("_", 1)[0]
-            fault = fault_dir.rsplit("_", 1)[1]
-            cases.append((case_dir, gt_service, fault, ds.name))
-
-    if os.environ.get("SMOKE_TEST"):
-        cases = cases[:3]
-        print(f"SMOKE TEST: {len(cases)} cases")
-    print(f"Evaluating {len(cases)} cases from {[d.name for d in datasets]}")
 
     OUT_DIR.mkdir(exist_ok=True)
     checkpoint = OUT_DIR / "checkpoint.jsonl"
@@ -231,11 +243,36 @@ def main():
             except json.JSONDecodeError:
                 continue
 
+    cases = []
+    if args.from_checkpoint:
+        datasets = []
+        for rel in sorted(done):
+            # rel pattern: {system}/{system}/{service}_{fault}/{instance}
+            gt_service, fault = parse_fault_dir(Path(rel).parent.name)
+            cases.append((DATA_DIR / rel, gt_service, fault, rel.split("/")[0]))
+    else:
+        datasets = ([DATA_DIR / args.dataset] if args.dataset
+                    else sorted(p for p in DATA_DIR.iterdir() if p.is_dir() and p.name.startswith("RE")))
+        for ds in datasets:
+            for inject in ds.rglob("inject_time.txt"):
+                case_dir = inject.parent
+                if not (case_dir / "logs.csv").exists():
+                    continue
+                # dirname pattern: .../{service}_{fault}[_{variant}]/{instance}
+                gt_service, fault = parse_fault_dir(case_dir.parent.name)
+                cases.append((case_dir, gt_service, fault, ds.name))
+
+    if os.environ.get("SMOKE_TEST"):
+        cases = cases[:3]
+        print(f"SMOKE TEST: {len(cases)} cases")
+    print(f"Evaluating {len(cases)} cases from {[d.name for d in datasets] or 'checkpoint'}")
+
     results = []
     for i, (case_dir, gt, fault, system) in enumerate(cases, 1):
         rel = str(case_dir.relative_to(DATA_DIR))
         if rel in done:
-            rec = done[rel]
+            rec = score_rankings(done[rel], gt)
+            rec.update(gt_service=gt, fault=fault, system=system)
         else:
             try:
                 rec = evaluate_case(case_dir, gt)
@@ -249,13 +286,24 @@ def main():
         results.append(rec)
         print(f"[{i}/{len(cases)}] {rel}: gt={gt} graph@5={rec['graph_acc@5']} mention@5={rec['mention_acc@5']} (n={rec['n_entries']})")
 
+    if not os.environ.get("SMOKE_TEST"):
+        # Persist the corrected labels/flags so the checkpoint and the report agree.
+        with open(checkpoint, "w") as fh:
+            for rec in results:
+                fh.write(json.dumps(rec) + "\n")
+
     def agg(rows, variant):
         out = {f"acc@{k}": round(statistics.mean(r[f"{variant}_acc@{k}"] for r in rows), 4) for k in range(1, 6)}
         out["avg@5"] = round(statistics.mean(out[f"acc@{k}"] for k in range(1, 6)), 4)
+        strict = [statistics.mean(r[f"{variant}_strict_acc@{k}"] for r in rows) for k in range(1, 6)]
+        out["strict_acc@5"] = round(strict[-1], 4)
+        out["strict_avg@5"] = round(statistics.mean(strict), 4)
         out["n"] = len(rows)
         return out
 
     report = {"config": {**CONFIG, "run_date": datetime.now().isoformat(),
+                         "matching": "acc/avg: container is the GT service or its sidecar/db "
+                                     "(carts-db -> carts); strict_*: exact container name",
                          "variants": {"graph": "graph-aware severity ranking (GraphGenerator roots)",
                                       "mention": "pre/post symptomatic-mention differential"}}}
     for variant in ("graph", "mention"):
