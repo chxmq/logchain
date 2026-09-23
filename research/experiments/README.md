@@ -25,6 +25,11 @@ cd research/experiments/multi_judge_validation && python run_experiment.py --jud
 | `rcaeval/` | Real-log structural validation (no LLM) | Exact-match localization accuracy on the public RCAEval benchmark, by fault class |
 | `positive_control/` | Leakage positive control | Score inflation between answer-leaking and symptom-only logs on identical incidents |
 | `cross_family/` | Second-order (stylistic) leakage control | Same-family vs cross-family log generation, checked for a residual leakage signal |
+| `withheld_cause/` | Withheld-cause control | Logs regenerated from a context that never contains the root cause, vs. the instructed-withholding gated logs (upper bound on residual leakage) |
+| `positive_control/run_multi_judge.py` | Positive control under every judge | The same leaky/gated narratives judged by all three judge families in one interleaved session; `analyze_inflation.py` gives percentile + BCa CIs |
+| `rag_real_world/fold_split_reanalysis.py` | Pilot protocol at full scale | RAG effect under the pilot's 75/25 split (as 4-fold CV) vs. leave-one-out |
+| `rcaeval/evidence_explicitness.py` | Evidence explicitness on RCAEval | Per-case E from the raw telemetry (read from the Zenodo zips) and its relation to fault class and accuracy |
+| `parser_accuracy/edge_provenance.py` | Correlation-edge provenance | Share of chain edges built on identifiers vs. the component fallback; in-domain component accuracy |
 
 ## Dataset
 
