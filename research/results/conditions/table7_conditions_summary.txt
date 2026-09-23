@@ -1,0 +1,36 @@
+TABLE 7 (v3) — Conditions: zero-shot vs pipeline vs RAG
+Corpus: 50 real + 200 synthetic = 250 (honest symptom-only logs)   |   temp 0 everywhere; seed 42 on ollama gen/judge
+
+judge      zero-shot    pipeline       RAG    RAG-pipe
+gpt           0.2812      0.2452    0.2036     -0.0416
+groq          0.1966      0.1692    0.1244     -0.0391
+qwen           0.368      0.3014    0.2738     -0.0302
+
+Pooled per incident (one delta per incident, mean over judges):
+  parity (zero - pipe): mean 0.0566  n=250 (nz=221)  Wilcoxon p=4.63e-07
+  RAG    (rag  - pipe): mean -0.0372  n=250 (nz=211)  Wilcoxon p=1.22e-08
+
+Per-judge parity (zero - pipe), paired n:
+  gpt    mean 0.036  paired n=250 (nz=147)  p=0.000213
+  groq   mean 0.0802  paired n=116 (nz=59)  p=0.000215
+  qwen   mean 0.0627  paired n=236 (nz=180)  p=5.62e-05
+
+Llama zero-shot subset: scored 116 (['incident_001', 'incident_116']), missing 134 incl. 46 real-log
+  pipeline under gpt: scored 0.2043 vs missing 0.2806 (MW p=8.1e-05)
+  pipeline under groq: scored 0.1164 vs missing 0.2149 (MW p=0.000284)
+  pipeline under qwen: scored 0.2543 vs missing 0.3422 (MW p=0.008571)
+  parity, GPT+Qwen only, all incidents: mean 0.0486 n=250 p=1.39e-05
+  parity on Llama subset, gpt: mean 0.0112 n=116 p=0.213
+  parity on Llama subset, groq: mean 0.0802 n=116 p=0.000215
+  parity on Llama subset, qwen: mean 0.0525 n=102 p=0.019
+
+Per-judge RAG-pipe Wilcoxon:
+  gpt    mean -0.0416  n=250 (nz=140)  p=3.1e-08
+  groq   mean -0.0391  n=238 (nz=109)  p=1.28e-05
+  qwen   mean -0.0302  n=237 (nz=167)  p=0.00679
+
+Zero-shot cross-judge matrix (row=judge, col=model scored):
+judge\model        gpt      groq      qwen
+gpt             0.2812    0.2172    0.2648
+groq            0.2379    0.1966    0.2309
+qwen            0.3753    0.2903     0.368
