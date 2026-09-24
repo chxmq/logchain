@@ -1,0 +1,33 @@
+{
+  "n_incidents": 249,
+  "errors": [
+    "incident_224"
+  ],
+  "all": {
+    "n": 249,
+    "edges": 2711,
+    "fallback_edge_share": 0.1099,
+    "entries_with_id_share": 0.7551,
+    "incidents_with_any_fallback_edge": 21,
+    "component_exact_match": 0.9308,
+    "component_checked": 3567
+  },
+  "synthetic": {
+    "n": 200,
+    "edges": 2394,
+    "fallback_edge_share": 0.0008,
+    "entries_with_id_share": 0.993,
+    "incidents_with_any_fallback_edge": 2,
+    "component_exact_match": 0.9308,
+    "component_checked": 3567
+  },
+  "real": {
+    "n": 49,
+    "edges": 317,
+    "fallback_edge_share": 0.9338,
+    "entries_with_id_share": 0.0299,
+    "incidents_with_any_fallback_edge": 19,
+    "component_exact_match": null,
+    "component_checked": 0
+  }
+}

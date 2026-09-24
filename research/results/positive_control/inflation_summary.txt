@@ -1,0 +1,11 @@
+pipeline (original, two sessions)    n=197  0.604/0.224 = 2.69x  pct [2.449, 2.956]  BCa [2.442, 2.949]
+pipeline (single session)            n=197  0.608/0.222 = 2.73x  pct [2.489, 3.01]  BCa [2.484, 3.002]
+random line                          n=197  0.257/0.149 = 1.72x  pct [1.515, 1.953]  BCa [1.522, 1.961]
+top-content line                     n=197  0.302/0.167 = 1.81x  pct [1.673, 1.959]  BCa [1.675, 1.963]
+highest-severity line                n=197  0.341/0.156 = 2.18x  pct [1.972, 2.405]  BCa [1.981, 2.414]
+GPT-4o-mini zero-shot                n=197  0.684/0.229 = 2.99x  pct [2.695, 3.328]  BCa [2.689, 3.316]
+Llama-3.3-70B zero-shot              n=197  0.685/0.226 = 3.03x  pct [2.72, 3.397]  BCa [2.719, 3.397]
+gpt                                  n=197  0.606/0.225 = 2.69x  pct [2.449, 2.962]  BCa [2.438, 2.953]
+llama                                n=197  0.612/0.156 = 3.92x  pct [3.396, 4.552]  BCa [3.374, 4.529]
+qwen                                 n=197  0.680/0.268 = 2.54x  pct [2.257, 2.874]  BCa [2.248, 2.865]
+Written: /Users/champ/GraphRCA/research/results/positive_control/inflation_summary.json

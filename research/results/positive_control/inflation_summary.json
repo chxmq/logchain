@@ -1,0 +1,149 @@
+{
+  "judge": "gpt-4o-mini (T=0)",
+  "boot_n": 10000,
+  "seed": 42,
+  "readers": {
+    "pipeline (original, two sessions)": {
+      "n": 197,
+      "leaky_mean": 0.6041,
+      "gated_mean": 0.2244,
+      "inflation_ratio": 2.692,
+      "ci95_percentile": [
+        2.449,
+        2.956
+      ],
+      "ci95_bca": [
+        2.442,
+        2.949
+      ]
+    },
+    "pipeline (single session)": {
+      "n": 197,
+      "leaky_mean": 0.6081,
+      "gated_mean": 0.2223,
+      "inflation_ratio": 2.735,
+      "ci95_percentile": [
+        2.489,
+        3.01
+      ],
+      "ci95_bca": [
+        2.484,
+        3.002
+      ]
+    },
+    "random line": {
+      "n": 197,
+      "leaky_mean": 0.2574,
+      "gated_mean": 0.1492,
+      "inflation_ratio": 1.724,
+      "ci95_percentile": [
+        1.515,
+        1.953
+      ],
+      "ci95_bca": [
+        1.522,
+        1.961
+      ]
+    },
+    "top-content line": {
+      "n": 197,
+      "leaky_mean": 0.3025,
+      "gated_mean": 0.167,
+      "inflation_ratio": 1.812,
+      "ci95_percentile": [
+        1.673,
+        1.959
+      ],
+      "ci95_bca": [
+        1.675,
+        1.963
+      ]
+    },
+    "highest-severity line": {
+      "n": 197,
+      "leaky_mean": 0.3406,
+      "gated_mean": 0.1563,
+      "inflation_ratio": 2.179,
+      "ci95_percentile": [
+        1.972,
+        2.405
+      ],
+      "ci95_bca": [
+        1.981,
+        2.414
+      ]
+    },
+    "GPT-4o-mini zero-shot": {
+      "n": 197,
+      "leaky_mean": 0.6838,
+      "gated_mean": 0.2289,
+      "inflation_ratio": 2.987,
+      "ci95_percentile": [
+        2.695,
+        3.328
+      ],
+      "ci95_bca": [
+        2.689,
+        3.316
+      ]
+    },
+    "Llama-3.3-70B zero-shot": {
+      "n": 197,
+      "leaky_mean": 0.6848,
+      "gated_mean": 0.2259,
+      "inflation_ratio": 3.031,
+      "ci95_percentile": [
+        2.72,
+        3.397
+      ],
+      "ci95_bca": [
+        2.719,
+        3.397
+      ]
+    }
+  },
+  "pipeline_by_judge": {
+    "gpt": {
+      "n": 197,
+      "leaky_mean": 0.6061,
+      "gated_mean": 0.2249,
+      "inflation_ratio": 2.695,
+      "ci95_percentile": [
+        2.449,
+        2.962
+      ],
+      "ci95_bca": [
+        2.438,
+        2.953
+      ]
+    },
+    "llama": {
+      "n": 197,
+      "leaky_mean": 0.6124,
+      "gated_mean": 0.1563,
+      "inflation_ratio": 3.917,
+      "ci95_percentile": [
+        3.396,
+        4.552
+      ],
+      "ci95_bca": [
+        3.374,
+        4.529
+      ]
+    },
+    "qwen": {
+      "n": 197,
+      "leaky_mean": 0.6802,
+      "gated_mean": 0.2678,
+      "inflation_ratio": 2.54,
+      "ci95_percentile": [
+        2.257,
+        2.874
+      ],
+      "ci95_bca": [
+        2.248,
+        2.865
+      ]
+    }
+  }
+}
