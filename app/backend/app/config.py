@@ -5,6 +5,7 @@ All environment-dependent values live here so they can be changed in one place.
 Modules should import from this module instead of reading os.environ directly.
 """
 
+import json
 import os
 from pathlib import Path
 
@@ -26,8 +27,36 @@ def _get_float(name: str, default: float) -> float:
     except ValueError as e:
         raise ValueError(f"Invalid float for {name}: {raw}") from e
 
+def _ollama_headers() -> dict[str, str]:
+    """Extra HTTP headers for an authenticated Ollama endpoint.
+
+    ``OLLAMA_HEADERS`` is a JSON object (``{"Authorization": "Bearer ..."}``).
+    ``MODAL_KEY`` + ``MODAL_SECRET`` are shorthand for Modal's proxy-auth
+    headers.  With neither set this is empty and requests are unchanged.
+    """
+    headers: dict[str, str] = {}
+    raw = os.environ.get("OLLAMA_HEADERS", "").strip()
+    if raw:
+        try:
+            parsed = json.loads(raw)
+        except ValueError as e:
+            raise ValueError("OLLAMA_HEADERS must be a JSON object of header names to values") from e
+        if not isinstance(parsed, dict) or not all(
+            isinstance(k, str) and isinstance(v, str) for k, v in parsed.items()
+        ):
+            raise ValueError("OLLAMA_HEADERS must be a JSON object of header names to values")
+        headers.update(parsed)
+    modal_key = os.environ.get("MODAL_KEY", "").strip()
+    modal_secret = os.environ.get("MODAL_SECRET", "").strip()
+    if modal_key and modal_secret:
+        headers.setdefault("Modal-Key", modal_key)
+        headers.setdefault("Modal-Secret", modal_secret)
+    return headers
+
+
 # --- Ollama ---
 OLLAMA_HOST: str = os.environ.get("OLLAMA_HOST", "http://localhost:11435")
+OLLAMA_HEADERS: dict[str, str] = _ollama_headers()
 OLLAMA_MODEL: str = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
 EMBEDDING_MODEL: str = os.environ.get("EMBEDDING_MODEL", "nomic-embed-text")
 OLLAMA_TIMEOUT: float = _get_float("OLLAMA_TIMEOUT", 30.0)

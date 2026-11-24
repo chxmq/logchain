@@ -1,6 +1,7 @@
 import ollama
 import logging
 import json
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import re
 import asyncio
@@ -13,12 +14,28 @@ from app.config import (
     OLLAMA_PARSE_TEMPERATURE,
     OLLAMA_PARSE_SEED,
     OLLAMA_NUM_CTX,
+    OLLAMA_HEADERS,
 )
 from app._ollama import response_text
 from app.prompts import PARSER_SYSTEM_PROMPT, parser_batch_prompt
 
 logger = logging.getLogger(__name__)
 
+
+@dataclass
+class ParseOutcome:
+    """Everything ``LogParser.parse_indexed_async`` learned about an input."""
+
+    # (source line number, entry), sorted by line number.  A multi-line record
+    # (pretty-printed JSON, collapsed backtrace) is keyed by its first line.
+    indexed_entries: list[tuple[int, LogEntry]]
+    parse_errors: list[str]
+    total_lines: int
+    # The non-empty (line number, text) pairs that were actually parsed.
+    indexed_lines: list[tuple[int, str]] = field(default_factory=list)
+    # first line -> (entry, source line numbers) from the LLM-free handlers
+    # alone, for every line they can read, whether or not it was used.
+    deterministic: dict[int, tuple[LogEntry, list[int]]] = field(default_factory=dict)
 
 _TS_PREFIX_RE = re.compile(
     r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)"
@@ -129,7 +146,10 @@ _DMESG_UPTIME_RE = re.compile(r"^\[\s*(\d+\.\d+)\s*\]\s?(.*)$")
 
 # A single kernel stack-frame / backtrace continuation line, e.g.
 #   " __schedule+0x3b9/0x8f0"   " ? del_timer_sync+0x50/0x50"
-_STACK_FRAME_RE = re.compile(r"^\s*\??\s*[\w.]+\+0x[0-9a-fA-F]+(?:/0x[0-9a-fA-F]+)?\s*$")
+# `\s*(?:\?\s*)?` accepts exactly the same strings as the earlier
+# `\s*\??\s*`, but two adjacent `\s*` backtrack quadratically on a long
+# whitespace run (a 4 KB line cost ~90 ms; 500 of them froze the server).
+_STACK_FRAME_RE = re.compile(r"^\s*(?:\?\s*)?[\w.]+\+0x[0-9a-fA-F]+(?:/0x[0-9a-fA-F]+)?\s*$")
 
 _LEADING_LEVEL_RE = re.compile(r"^(INFO|WARNING|WARN|ERROR|CRITICAL|FATAL|DEBUG)\b\s*:?\s*")
 _DMESG_COMPONENT_RE = re.compile(r"^([a-z][\w.-]+):\s+(.*)$", re.DOTALL)
@@ -505,32 +525,70 @@ def _regex_fallback_entry(raw_line: str, line_no: int | str = 0) -> LogEntry | N
     return _dmesg_uptime_entry(raw_line, line_no)
 
 
-def _json_span(indexed_lines: list[tuple[int, str]], start: int) -> int | None:
+def _json_line_effect(text: str, in_str: bool, esc: bool) -> tuple[bool, bool, int, bool]:
+    """How one physical line moves the brace scanner.
+
+    Given the scanner state on entry (inside a string? pending escape?) return
+    ``(in_str, esc, depth_delta, opened)`` on exit, where ``opened`` says
+    whether a ``{`` outside any string was seen.  The depth delta does not
+    depend on the depth on entry, which is what makes it cacheable per line.
+    """
+    if not text:
+        return in_str, esc, 0, False
+    if '"' not in text and "\\" not in text:
+        # No quote and no escape: the string state cannot change, and at most
+        # the first character is swallowed by an escape carried over from the
+        # previous line.  Counting in C keeps the common case off the slow path.
+        body = text[1:] if esc else text
+        if in_str:
+            return True, False, 0, False
+        return False, False, body.count("{") - body.count("}"), "{" in body
+    depth = 0
+    opened = False
+    for ch in text:
+        if esc:
+            esc = False
+            continue
+        if ch == "\\":
+            esc = True
+            continue
+        if in_str:
+            if ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+            opened = True
+        elif ch == "}":
+            depth -= 1
+    return in_str, esc, depth, opened
+
+
+def _json_span(indexed_lines: list[tuple[int, str]], start: int,
+               cache: dict | None = None) -> int | None:
     """Number of consecutive lines from ``start`` that form one brace-balanced
-    JSON object (respecting strings/escapes), or None if it never balances."""
+    JSON object (respecting strings/escapes), or None if it never balances.
+
+    ``cache`` (shared across calls on the same ``indexed_lines``) memoises the
+    per-line scanner effect.  Without it, a file in which every line opens an
+    object that never closes re-read every remaining character once per line:
+    quadratic in file size, ~19 s of CPU for a 2 MB upload."""
     depth = 0
     in_str = False
     esc = False
     started = False
     for k in range(start, len(indexed_lines)):
-        for ch in indexed_lines[k][1]:
-            if esc:
-                esc = False
-                continue
-            if ch == "\\":
-                esc = True
-                continue
-            if in_str:
-                if ch == '"':
-                    in_str = False
-                continue
-            if ch == '"':
-                in_str = True
-            elif ch == "{":
-                depth += 1
-                started = True
-            elif ch == "}":
-                depth -= 1
+        key = (k, in_str, esc)
+        effect = cache.get(key) if cache is not None else None
+        if effect is None:
+            effect = _json_line_effect(indexed_lines[k][1], in_str, esc)
+            if cache is not None:
+                cache[key] = effect
+        in_str, esc, delta, opened = effect
+        depth += delta
+        started = started or opened
         if started and depth <= 0:
             return k - start + 1
     return None
@@ -563,6 +621,7 @@ def deterministic_parse(indexed_lines: list[tuple[int, str]],
 
     i = 0
     n = len(indexed_lines)
+    span_cache: dict = {}
     while i < n:
         line_no, raw = indexed_lines[i]
         stripped = raw.strip()
@@ -570,7 +629,7 @@ def deterministic_parse(indexed_lines: list[tuple[int, str]],
 
         # (c) JSON object — possibly pretty-printed across several lines.
         if stripped.startswith("{"):
-            span = _json_span(indexed_lines, i)
+            span = _json_span(indexed_lines, i, span_cache)
             if span:
                 block = "\n".join(indexed_lines[j][1] for j in range(i, i + span))
                 obj = _try_json_object(block)
@@ -682,7 +741,11 @@ class LogParser:
             self.model = model
             self.timeout = timeout
             self.batch_size = batch_size
-            self.ollama_async_client = ollama.AsyncClient(host=OLLAMA_HOST, timeout=timeout)
+            # OLLAMA_HEADERS is empty unless credentials for an authenticated
+            # endpoint (e.g. Modal proxy auth) are configured.
+            self.ollama_async_client = ollama.AsyncClient(
+                host=OLLAMA_HOST, timeout=timeout, headers=OLLAMA_HEADERS or None
+            )
             # Deterministic decoding: temperature 0 + a fixed seed so a given
             # (model, prompt) always yields the same parse.  Without this the
             # set of incidents that parse drifts run-to-run and destabilises the
@@ -759,104 +822,140 @@ class LogParser:
         source_total_lines: int | None = None,
     ) -> LogChain:
         try:
-            if not log_data:
-                raise ValueError("Empty log data provided")
-
-            log_data_split = log_data.split("\n")
-            total_lines = source_total_lines if source_total_lines is not None else len(log_data_split)
-            logger.info("[◆] Processing %d log lines", total_lines)
-
-            parse_errors: list[str] = []
-            non_empty_logs = []
-            for idx, log in enumerate(log_data_split, 1):
-                stripped = log.strip()
-                if not stripped:
-                    continue
-                if len(stripped) > 4096:
-                    parse_errors.append(f"line {idx}: line too long, truncated to 4096 chars")
-                    stripped = stripped[:4096]
-                non_empty_logs.append((idx, stripped))
-            batches = [non_empty_logs[i : i + self.batch_size] for i in range(0, len(non_empty_logs), self.batch_size)]
-            logger.info("[◆] Processing %d batches (batch_size=%d)", len(batches), self.batch_size)
-
-            semaphore = asyncio.Semaphore(concurrency)
-            parsed_batches: list[list[tuple[int, LogEntry]]] = [list() for _ in batches]
-            # Source line numbers that produced an entry (LLM, per-line fallback,
-            # or salvage). Any non-empty line NOT in this set is backfilled below.
-            covered_lines: set[int] = set()
-            processed = 0
-
-            async def _process_batch(batch_idx: int, batch: list[tuple[int, str]]) -> None:
-                nonlocal processed
-                async with semaphore:
-                    try:
-                        parsed_batches[batch_idx] = await self._extract_batch_by_llm_async(
-                            batch,
-                            parse_errors=parse_errors,
-                            covered_lines=covered_lines,
-                        )
-                    except Exception as e:
-                        logger.error("  [✗] Failed batch %d parse: %s: %s", batch_idx + 1, type(e).__name__, e)
-                        parse_errors.append(
-                            f"batch {batch_idx + 1} (line {batch[0][0]}): "
-                            f"LLM parse failed ({type(e).__name__}: {e})"
-                        )
-                        # Salvage the batch deterministically instead of dropping
-                        # it — otherwise a transient LLM/network error (or the LLM
-                        # being unavailable) silently discards the whole incident.
-                        parsed_batches[batch_idx] = self._deterministic_salvage(
-                            batch, parse_errors, covered_lines, f"LLM error {type(e).__name__}"
-                        )
-                    finally:
-                        processed += 1
-                        if progress_callback:
-                            await progress_callback(processed, len(batches))
-
-            await asyncio.gather(*[_process_batch(i, batch) for i, batch in enumerate(batches)])
-            indexed_entries: list[tuple[int, LogEntry]] = [
-                pair for batch in parsed_batches for pair in batch
-            ]
-
-            # Whole-file deterministic backfill. The LLM parses what it can; the
-            # deterministic layer catches the rest. Re-parse the full input with
-            # the LLM-free handlers and add only entries whose source lines the
-            # LLM never covered. The disjoint check keeps a collapsed JSON object
-            # or traceback whole: if the LLM parsed any of its lines the block is
-            # skipped (never re-expanded), and a line the LLM handled is never
-            # duplicated. No line a deterministic handler can read is dropped.
-            backfill_errors: list[str] = []
-            det_spans: list[list[int]] = []
-            det_entries = deterministic_parse(non_empty_logs, backfill_errors, spans=det_spans)
-            recovered = 0
-            for entry, span in zip(det_entries, det_spans):
-                if covered_lines.isdisjoint(span):
-                    indexed_entries.append((span[0] if span else 0, entry))
-                    recovered += 1
-            if recovered:
-                parse_errors.append(
-                    f"deterministic backfill recovered {recovered} line(s)/block(s) "
-                    f"the LLM produced no entry for"
-                )
-
-            # Merge in source order (chronological for append-only logs, and the
-            # order deterministic_parse itself emits). Stable + unique line keys
-            # keep the output identical run-to-run and leave already-complete
-            # incidents byte-for-byte unchanged when nothing is backfilled.
-            indexed_entries.sort(key=lambda pair: pair[0])
-            log_entries = [entry for _, entry in indexed_entries]
+            outcome = await self.parse_indexed_async(
+                log_data,
+                progress_callback=progress_callback,
+                concurrency=concurrency,
+                source_total_lines=source_total_lines,
+            )
+            log_entries = [entry for _, entry in outcome.indexed_entries]
 
             if not log_entries:
                 raise ValueError("No valid log entries found after LLM processing")
             return LogChain(
                 log_chain=log_entries,
-                total_lines=total_lines,
+                total_lines=outcome.total_lines,
                 parsed_lines=len(log_entries),
-                parse_errors=parse_errors,
+                parse_errors=outcome.parse_errors,
             )
         except ValueError:
             raise
         except Exception as e:
             raise RuntimeError(f"Failed to parse log data: {str(e)}") from e
+
+    async def parse_indexed_async(
+        self,
+        log_data: str,
+        progress_callback: Callable[[int, int], Awaitable[None]] | None = None,
+        concurrency: int = 4,
+        source_total_lines: int | None = None,
+    ) -> ParseOutcome:
+        """Parse and keep each entry tied to its source line.
+
+        ``parse_log_async`` is this plus flattening into a ``LogChain``; the
+        entries, their order and the ``parse_errors`` text are identical.  The
+        extra detail (line numbers, the lines themselves, and what the LLM-free
+        handlers alone make of each line) is what lets a caller check the
+        model's output against the source instead of trusting it.
+        """
+        if not log_data:
+            raise ValueError("Empty log data provided")
+
+        log_data_split = log_data.split("\n")
+        total_lines = source_total_lines if source_total_lines is not None else len(log_data_split)
+        logger.info("[◆] Processing %d log lines", total_lines)
+
+        parse_errors: list[str] = []
+        non_empty_logs = []
+        for idx, log in enumerate(log_data_split, 1):
+            stripped = log.strip()
+            if not stripped:
+                continue
+            if len(stripped) > 4096:
+                parse_errors.append(f"line {idx}: line too long, truncated to 4096 chars")
+                stripped = stripped[:4096]
+            non_empty_logs.append((idx, stripped))
+        batches = [non_empty_logs[i : i + self.batch_size] for i in range(0, len(non_empty_logs), self.batch_size)]
+        logger.info("[◆] Processing %d batches (batch_size=%d)", len(batches), self.batch_size)
+
+        semaphore = asyncio.Semaphore(concurrency)
+        parsed_batches: list[list[tuple[int, LogEntry]]] = [list() for _ in batches]
+        # Source line numbers that produced an entry (LLM, per-line fallback,
+        # or salvage). Any non-empty line NOT in this set is backfilled below.
+        covered_lines: set[int] = set()
+        processed = 0
+
+        async def _process_batch(batch_idx: int, batch: list[tuple[int, str]]) -> None:
+            nonlocal processed
+            async with semaphore:
+                try:
+                    parsed_batches[batch_idx] = await self._extract_batch_by_llm_async(
+                        batch,
+                        parse_errors=parse_errors,
+                        covered_lines=covered_lines,
+                    )
+                except Exception as e:
+                    logger.error("  [✗] Failed batch %d parse: %s: %s", batch_idx + 1, type(e).__name__, e)
+                    parse_errors.append(
+                        f"batch {batch_idx + 1} (line {batch[0][0]}): "
+                        f"LLM parse failed ({type(e).__name__}: {e})"
+                    )
+                    # Salvage the batch deterministically instead of dropping
+                    # it — otherwise a transient LLM/network error (or the LLM
+                    # being unavailable) silently discards the whole incident.
+                    parsed_batches[batch_idx] = self._deterministic_salvage(
+                        batch, parse_errors, covered_lines, f"LLM error {type(e).__name__}"
+                    )
+                finally:
+                    processed += 1
+                    if progress_callback:
+                        await progress_callback(processed, len(batches))
+
+        await asyncio.gather(*[_process_batch(i, batch) for i, batch in enumerate(batches)])
+        indexed_entries: list[tuple[int, LogEntry]] = [
+            pair for batch in parsed_batches for pair in batch
+        ]
+
+        # Whole-file deterministic backfill. The LLM parses what it can; the
+        # deterministic layer catches the rest. Re-parse the full input with
+        # the LLM-free handlers and add only entries whose source lines the
+        # LLM never covered. The disjoint check keeps a collapsed JSON object
+        # or traceback whole: if the LLM parsed any of its lines the block is
+        # skipped (never re-expanded), and a line the LLM handled is never
+        # duplicated. No line a deterministic handler can read is dropped.
+        #
+        # Runs in a worker thread: it is pure CPU over the whole input, and
+        # inside an event loop it would stall every other request meanwhile.
+        backfill_errors: list[str] = []
+        det_spans: list[list[int]] = []
+        det_entries = await asyncio.to_thread(
+            deterministic_parse, non_empty_logs, backfill_errors, det_spans
+        )
+        recovered = 0
+        for entry, span in zip(det_entries, det_spans):
+            if covered_lines.isdisjoint(span):
+                indexed_entries.append((span[0] if span else 0, entry))
+                recovered += 1
+        if recovered:
+            parse_errors.append(
+                f"deterministic backfill recovered {recovered} line(s)/block(s) "
+                f"the LLM produced no entry for"
+            )
+
+        # Merge in source order (chronological for append-only logs, and the
+        # order deterministic_parse itself emits). Stable + unique line keys
+        # keep the output identical run-to-run and leave already-complete
+        # incidents byte-for-byte unchanged when nothing is backfilled.
+        indexed_entries.sort(key=lambda pair: pair[0])
+        return ParseOutcome(
+            indexed_entries=indexed_entries,
+            parse_errors=parse_errors,
+            total_lines=total_lines,
+            indexed_lines=non_empty_logs,
+            deterministic={
+                span[0]: (entry, span) for entry, span in zip(det_entries, det_spans) if span
+            },
+        )
 
     def _deterministic_salvage(
         self,
