@@ -1,13 +1,20 @@
+"""Chroma-backed vector store used by the research experiments.
+
+The web service does not use this module: it keeps documentation and
+embeddings in its own tenant-scoped store (``app.pipeline.docstore``).  The
+classes here are kept, unchanged in behaviour, because the experiment scripts
+import them directly.  ``chromadb`` and ``requests`` come from the
+``research`` dependency extra.
+"""
+
 import chromadb
-from pymongo import MongoClient, ASCENDING
 from chromadb.utils.embedding_functions import EmbeddingFunction
 from dataclasses import dataclass
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
 import hashlib
 import requests
 import logging
-from app.config import OLLAMA_HOST, EMBEDDING_MODEL, MONGO_URI, MONGO_TIMEOUT_MS, CHROMADB_PATH, OLLAMA_TIMEOUT
+from app.config import OLLAMA_HOST, EMBEDDING_MODEL, CHROMADB_PATH, OLLAMA_TIMEOUT, OLLAMA_HEADERS
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +41,7 @@ class OllamaEmbeddingFunction(EmbeddingFunction):
                 self.url,
                 json={"model": self.model_name, "prompt": text},
                 timeout=OLLAMA_TIMEOUT,
+                headers=OLLAMA_HEADERS or None,
             )
             response.raise_for_status()
             body = response.json()
@@ -146,59 +154,3 @@ class VectorDatabaseHandler:
             Document(text=doc, metadata=meta if meta else {"source": "unknown"})
             for doc, meta in zip(documents[0], first_metas)
         ]
-
-class MongoDBHandler:
-    def __init__(self):
-        self.client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=MONGO_TIMEOUT_MS)
-        # Eagerly validate the connection (MongoClient is lazy by default)
-        try:
-            self.client.server_info()
-        except Exception as e:
-            logger.error("Failed to connect to MongoDB at %s: %s", MONGO_URI, e)
-            raise ConnectionError(f"MongoDB is unreachable at {MONGO_URI}") from e
-        self.db = self.client["log_analysis"]
-        self.db["contexts"].create_index("dag_id")
-        self.db["contexts"].create_index("analysis_id")
-        self.db["contexts"].create_index("created_at")
-        # TTL index: progress entries expire automatically after 2 hours
-        self.db["analysis_progress"].create_index(
-            [("updated_at", ASCENDING)],
-            expireAfterSeconds=7200,
-            name="progress_ttl",
-        )
-        self.db["analysis_progress"].create_index("analysis_id", unique=True)
-    
-    def save_dag(self, dag_data: dict):
-        return self.db["dags"].insert_one(dag_data)
-    
-    def get_context(self, dag_id: str = None):
-        """Retrieve context by DAG ID or latest if not specified"""
-        if dag_id:
-            return self.db["contexts"].find_one({"dag_id": dag_id})
-        return self.db["contexts"].find_one(sort=[("created_at", -1)])
-
-    def get_context_by_analysis_id(self, analysis_id: str):
-        """Retrieve context by frontend/backend analysis ID."""
-        return self.db["contexts"].find_one({"analysis_id": analysis_id})
-
-    def save_context(self, context_data: dict):
-        return self.db["contexts"].insert_one(context_data)
-
-    def upsert_progress(self, analysis_id: str, payload: dict) -> None:
-        """Upsert analysis progress so any worker can read it."""
-        self.db["analysis_progress"].update_one(
-            {"analysis_id": analysis_id},
-            {"$set": {**payload, "analysis_id": analysis_id,
-                      "updated_at": datetime.now(timezone.utc)}},
-            upsert=True,
-        )
-
-    def get_progress(self, analysis_id: str) -> dict | None:
-        """Retrieve analysis progress, stripping internal fields."""
-        doc = self.db["analysis_progress"].find_one({"analysis_id": analysis_id})
-        if doc is None:
-            return None
-        doc.pop("_id", None)
-        doc.pop("analysis_id", None)
-        doc.pop("updated_at", None)
-        return doc
