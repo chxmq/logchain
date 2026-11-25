@@ -1,184 +1,106 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# LogChain: start everything with Docker.
+#
+#   ./run.sh          build and start the full stack, wait until it is healthy
+#   ./run.sh dev      start only the database and model server (loopback ports)
+#                     and print how to run the API and UI on the host
+#   ./run.sh down     stop the stack (data volumes are kept)
+#   ./run.sh logs     follow the logs
 
-# LogChain Master Startup Script
-# This script handles everything: Docker services, backend, and frontend
-
-set -e  # Exit on error
+set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$PROJECT_DIR"
 
-echo ""
-echo "=============================================="
-echo "         LogChain Startup Script"
-echo "=============================================="
-echo ""
+say()  { printf '\033[0;34m==>\033[0m %s\n' "$*"; }
+ok()   { printf '\033[0;32m ok\033[0m %s\n' "$*"; }
+fail() { printf '\033[0;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
-# Colors for output
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m' # No Color
+command -v docker >/dev/null 2>&1 || fail "Docker is not installed (https://docs.docker.com/get-docker/)"
+docker info >/dev/null 2>&1 || fail "Docker is installed but not running"
+docker compose version >/dev/null 2>&1 || fail "Docker Compose v2 is required (docker compose ...)"
 
-# Check if Docker is running
-echo -e "${BLUE}[1/6]${NC} Checking Docker..."
-if ! docker info > /dev/null 2>&1; then
-    echo -e "${RED}❌ Docker is not running!${NC}"
-    echo "   Please start Docker Desktop and try again."
-    exit 1
-fi
-echo -e "${GREEN}✓${NC} Docker is running"
+random_hex() {
+  if command -v openssl >/dev/null 2>&1; then openssl rand -hex 24; else head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n'; fi
+}
 
-# Clean up any existing containers first
-echo ""
-echo -e "${BLUE}[2/6]${NC} Cleaning up old containers..."
-echo "   Stopping previous compose stack (if any)..."
-docker compose down || true
+ensure_env() {
+  if [ ! -f .env ]; then
+    say "Creating app/.env with generated database passwords"
+    umask 077
+    sed -e "s/^MONGO_ROOT_PASSWORD=__GENERATE__/MONGO_ROOT_PASSWORD=$(random_hex)/" \
+        -e "s/^MONGO_APP_PASSWORD=__GENERATE__/MONGO_APP_PASSWORD=$(random_hex)/" .env.example > .env
+    ok "app/.env created (not tracked by git)"
+  elif grep -q '__GENERATE__' .env; then
+    fail "app/.env still contains __GENERATE__ placeholders; set real passwords (openssl rand -hex 24)"
+  fi
+}
 
-# Start Docker services
-echo -e "${BLUE}[3/6]${NC} Starting Docker services (MongoDB, Ollama, Backend)..."
-docker compose up -d
-echo -e "${GREEN}✓${NC} Docker services started"
+wait_healthy() {
+  local service="$1" tries=120 id status
+  say "Waiting for $service"
+  while [ "$tries" -gt 0 ]; do
+    id="$(docker compose ps -q "$service" 2>/dev/null || true)"
+    if [ -n "$id" ]; then
+      status="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$id" 2>/dev/null || true)"
+      [ "$status" = "healthy" ] && { ok "$service is healthy"; return 0; }
+      [ "$status" = "exited" ] && fail "$service exited; run './run.sh logs'"
+    fi
+    sleep 3
+    tries=$((tries - 1))
+  done
+  fail "$service did not become healthy; run './run.sh logs'"
+}
 
-# Check/Install Ollama model
-echo ""
-echo -e "${BLUE}[4/6]${NC} Checking Ollama model..."
-OLLAMA_CID=$(docker ps -qf "name=ollama")
-if [ -z "$OLLAMA_CID" ]; then
-    echo -e "${RED}❌ Ollama container not running!${NC}"
-    exit 1
-fi
-if ! docker exec "$OLLAMA_CID" ollama list | grep -q "llama3.2:3b"; then
-    echo -e "${YELLOW}⚠${NC}  Model llama3.2:3b not found. Installing..."
-    docker exec -i "$OLLAMA_CID" ollama pull llama3.2:3b
-    echo -e "${GREEN}✓${NC} Model installed"
-else
-    echo -e "${GREEN}✓${NC} Model llama3.2:3b already installed"
-fi
+case "${1:-up}" in
+  up)
+    ensure_env
+    say "Building and starting LogChain (the first run downloads ~2.3 GB of models)"
+    docker compose up -d --build
+    wait_healthy backend
+    wait_healthy frontend
+    port="$(grep -E '^APP_PORT=' .env | cut -d= -f2 || true)"
+    echo
+    ok "LogChain is running at http://localhost:${port:-5173}"
+    if grep -qE '^API_KEYS?=.+' .env; then
+      echo "   Private mode: the UI will ask for your API key."
+    else
+      echo "   Public mode: anyone who can reach this port gets an anonymous session."
+      echo "   Set API_KEY in app/.env to require a key."
+    fi
+    ;;
+  dev)
+    ensure_env
+    say "Starting the database and model server on loopback ports"
+    docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d mongodb mongo-init ollama ollama-init
+    wait_healthy mongodb
+    wait_healthy ollama
+    app_pw="$(grep -E '^MONGO_APP_PASSWORD=' .env | cut -d= -f2)"
+    cat <<EOF
 
-# Setup Python backend
-echo ""
-echo -e "${BLUE}[5/6]${NC} Setting up Python backend..."
-cd backend
+Dependencies are up.  Run the API and the UI on the host:
 
-PYTHON_CMD="$(MIN_PY_MINOR=11 MAX_PY_MINOR=13 bash "$PROJECT_DIR/scripts/detect-python.sh" || true)"
+  # terminal 1 (from the repository root; needs https://docs.astral.sh/uv/)
+  uv sync
+  cd app/backend
+  MONGO_URI='mongodb://logchain:${app_pw}@127.0.0.1:27018/log_analysis?authSource=log_analysis' \\
+  OLLAMA_HOST=http://127.0.0.1:11435 LOG_JSON=0 \\
+    ../../.venv/bin/uvicorn main:app --reload --host 127.0.0.1 --port 8010
 
-if [ -z "$PYTHON_CMD" ]; then
-    echo -e "${RED}❌ Supported Python version not found!${NC}"
-    echo "   Please install Python 3.11, 3.12, or 3.13."
-    echo "   Visit: https://www.python.org/downloads/"
-    exit 1
-fi
+  # terminal 2
+  cd app/frontend && npm ci && npm run dev      # http://localhost:5173
 
-echo -e "${GREEN}✓${NC} Using $("$PYTHON_CMD" --version)"
-
-if [ ! -d "venv" ]; then
-    echo "   Creating virtual environment with $PYTHON_CMD..."
-    "$PYTHON_CMD" -m venv venv
-fi
-
-# Source the venv for dependency installation
-source venv/bin/activate
-
-# Always ensure pip is up to date
-pip install -q --upgrade pip
-
-# Check if requirements need to be installed/updated
-echo "   Checking Python dependencies..."
-pip install -q -r requirements.txt
-echo -e "${GREEN}✓${NC} Python dependencies installed/verified"
-
-# Deactivate venv
-deactivate
-
-cd ..
-
-# Setup Node.js frontend
-echo ""
-echo -e "${BLUE}[6/6]${NC} Setting up Node.js frontend..."
-cd frontend
-
-if [ ! -d "node_modules" ]; then
-    echo "   Installing Node dependencies..."
-    npm install --silent
-    echo -e "${GREEN}✓${NC} Node dependencies installed"
-else
-    echo -e "${GREEN}✓${NC} Node dependencies already installed"
-fi
-
-cd ..
-
-# Wait for services to be ready
-echo ""
-echo "Waiting for services to be ready..."
-sleep 3
-echo -e "${GREEN}✓${NC} All services ready"
-
-# Print summary
-echo ""
-echo "=============================================="
-echo "               Setup Complete!"
-echo "=============================================="
-echo ""
-echo -e "${GREEN}Python Environment:${NC}"
-echo "  • Version:  Python 3.11+ (auto-detected: $PYTHON_CMD)"
-echo "  • Location: backend/venv (auto-activated by start script)"
-echo ""
-echo -e "${GREEN}Docker Services:${NC}"
-echo "  • MongoDB:  localhost:27017"
-echo "  • Ollama:   localhost:11435"
-echo "  • Backend:  localhost:8010"
-echo ""
-echo -e "${YELLOW}To start the application:${NC}"
-echo ""
-echo "  ${BLUE}Terminal 1${NC} - Backend API:"
-echo "    ./start-backend.sh"
-echo ""
-echo "  ${BLUE}Terminal 2${NC} - Frontend UI:"
-echo "    cd frontend"
-echo "    npm run dev"
-echo ""
-echo -e "${GREEN}URLs:${NC}"
-echo "  • Frontend:  http://localhost:5173"
-echo "  • Backend:   http://localhost:8010"
-echo "  • API Docs:  http://localhost:8010/docs"
-echo ""
-echo -e "${YELLOW}Quick start (in separate terminals):${NC}"
-echo "  ./start-backend.sh"
-echo "  ./start-frontend.sh"
-echo ""
-
-# Create convenience scripts
-cat > start-backend.sh << 'EOF'
-#!/bin/bash
-cd "$(dirname "$0")/backend"
-if [ -f "../.env" ]; then
-  set -a
-  . ../.env
-  set +a
-fi
-source venv/bin/activate
-echo "Starting backend on http://localhost:8010"
-echo "API docs: http://localhost:8010/docs"
-# `DEV=1 ./start-backend.sh` enables hot reload for development.
-# Without DEV=1 we run a stable, single-worker process suitable for demos.
-RELOAD_FLAG=""
-if [ "${DEV:-0}" = "1" ]; then
-  echo "[dev] hot-reload enabled"
-  RELOAD_FLAG="--reload"
-fi
-python -m uvicorn main:app --host 0.0.0.0 --port 8010 ${RELOAD_FLAG}
+The models are still downloading if 'docker compose logs ollama-init' is busy.
 EOF
-
-cat > start-frontend.sh << 'EOF'
-#!/bin/bash
-cd "$(dirname "$0")/frontend"
-echo "Starting frontend on http://localhost:5173"
-npm run dev
-EOF
-
-chmod +x start-backend.sh start-frontend.sh
-
-echo -e "${GREEN}✓${NC} Created start-backend.sh and start-frontend.sh"
-echo ""
+    ;;
+  down)
+    docker compose -f docker-compose.yaml -f docker-compose.dev.yaml down
+    ok "Stopped (volumes kept; 'docker compose down -v' deletes the data)"
+    ;;
+  logs)
+    docker compose logs -f --tail=100
+    ;;
+  *)
+    fail "usage: ./run.sh [up|dev|down|logs]"
+    ;;
+esac

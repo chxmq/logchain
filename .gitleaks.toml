@@ -1,0 +1,15 @@
+# Secret scanning (CI job "No secrets in the history"): gitleaks' default
+# rules, minus the deliberately fake credentials in the redaction tests.
+# Those strings exist to check that real secrets get masked and never
+# logged; nothing else is exempt.
+#
+# gitleaks 8.24 (what the CI action installs) reads the singular [allowlist]
+# table; the plural [[allowlists]] form is ignored there without a warning.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake credentials used as test fixtures"
+paths = [
+  '''(^|/)app/backend/tests/test_pipeline_units\.py$''',
+]

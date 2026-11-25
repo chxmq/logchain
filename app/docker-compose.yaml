@@ -1,69 +1,131 @@
+# LogChain: `docker compose up -d --build`, then open http://localhost:5173
+#
+# Only the web UI is published, and only on loopback.  The API, the database
+# and the model server are reachable from inside the compose network alone.
+# For host-side development (hot reload) add docker-compose.dev.yaml.
+
+name: logchain
+
 services:
   mongodb:
-    image: mongo:8.0.5
-    ports:
-      - "127.0.0.1:27017:27017"
-    volumes:
-      - ./data/db:/data/db
+    # 7.0 rather than 8.0: MongoDB 8.0 refuses to start on Linux kernels
+    # 6.19-7.0.13 (Ubuntu 26.04 among them); 7.0 runs on any kernel.
+    image: mongo:7.0.45
     environment:
-      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USERNAME:-admin}
-      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD:?Set MONGO_PASSWORD in .env}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in app/.env (see .env.example)}
+    volumes:
+      - mongo-data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 15s
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 12
     mem_limit: 1g
     cpus: 1.0
-    networks:
-      - rca-network
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
 
-  ollama:
-    image: ollama/ollama:0.7.0
-    ports:
-      - "127.0.0.1:11435:11434"
-    volumes:
-      - ./data/ollama:/root/.ollama
-    healthcheck:
-      test: ["CMD", "ollama", "list"]
-      interval: 20s
-      timeout: 10s
-      retries: 5
-    mem_limit: 6g
-    cpus: 2.0
-    networks:
-      - rca-network
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    ports:
-      - "127.0.0.1:8010:8010"
-    environment:
-      # Inside the backend container, the Mongo service is reachable at
-      # `mongodb` (compose DNS), NOT `localhost`. The default is built from
-      # the same MONGO_USERNAME/MONGO_PASSWORD the mongo service uses.
-      # If MONGO_URI is set explicitly in .env it takes precedence.
-      - MONGO_URI=${MONGO_URI:-mongodb://${MONGO_USERNAME:-admin}:${MONGO_PASSWORD:?Set MONGO_PASSWORD in .env}@mongodb:27017/}
-      - OLLAMA_HOST=${BACKEND_OLLAMA_HOST:-http://ollama:11434}
-      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:3000}
-      - API_KEY=${API_KEY:-}
-      - RATE_LIMIT_PER_MINUTE=${RATE_LIMIT_PER_MINUTE:-60}
-      - LOG_JSON=${LOG_JSON:-1}
-      - CHROMADB_PATH=/app/data/chroma
-    volumes:
-      - ./data/chroma:/app/data/chroma
+  # Creates (or updates) the database account the API uses: read/write on its
+  # own database and nothing else.  Runs on every `up`, so it also works
+  # against a data volume that already exists.
+  mongo-init:
+    image: mongo:7.0.45
     depends_on:
       mongodb:
         condition: service_healthy
+    environment:
+      MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-root}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in app/.env}
+      MONGO_APP_USERNAME: ${MONGO_APP_USERNAME:-logchain}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD in app/.env (see .env.example)}
+      MONGO_DB: ${MONGO_DB:-log_analysis}
+    volumes:
+      - ./deploy/mongo-ensure-app-user.js:/scripts/ensure-app-user.js:ro
+    entrypoint: ["mongosh", "--nodb", "--quiet", "/scripts/ensure-app-user.js"]
+    restart: "no"
+
+  ollama:
+    image: ollama/ollama:0.40.16
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+    mem_limit: 6g
+    cpus: 2.0
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # Pulls the chat model and the embedding model.  A no-op once they are in
+  # the volume.
+  ollama-init:
+    image: ollama/ollama:0.40.16
+    depends_on:
       ollama:
         condition: service_healthy
-    # HEALTHCHECK is defined in the Dockerfile; no need to duplicate it here.
-    mem_limit: 2g
-    cpus: 2.0
-    networks:
-      - rca-network
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - ollama pull "${OLLAMA_MODEL:-llama3.2:3b}" && ollama pull "${EMBEDDING_MODEL:-nomic-embed-text}"
+    restart: "no"
 
-networks:
-  rca-network:
-    driver: bridge
+  backend:
+    build:
+      context: ./backend
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+      ollama-init:
+        condition: service_completed_successfully
+    environment:
+      MONGO_URI: mongodb://${MONGO_APP_USERNAME:-logchain}:${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD in app/.env}@mongodb:27017/${MONGO_DB:-log_analysis}?authSource=${MONGO_DB:-log_analysis}
+      MONGO_DB: ${MONGO_DB:-log_analysis}
+      OLLAMA_HOST: ${BACKEND_OLLAMA_HOST:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
+      OLLAMA_HEADERS: ${OLLAMA_HEADERS:-}
+      MODAL_KEY: ${MODAL_KEY:-}
+      MODAL_SECRET: ${MODAL_SECRET:-}
+      # Unset: public mode (anonymous, isolated, rationed sessions).
+      # Set: private mode (every request needs the key).
+      API_KEY: ${API_KEY:-}
+      API_KEYS: ${API_KEYS:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      # The UI container proxies /api and sets X-Forwarded-For itself.
+      TRUSTED_PROXY_HOPS: "1"
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,[::1],backend}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+      PIPELINE_PROFILE: ${PIPELINE_PROFILE:-hardened}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      LOG_JSON: ${LOG_JSON:-1}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    cpus: 2.0
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_URL: http://backend:8010
+    ports:
+      - "127.0.0.1:${APP_PORT:-5173}:8080"
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+  ollama-data:

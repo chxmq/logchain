@@ -1,16 +1,7 @@
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-coverage.xml
-htmlcov/
-tests/
-*.md
-*.ipynb
-data/
-agent-tools/
-node_modules/
+# Only main.py, app/ and requirements.txt belong in the image.
+*
+!main.py
+!requirements.txt
+!app/
+app/**/__pycache__/
+app/**/*.py[cod]

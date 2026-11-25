@@ -1,0 +1,20 @@
+# Development overlay: run the API and UI on the host with hot reload, and
+# only the database and the model server in containers.
+#
+#   docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d mongodb mongo-init ollama ollama-init
+#
+# Ports are published on loopback only.  MongoDB is on 27018 so it does not
+# collide with a MongoDB already running on the host.
+
+services:
+  mongodb:
+    ports:
+      - "127.0.0.1:27018:27017"
+
+  ollama:
+    ports:
+      - "127.0.0.1:11435:11434"
+
+  backend:
+    ports:
+      - "127.0.0.1:8010:8010"

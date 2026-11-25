@@ -1,55 +1,48 @@
 # syntax=docker/dockerfile:1.7
 
 # ---------- builder ----------
-# Builds wheels into a venv and discards apt/pip cache.  The runtime stage
-# copies only the venv, so chromadb's build deps and pip's wheel cache
-# never ship in the final image.
-FROM python:3.12-slim AS builder
+# Installs the exact, hash-verified dependency set into a virtualenv.
+# requirements.txt is generated from the lockfile (see README, "Dependencies");
+# pip refuses any file whose hash does not match.
+FROM python:3.12-slim-bookworm AS builder
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
+ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PIP_ROOT_USER_ACTION=ignore
-
-WORKDIR /build
-
-# Install only what wheel-building needs at this layer; the runtime image
-# below doesn't need build-essential.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends build-essential \
-    && rm -rf /var/lib/apt/lists/*
+    PYTHONDONTWRITEBYTECODE=1
 
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 COPY requirements.txt .
-RUN pip install --upgrade pip && pip install -r requirements.txt
+RUN pip install --require-hashes --no-deps --only-binary=:all: -r requirements.txt
 
 
 # ---------- runtime ----------
-FROM python:3.12-slim AS runtime
+FROM python:3.12-slim-bookworm AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    # Keep at 1 until _request_windows rate-limit state is moved to a shared
-    # store (Redis / MongoDB). With >1 workers each process holds its own
-    # dict, making the effective limit RATE_LIMIT_PER_MINUTE × workers.
-    UVICORN_WORKERS=1
+    PATH="/opt/venv/bin:$PATH" \
+    PORT=8010
+
+# A system account with no shell and no home.  The service keeps no state on
+# disk: analyses, documents and embeddings all live in the database, so the
+# root filesystem can be mounted read-only (uploads spool to /tmp).
+RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 
 WORKDIR /app
-
-RUN useradd --create-home --shell /bin/bash app
-
 COPY --from=builder /opt/venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
+COPY main.py ./
+COPY app ./app
 
-COPY --chown=app:app . .
-USER app
-
+USER 10001
 EXPOSE 8010
 
-HEALTHCHECK --interval=20s --timeout=5s --retries=5 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8010/api/health', timeout=3)"
+# Liveness only: is the process answering.  Whether its dependencies are up
+# is what /readyz reports.
+HEALTHCHECK --interval=20s --timeout=5s --start-period=15s --retries=3 \
+  CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8010') + '/healthz', timeout=3)"]
 
-CMD ["sh", "-c", "python -m uvicorn main:app --host 0.0.0.0 --port 8010 --workers ${UVICORN_WORKERS}"]
+# One worker: analyses run as in-process background jobs.  Scale by running
+# more containers behind a load balancer, not more workers in this one.
+CMD ["sh", "-c", "exec uvicorn main:app --host 0.0.0.0 --port \"$PORT\" --no-server-header --timeout-keep-alive 15 --timeout-graceful-shutdown 25 --limit-concurrency 200"]

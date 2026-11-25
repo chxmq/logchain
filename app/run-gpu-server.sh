@@ -1,237 +1,92 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# LogChain on a GPU server, without Docker.
+#
+# Sets up a virtualenv with the hash-pinned dependencies, pulls the two
+# models into a locally installed Ollama, builds the UI, and prints the two
+# commands that start it.  Everything binds to 127.0.0.1: reach it from your
+# laptop with an SSH tunnel, not by exposing the ports.
+#
+#   ssh -L 5173:127.0.0.1:5173 you@gpu-server      # then open http://localhost:5173
 
-# LogChain Setup Script for GPU Servers (No Docker Required)
-# This script sets up the project to run directly on GPU servers with NVIDIA drivers
+set -euo pipefail
 
-set -e
-
-# Colors
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m' # No Color
-
-# Get script directory
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-echo ""
-echo "=============================================="
-echo "      LogChain GPU Server Setup"
-echo "   (Docker-free with Direct GPU Access)"
-echo "=============================================="
-echo ""
+say()  { printf '\033[0;34m==>\033[0m %s\n' "$*"; }
+ok()   { printf '\033[0;32m ok\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;33mwarn:\033[0m %s\n' "$*"; }
+fail() { printf '\033[0;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
-# Step 1: Check NVIDIA GPU
-echo -e "${BLUE}[1/8]${NC} Checking NVIDIA GPU..."
-if command -v nvidia-smi &> /dev/null; then
-    echo -e "${GREEN}✓${NC} NVIDIA GPU detected:"
-    nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+say "Checking prerequisites"
+if command -v nvidia-smi >/dev/null 2>&1; then
+  ok "GPU: $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1)"
 else
-    echo -e "${YELLOW}⚠${NC}  No NVIDIA GPU detected. Will run on CPU (slower)."
+  warn "No NVIDIA GPU detected; models will run on CPU"
 fi
-echo ""
 
-# Step 2: Check Python
-echo -e "${BLUE}[2/8]${NC} Checking Python..."
 PYTHON_CMD="$(MIN_PY_MINOR=11 MAX_PY_MINOR=13 bash "$SCRIPT_DIR/scripts/detect-python.sh" || true)"
-if [ -z "$PYTHON_CMD" ]; then
-    echo -e "${RED}✗${NC} Python 3 not found!"
-    echo "   Please install Python 3.11 - 3.13 first"
-    exit 1
-fi
-echo -e "${GREEN}✓${NC} Python found: $($PYTHON_CMD --version)"
-echo ""
+[ -n "$PYTHON_CMD" ] || fail "Python 3.11-3.13 is required"
+ok "Python: $("$PYTHON_CMD" --version)"
 
-# Step 3: Create Python venv
-echo -e "${BLUE}[3/8]${NC} Setting up Python virtual environment..."
-if [ ! -d "venv" ]; then
-    echo "   Creating virtual environment..."
-    $PYTHON_CMD -m venv venv
-    echo -e "${GREEN}✓${NC} Virtual environment created"
+command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1 || fail "Node.js 20+ and npm are required (https://nodejs.org/)"
+ok "Node: $(node --version)"
+
+# Installing a model server is not something a setup script should do by
+# piping a download into a shell.  Install Ollama yourself, from a source you
+# have checked: https://ollama.com/download
+command -v ollama >/dev/null 2>&1 || fail "Ollama is not installed. Install it from https://ollama.com/download and re-run."
+ok "Ollama: $(ollama --version 2>&1 | head -1)"
+
+if ! ollama list >/dev/null 2>&1; then
+  say "Starting Ollama on 127.0.0.1:11434"
+  OLLAMA_HOST=127.0.0.1:11434 nohup ollama serve >/dev/null 2>&1 &
+  for _ in $(seq 1 30); do ollama list >/dev/null 2>&1 && break; sleep 1; done
+  ollama list >/dev/null 2>&1 || fail "Ollama did not start"
+fi
+
+MODEL="${OLLAMA_MODEL:-llama3.2:3b}"
+EMBED="${EMBEDDING_MODEL:-nomic-embed-text}"
+for model in "$MODEL" "$EMBED"; do
+  if ollama list | awk '{print $1}' | grep -qx -e "$model" -e "$model:latest"; then
+    ok "Model present: $model"
+  else
+    say "Pulling $model"
+    ollama pull "$model"
+  fi
+done
+
+say "Installing Python dependencies (hash-verified)"
+[ -d backend/venv ] || "$PYTHON_CMD" -m venv backend/venv
+backend/venv/bin/pip install --quiet --upgrade pip
+backend/venv/bin/pip install --quiet --require-hashes --no-deps -r backend/requirements.txt
+ok "backend/venv ready"
+
+say "Building the UI"
+(cd frontend && npm ci --no-audit --no-fund && npm run build)
+ok "frontend/dist built"
+
+if [ -z "${MONGO_URI:-}" ]; then
+  STORAGE_HINT="STORAGE_BACKEND=memory"
+  warn "MONGO_URI is not set: using the in-memory store (analyses and documents are lost on restart)"
 else
-    echo -e "${GREEN}✓${NC} Virtual environment already exists"
+  STORAGE_HINT="MONGO_URI='<your MONGO_URI>'"
 fi
 
-# Activate venv and upgrade pip
-source venv/bin/activate
-pip install -q --upgrade pip
-echo ""
+cat <<EOF
 
-# Step 4: Install Python dependencies
-echo -e "${BLUE}[4/8]${NC} Installing Python dependencies..."
-if [ -f "backend/requirements.txt" ]; then
-    echo "   This may take a few minutes..."
-    pip install --upgrade pip setuptools wheel
-    pip install -r backend/requirements.txt
-    echo -e "${GREEN}✓${NC} Python dependencies installed"
-else
-    echo -e "${RED}✗${NC} backend/requirements.txt not found!"
-    exit 1
-fi
-echo ""
+Setup complete.  Start LogChain with:
 
-# Step 5: Check/Install Ollama
-echo -e "${BLUE}[5/8]${NC} Checking Ollama installation..."
-if command -v ollama &> /dev/null; then
-    echo -e "${GREEN}✓${NC} Ollama is installed: $(ollama --version 2>&1 | head -1)"
-else
-    echo -e "${YELLOW}⚠${NC}  Ollama not found. Installing..."
-    curl -fsSL https://ollama.com/install.sh | sh
-    echo -e "${GREEN}✓${NC} Ollama installed"
-fi
+  # terminal 1: API on 127.0.0.1:8010
+  cd "$SCRIPT_DIR/backend" && $STORAGE_HINT OLLAMA_HOST=http://127.0.0.1:11434 LOG_JSON=0 \\
+    venv/bin/uvicorn main:app --host 127.0.0.1 --port 8010
 
-# Check if Ollama is running
-if ! pgrep -x "ollama" > /dev/null; then
-    echo "   Starting Ollama service..."
-    nohup ollama serve > /dev/null 2>&1 &
-    sleep 3
-    echo -e "${GREEN}✓${NC} Ollama service started"
-else
-    echo -e "${GREEN}✓${NC} Ollama is already running"
-fi
+  # terminal 2: UI on 127.0.0.1:5173 (serves frontend/dist and proxies /api)
+  cd "$SCRIPT_DIR/frontend" && npm run preview -- --host 127.0.0.1 --port 5173
 
-# Pull required models
-echo "   Pulling required LLM models (this may take a while)..."
-if ! ollama list | grep -q "llama3.2:3b"; then
-    echo "   Downloading llama3.2:3b (~2GB)..."
-    ollama pull llama3.2:3b
-fi
-if ! ollama list | grep -q "qwen2.5-coder:3b"; then
-    echo "   Downloading qwen2.5-coder:3b (~1.9GB)..."
-    ollama pull qwen2.5-coder:3b
-fi
-echo -e "${GREEN}✓${NC} LLM models ready"
-echo ""
+From your own machine:   ssh -L 5173:127.0.0.1:5173 <user>@$(hostname)
+then open:               http://localhost:5173
 
-# Step 6: Check Node.js
-echo -e "${BLUE}[6/8]${NC} Checking Node.js..."
-if command -v node &> /dev/null; then
-    echo -e "${GREEN}✓${NC} Node.js found: $(node --version)"
-    if command -v npm &> /dev/null; then
-        echo -e "${GREEN}✓${NC} npm found: $(npm --version)"
-    else
-        echo -e "${RED}✗${NC} npm not found!"
-        exit 1
-    fi
-else
-    echo -e "${RED}✗${NC} Node.js not found!"
-    echo "   Please install Node.js 18+ first"
-    echo "   Visit: https://nodejs.org/"
-    exit 1
-fi
-echo ""
-
-# Step 7: Install frontend dependencies
-echo -e "${BLUE}[7/8]${NC} Installing frontend dependencies..."
-cd frontend
-if [ ! -d "node_modules" ]; then
-    echo "   Running npm install (this may take a few minutes)..."
-    npm install
-    echo -e "${GREEN}✓${NC} Frontend dependencies installed"
-else
-    echo -e "${GREEN}✓${NC} Frontend dependencies already installed"
-fi
-cd ..
-echo ""
-
-# Step 8: Finalize configuration for GPU server
-echo -e "${BLUE}[8/8]${NC} Finalizing configuration for GPU server..."
-echo -e "${GREEN}✓${NC} Configuration ready"
-echo ""
-
-# Create startup scripts
-echo -e "${BLUE}Creating startup scripts...${NC}"
-
-# Backend startup script
-cat > start-backend-gpu.sh << 'EOF'
-#!/bin/bash
-cd "$(dirname "$0")/backend"
-if [ -f "../.env" ]; then
-  set -a
-  . ../.env
-  set +a
-fi
-
-# Activate venv
-source venv/bin/activate
-
-# Set environment for GPU
-export CUDA_VISIBLE_DEVICES=0  # Use first GPU
-
-# Make sure Ollama is running
-if ! pgrep -x "ollama" > /dev/null; then
-    echo "Starting Ollama..."
-    nohup ollama serve > /dev/null 2>&1 &
-    sleep 3
-fi
-
-echo "Starting backend on GPU server..."
-echo "Local:   http://localhost:8010"
-echo "Network: http://$(hostname -I 2>/dev/null | awk '{print $1}' || hostname):8010"
-echo "API docs: http://localhost:8010/docs"
-echo ""
-echo "Press Ctrl+C to stop"
-echo ""
-
-# `DEV=1 ./start-backend-gpu.sh` enables hot reload during dev.  Stable
-# default for GPU server deploys is no-reload.
-RELOAD_FLAG=""
-if [ "${DEV:-0}" = "1" ]; then
-  echo "[dev] hot-reload enabled"
-  RELOAD_FLAG="--reload"
-fi
-python -m uvicorn main:app --host 0.0.0.0 --port 8010 ${RELOAD_FLAG}
+This server is shared?  Set API_KEY (openssl rand -hex 32) on terminal 1 so
+other users of the machine cannot use your instance through loopback.
 EOF
-
-chmod +x start-backend-gpu.sh
-
-# Frontend startup script  
-cat > start-frontend-gpu.sh << 'EOF'
-#!/bin/bash
-cd "$(dirname "$0")/frontend"
-
-echo "Starting frontend..."
-echo "Local:   http://localhost:5173"
-echo "Network: http://$(hostname -I 2>/dev/null | awk '{print $1}' || hostname):5173"
-echo ""
-echo "Press Ctrl+C to stop"
-echo ""
-
-npm run dev
-EOF
-
-chmod +x start-frontend-gpu.sh
-
-echo -e "${GREEN}✓${NC} Startup scripts created"
-echo ""
-
-# Print success message
-echo "=============================================="
-echo "               Setup Complete!"
-echo "=============================================="
-echo ""
-echo -e "${GREEN}Next steps:${NC}"
-echo ""
-echo "1. Start the backend (Terminal 1):"
-echo -e "   ${BLUE}./start-backend-gpu.sh${NC}"
-echo ""
-echo "2. Start the frontend (Terminal 2):"
-echo -e "   ${BLUE}./start-frontend-gpu.sh${NC}"
-echo ""
-echo "3. Access the application:"
-echo "   Local:   http://localhost:5173"
-echo "   Network: http://$(hostname -I 2>/dev/null | awk '{print $1}' || hostname):5173"
-echo ""
-echo -e "${YELLOW}Note:${NC} This setup uses:"
-echo "  • Ollama running directly on the server (with GPU support)"
-echo "  • ChromaDB in library mode (no separate server)"
-echo "  • MongoDB may need separate installation (optional)"
-echo ""
-echo -e "${YELLOW}GPU Usage:${NC}"
-echo "  • Monitor with: watch -n 1 nvidia-smi"
-echo "  • Check Ollama: ollama list"
-echo ""
-
-deactivate
