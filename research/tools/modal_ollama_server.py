@@ -23,10 +23,21 @@ Then, from your laptop:
   curl $OLLAMA_HOST/api/pull -d '{"name": "qwen2.5-coder:32b"}'   # ~20 min, once
   python research/tools/regenerate_symptom_logs.py --model qwen2.5-coder:32b --dry-run
 
-Security note: anyone with the URL can use your GPU.  Either treat the URL
-as a secret, or enable proxy auth by setting requires_proxy_auth=True below
-and exporting MODAL_KEY / MODAL_SECRET (Modal dashboard -> Proxy Auth
-Tokens); regenerate_symptom_logs.py forwards those headers automatically.
+Security: the endpoint is deployed with Modal proxy auth, so a request
+without valid `Modal-Key` / `Modal-Secret` headers is refused before it can
+start (and bill) a GPU.  The URL is not a secret: it is derivable from the
+workspace and app names.  Create a token in the Modal dashboard (Proxy Auth
+Tokens) and export MODAL_KEY / MODAL_SECRET wherever you call the endpoint:
+
+  * the LogChain backend and everything importing app.config send the
+    headers automatically when both variables are set;
+  * for scripts that create their own Ollama client, run
+    `python research/tools/ollama_auth_proxy.py --upstream <modal url>` and
+    point OLLAMA_HOST at http://127.0.0.1:11500 instead.
+
+MODAL_REQUIRE_PROXY_AUTH=0 deploys an open endpoint.  Do that only for a
+short-lived `modal serve` session; anyone who finds it can run and pull
+models on your account.
 
 Cost notes (check current pricing): A10G ~ $1.10/hr, L4 ~ $0.80/hr.  The
 free monthly credits (~$30) buy roughly 25-35 GPU-hours.  If qwen2.5-coder:32b
@@ -54,7 +65,10 @@ SERVER_ENV = {
     # per-slot context; unset lets ollama size it to the GPU, which on an A100
     # means the model maximum (40k for qwen3) and a slow, fragile load
     "OLLAMA_CONTEXT_LENGTH": os.environ.get("OLLAMA_CONTEXT_LENGTH", ""),
+    # "1" (default): requests must carry Modal proxy-auth headers.
+    "MODAL_REQUIRE_PROXY_AUTH": os.environ.get("MODAL_REQUIRE_PROXY_AUTH", "1"),
 }
+REQUIRE_PROXY_AUTH = SERVER_ENV["MODAL_REQUIRE_PROXY_AUTH"].strip().lower() not in {"0", "false", "no"}
 app = modal.App(SERVER_ENV["APP_NAME"])
 
 image = (
@@ -83,7 +97,7 @@ REQUIRED_MODELS = SERVER_ENV["MODAL_MODELS"].split(",")
     scaledown_window=60 * 10,   # scale to zero after 10 idle minutes
     max_containers=1,           # single instance: no stale-volume split brain
 )
-@modal.web_server(port=OLLAMA_PORT, startup_timeout=60 * 30, requires_proxy_auth=False)
+@modal.web_server(port=OLLAMA_PORT, startup_timeout=60 * 30, requires_proxy_auth=REQUIRE_PROXY_AUTH)
 def serve():
     import time
     import urllib.request
