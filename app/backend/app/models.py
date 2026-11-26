@@ -24,6 +24,19 @@ _ISO_PREFIX_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?
 _SYSLOG_PREFIX_RE = re.compile(r"^([A-Z][a-z]{2} {1,2}\d{1,2})[T ](\d{2}:\d{2}:\d{2})")
 
 
+def _strptime_yearless(value: str) -> datetime:
+    """``datetime.strptime(value, "%b %d %H:%M:%S")``, written out.
+
+    That call silently uses 1900 as the year; Python 3.13 deprecates parsing
+    a day of month without a year (3.15 changes it).  Stating the 1900
+    explicitly gives the same result for every input, including Feb 29
+    failing (1900 is not a leap year), without depending on the default.
+    """
+    if not value[:1].isalpha():   # %b must match at the very start
+        raise ValueError(f"time data {value!r} does not match format '%b %d %H:%M:%S'")
+    return datetime.strptime(f"1900 {value}", "%Y %b %d %H:%M:%S")
+
+
 # ---------------------------------------------------------------------------
 # Log Parsing
 # ---------------------------------------------------------------------------
@@ -82,10 +95,10 @@ class LogEntry(BaseModel):
                 try:
                     if fmt is None:
                         parsed = datetime.fromisoformat(v)
+                    elif fmt == "%b %d %H:%M:%S":
+                        parsed = _strptime_yearless(v).replace(year=datetime.now(timezone.utc).year)
                     else:
                         parsed = datetime.strptime(v, fmt)
-                        if fmt == "%b %d %H:%M:%S":
-                            parsed = parsed.replace(year=datetime.now(timezone.utc).year)
                     break
                 except (ValueError, TypeError):
                     continue
@@ -100,7 +113,7 @@ class LogEntry(BaseModel):
                 m = _SYSLOG_PREFIX_RE.match(v)
                 if m:
                     try:
-                        parsed = datetime.strptime(f"{m.group(1)} {m.group(2)}", "%b %d %H:%M:%S")
+                        parsed = _strptime_yearless(f"{m.group(1)} {m.group(2)}")
                         parsed = parsed.replace(year=datetime.now(timezone.utc).year)
                     except ValueError:
                         pass

@@ -80,6 +80,33 @@ def test_json_span_on_realistic_documents():
     assert _json_span([(1, '{"a": 1}'), (2, "tail")], 0, {}) == 1
 
 
+def test_yearless_timestamp_parsing_is_unchanged():
+    """models._strptime_yearless must accept and reject exactly what
+    strptime(v, "%b %d %H:%M:%S") did, without its Python 3.13 warning."""
+    import warnings
+    from datetime import datetime
+
+    from app.models import _strptime_yearless
+
+    samples = ["Dec 31 23:59:58", "Jan  1 00:00:02", "jan 1 00:00:02", "Feb 29 10:00:00", "Feb 28 10:00:00",
+               " Dec 31 23:59:58", "Dec 31 23:59:58 trailing", "Dec 32 00:00:00", "Foo 1 00:00:00", "Sep 9 9:9:9",
+               "Dec31 23:59:58", "Dec\t31 23:59:58", "", "12 Dec 23:59:58", "December 31 23:59:58"]
+    for sample in samples:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)
+            try:
+                expected = datetime.strptime(sample, "%b %d %H:%M:%S")
+            except ValueError:
+                expected = None
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", DeprecationWarning)
+            try:
+                actual = _strptime_yearless(sample)
+            except ValueError:
+                actual = None
+        assert actual == expected, sample
+
+
 class _Echo:
     """Parses nothing itself: returns one well-formed item per input line."""
 
