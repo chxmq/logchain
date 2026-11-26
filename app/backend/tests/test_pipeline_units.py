@@ -101,6 +101,17 @@ def test_the_earliest_timestamp_on_the_line_wins():
     assert found.kind == "yearless" and (found.when.month, found.when.day) == (12, 31)
 
 
+def test_a_yearless_prefix_takes_the_year_from_a_full_stamp_on_the_same_line():
+    relayed = "Dec  3 10:58:52 patroni-01 postgres[19020]: [2-1] 2018-12-03 10:58:52 GMT [19020]: FATAL:  starting up"
+    found = timestamps.extract(relayed)
+    assert (found.kind, found.when.isoformat()) == ("full", "2018-12-03T10:58:52+00:00")
+    bot = "18:41:46 <icinga-wm> PROBLEM - check at 2015-12-14T18:41:46Z failed"
+    assert timestamps.extract(bot).when.isoformat() == "2015-12-14T18:41:46+00:00"
+    # A different day or time later on the line is a different moment: not borrowed.
+    assert timestamps.extract("Dec 31 23:59:58 host app: retry scheduled for 2024-01-01 00:00:00").kind == "yearless"
+    assert timestamps.extract("18:41:46 <bot> PROBLEM - last ok 2015-12-14T09:00:00Z").kind == "time_only"
+
+
 def test_zone_awareness_is_reported():
     assert timestamps.extract("2024-05-01T10:00:00Z x").zoned
     assert not timestamps.extract("2024-05-01 10:00:00 x").zoned

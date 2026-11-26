@@ -135,13 +135,18 @@ def _from_json(text: str) -> TimeEvidence | None:
 
 
 def _scan(head: str) -> TimeEvidence:
-    """The earliest timestamp-shaped thing in ``head``."""
-    best: tuple[int, TimeEvidence] | None = None
+    """The earliest timestamp-shaped thing in ``head``, completed from a
+    later full timestamp on the same line when they describe the same moment.
+
+    Syslog-relayed application logs look like
+    ``Dec  3 10:58:52 host app[1]: 2018-12-03 10:58:52 GMT ... FATAL``: the
+    relay's prefix has no year, but the application's own stamp does.
+    """
+    found: list[tuple[int, TimeEvidence]] = []
 
     def offer(start: int, evidence: TimeEvidence | None) -> None:
-        nonlocal best
-        if evidence is not None and (best is None or start < best[0]):
-            best = (start, evidence)
+        if evidence is not None:
+            found.append((start, evidence))
 
     m = _HDFS_RE.match(head)
     if m:
@@ -191,7 +196,22 @@ def _scan(head: str) -> TimeEvidence:
         h, mi, s = int(m.group(1)), int(m.group(2)), int(m.group(3))
         if h < 24 and mi < 60 and s < 60:
             offer(m.start(), TimeEvidence("time_only", datetime(_PLACEHOLDER_YEAR, 1, 1, h, mi, s, _micro(m.group(4)))))
-    return best[1] if best else NONE
+    if not found:
+        return NONE
+    found.sort(key=lambda item: item[0])
+    first = found[0][1]
+    if first.kind in ("yearless", "time_only") and first.when is not None:
+        for _, other in found[1:]:
+            if other.kind != "full" or other.when is None:
+                continue
+            if first.kind == "yearless" and (other.when.month, other.when.day) == (first.when.month, first.when.day):
+                completed = _with_year(first.when, other.when.year)
+                if completed is not None:
+                    return TimeEvidence("full", completed, zoned=False)
+            if first.kind == "time_only" and other.when.time().replace(microsecond=0) == first.when.time().replace(microsecond=0):
+                return TimeEvidence("full", datetime.combine(other.when.date(), first.when.time(), tzinfo=other.when.tzinfo),
+                                    zoned=other.zoned)
+    return first
 
 
 def extract(text: str) -> TimeEvidence:
