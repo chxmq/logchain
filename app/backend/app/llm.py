@@ -249,6 +249,19 @@ class ParserClient:
         self._gateway = gateway
 
     async def generate(self, **kwargs: Any) -> Any:
-        return await self._gateway.raw_generate(
-            purpose="parse", timeout=self._gateway._settings.parse_timeout_s, **kwargs
-        )
+        settings = self._gateway._settings
+        if settings.pipeline_profile == "hardened":
+            kwargs["options"] = _with_output_cap(kwargs.get("options"), settings.parse_max_tokens)
+        return await self._gateway.raw_generate(purpose="parse", timeout=settings.parse_timeout_s, **kwargs)
+
+
+def _with_output_cap(options: Any, max_tokens: int) -> Any:
+    """The parser's options plus ``num_predict``, unless it set one itself.
+    The benchmark profile never comes through here: its calls go out exactly
+    as the experiments made them."""
+    if isinstance(options, ollama.Options):
+        values = options.model_dump(exclude_none=True)
+        return options if "num_predict" in values else ollama.Options(**values, num_predict=max_tokens)
+    values = dict(options or {})
+    values.setdefault("num_predict", max_tokens)
+    return values

@@ -177,17 +177,38 @@ async def test_budget_stops_calls_before_they_are_made():
     assert metrics.value("logchain_llm_tokens_total", kind="prompt") == 100
 
 
-async def test_parser_client_forwards_calls_unchanged():
+async def test_parser_calls_are_forwarded_with_an_output_cap_in_the_hardened_profile():
+    seen = {}
+
+    async def record(**kwargs):
+        seen.clear()
+        seen.update(kwargs)
+        return Response('{"entries": []}')
+
+    llm, _, _ = gateway(Scripted(record), parse_max_tokens=2048)
+    response = await llm.parser_client().generate(model="m", prompt="p", system="s", options={"seed": 0}, format="json")
+    assert response.response == '{"entries": []}'
+    assert seen == {"model": "m", "prompt": "p", "system": "s", "options": {"seed": 0, "num_predict": 2048}, "format": "json"}
+
+    # The parsing core passes an ollama.Options object; the cap is added to it.
+    await llm.parser_client().generate(model="m", prompt="p", options=ollama.Options(temperature=0.0, seed=0, num_ctx=8192))
+    assert seen["options"].model_dump(exclude_none=True) == {"temperature": 0.0, "seed": 0, "num_ctx": 8192, "num_predict": 2048}
+    # ...unless it already set one.
+    await llm.parser_client().generate(model="m", prompt="p", options=ollama.Options(num_predict=99))
+    assert seen["options"].num_predict == 99
+
+
+async def test_benchmark_profile_parser_calls_go_out_exactly_as_measured():
     seen = {}
 
     async def record(**kwargs):
         seen.update(kwargs)
         return Response('{"entries": []}')
 
-    llm, _, _ = gateway(Scripted(record))
-    response = await llm.parser_client().generate(model="m", prompt="p", system="s", options={"seed": 0}, format="json")
-    assert response.response == '{"entries": []}'
-    assert seen == {"model": "m", "prompt": "p", "system": "s", "options": {"seed": 0}, "format": "json"}
+    llm, _, _ = gateway(Scripted(record), pipeline_profile="benchmark")
+    options = ollama.Options(temperature=0.0, seed=0, num_ctx=8192)
+    await llm.parser_client().generate(model="m", prompt="p", options=options, format="json")
+    assert seen["options"] is options
 
 
 async def test_embeddings_batch_and_fall_back_for_old_servers():

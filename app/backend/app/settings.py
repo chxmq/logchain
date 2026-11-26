@@ -190,6 +190,10 @@ class Settings:
     llm_timeout_s: float = 90.0
     embed_timeout_s: float = 30.0
     llm_max_concurrency: int = 4
+    # Output-token cap on each parsing call (hardened profile).  A healthy
+    # 16-line batch answers in ~2,000 tokens; a small model that falls into
+    # repetition otherwise generates until the deadline, on a metered GPU.
+    parse_max_tokens: int = 3072
     summary_num_ctx: int = 8192
     summary_temperature: float = 0.2
     solution_temperature: float = 0.1
@@ -309,6 +313,7 @@ class Settings:
             llm_timeout_s=_float(env, "LLM_TIMEOUT", base.llm_timeout_s, minimum=1.0),
             embed_timeout_s=_float(env, "EMBED_TIMEOUT", base.embed_timeout_s, minimum=1.0),
             llm_max_concurrency=_int(env, "LLM_MAX_CONCURRENCY", base.llm_max_concurrency, minimum=1, maximum=256),
+            parse_max_tokens=_int(env, "PARSE_MAX_TOKENS", base.parse_max_tokens, minimum=256, maximum=32_768),
             summary_num_ctx=_int(env, "SUMMARY_NUM_CTX", base.summary_num_ctx, minimum=1024, maximum=262_144),
             summary_temperature=_float(env, "OLLAMA_TEMPERATURE", base.summary_temperature, maximum=2.0),
             solution_temperature=_float(env, "SOLUTION_TEMPERATURE", base.solution_temperature, maximum=2.0),
