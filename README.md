@@ -72,29 +72,59 @@ raw logs ──► LLM parser ──► correlation chains ──► root-cause 
 3. **Diagnose** — deterministic heuristic: the earliest ERROR/CRITICAL entry that is a chain root. Fully auditable, no sampling.
 4. **Explain & resolve** — an LLM articulates the causal narrative, and retrieval over *your* runbooks/docs grounds the suggested fix with cited sources.
 
-Stack: FastAPI · React + TypeScript · MongoDB · ChromaDB · Ollama. One `docker compose up` and no external API is ever called.
+Stack: FastAPI · React + TypeScript · MongoDB · Ollama. One `docker compose up` and no external API is ever called.
+
+The web service runs this core inside a **hardened** profile by default: every field the model reports is checked against the line it came from, severity levels and timestamps are read off the line by rule, credentials are masked before anything reaches the model, and a long log is windowed around its first failure instead of cut at the top. `PIPELINE_PROFILE=benchmark` runs the core exactly as the experiments below measured it.
 
 ---
 
 ## Quick start
 
 ```bash
-git clone https://github.com/KTS-o7/graph-rca.git
-cd graph-rca
-cp app/.env.example app/.env        # set MONGO_PASSWORD at minimum
-./app/run.sh                        # starts Mongo, Ollama, backend; installs deps
-```
-
-Then in two terminals:
-
-```bash
-./app/start-backend.sh              # API on :8010  (docs at /docs)
-./app/start-frontend.sh             # UI on  :5173
+git clone https://github.com/chxmq/logchain.git
+cd logchain
+./app/run.sh          # builds and starts everything; the first run downloads ~2.3 GB of models
 ```
 
 Open `http://localhost:5173` → upload a log file → optionally index your runbooks → run resolution.
 
-**GPU:** `cd app && docker compose -f docker-compose.yaml -f docker-compose.gpu.yaml up -d` (NVIDIA, Linux). Remote GPU box: `./app/run-gpu-server.sh`.
+`run.sh` writes `app/.env` with generated database passwords. Only the UI is published, and only on loopback; the API, the database and the model server are reachable from inside the compose network alone.
+
+- **Hot reload:** `./app/run.sh dev` starts just the database and model server and prints the two commands that run the API and UI on the host.
+- **GPU:** `cd app && docker compose -f docker-compose.yaml -f docker-compose.gpu.yaml up -d --build` (NVIDIA, Linux).
+- **No Docker:** `./app/run-gpu-server.sh` sets up a GPU box and binds everything to loopback; reach it through an SSH tunnel.
+
+---
+
+## Running it for other people
+
+**Who can use it**
+
+| Mode | How | What a caller can see |
+|---|---|---|
+| Public (default) | no key configured | Each browser gets an anonymous signed session. Its analyses and documents are invisible to every other session, and each session and the service as a whole have daily budgets. |
+| Private | `API_KEY`, or named `API_KEYS=alice:…,ci:…` | Every request must carry the key. Each key name is one shared workspace. |
+
+Credentials travel in request headers only (no cookies), so another website cannot make a visitor's browser act on the API.
+
+**What is kept.** The uploaded file is not stored. The result (timeline with messages cut to 300 characters, summary, remediation) and indexed documentation are stored per session or workspace, expire after `ANALYSIS_RETENTION_HOURS` / `DOC_RETENTION_HOURS` (72 h and 7 days in public mode; 30 days and forever in private mode), and can be deleted from the UI at any time.
+
+**What it costs.** One upload fans out into dozens of model calls, so limits are counted in work, not requests:
+
+| Variable | Default (public / private) | Meaning |
+|---|---|---|
+| `MAX_UPLOAD_BYTES`, `MAX_LOG_LINES` | 5 MB, 500 | Size of one upload, and how many log records of it are analysed |
+| `MAX_CONCURRENT_ANALYSES`, `MAX_QUEUED_ANALYSES` | 2, 8 | Work in flight; beyond this uploads get `503` with `Retry-After` |
+| `LLM_MAX_CONCURRENCY` | 4 | Simultaneous model calls across all analyses |
+| `DAILY_LLM_CALLS` | 5000 / unlimited | Service-wide model calls per UTC day; once spent, analyses fall back to rule-only parsing instead of failing |
+| `TENANT_DAILY_ANALYSES`, `TENANT_DAILY_RESOLUTIONS` | 20, 40 / unlimited | Per session or workspace, per UTC day |
+| `RATE_READ_PER_MINUTE`, `RATE_WRITE_PER_MINUTE` | 240, 20 | Request rate per session or workspace |
+
+**Behind a proxy.** Set `ALLOWED_HOSTS` to the host names you serve, and tell the API where the client address comes from: `TRUSTED_PROXY_HOPS=1` behind one proxy you control, or `CLIENT_IP_HEADER=CF-Connecting-IP` behind an edge that sets it. Terminate TLS at the proxy. [`render.yaml`](render.yaml) describes the hosted demo.
+
+**Remote model endpoint.** Point `OLLAMA_HOST` at any Ollama-compatible endpoint; `OLLAMA_HEADERS` (a JSON object) or `MODAL_KEY` + `MODAL_SECRET` add credentials. An endpoint that bills by the second must require them: [`research/tools/modal_ollama_server.py`](research/tools/modal_ollama_server.py) deploys with Modal proxy auth by default.
+
+**Operating it.** `/healthz` is liveness, `/readyz` is 503 until the database answers, `/api/health` reports the database and the model (from real traffic; the service never probes a scale-to-zero endpoint), and `/metrics` serves Prometheus counters when `METRICS_TOKEN` is set. Logs are JSON with a request id. Analyses run as in-process jobs, one worker per container: scale by adding containers. Every setting, with its default, is in [`app/backend/app/settings.py`](app/backend/app/settings.py) and the common ones in [`app/.env.example`](app/.env.example).
 
 ---
 
@@ -119,26 +149,35 @@ python research/check_prerequisites.py        # pre-flight dependency check
 python research/tools/analyze_results.py      # bootstrap CIs, Wilcoxon, inter-judge agreement
 ```
 
-Judge API keys (`OPENAI_API_KEY`, `GROQ_API_KEY`) are the only external requirement — the pipeline itself needs none. Superseded experiments live in `archive/` with the rationale for each retirement.
+Judge API keys (`OPENAI_API_KEY`, `GROQ_API_KEY`) are the only external requirement — the pipeline itself needs none.
 
 ---
 
 ## Layout
 
 ```
-app/                 the product — backend, frontend, docker-compose, one-command run scripts
+app/                 the product — backend, frontend, docker-compose, run scripts
 research/
-  data/              250-incident benchmark, LogHub samples, RCAEval cache
-  experiments/       one folder per experiment, each with run_experiment.py + outputs
+  data/              250-incident benchmark, LogHub samples (RCAEval is downloaded on demand)
+  experiments/       one folder per experiment, each with run_experiment.py
   results/           pre-computed outputs of every experiment above
-  tools/             leakage gate, log regeneration, statistics engine, dataset miners, human-eval kit
-archive/             superseded leakage-era experiments & outputs — kept as evidence, never regenerated
+  tools/             leakage gate, log regeneration, statistics, dataset miners, human-eval kit
+docs/                figures used in this README
 ```
 
 ## Tests
 
 ```bash
-uv run --with pytest --with pytest-cov --with pytest-asyncio pytest app/backend/tests/
+uv sync                               # runtime, test and experiment dependencies, exactly as locked
+uv run pytest                         # backend
+cd app/frontend && npm ci && npm test # frontend
 ```
 
-104 tests, ~89% coverage on the backend pipeline.
+391 backend tests (92% line coverage, on Python 3.11, 3.12 and 3.13), including a storage contract run against a real MongoDB in CI, timing tests that hold every text-processing stage to linear time, and equivalence tests that pin the parsing core and its prompts to the benchmarked behaviour. 34 frontend tests.
+
+The image installs from `app/backend/requirements.txt`, a hash-pinned export of the lockfile. After changing dependencies in `pyproject.toml`:
+
+```bash
+uv lock
+uv export --frozen --no-default-groups --no-emit-project --format requirements-txt -o app/backend/requirements.txt
+```
