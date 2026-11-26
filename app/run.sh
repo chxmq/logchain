@@ -26,13 +26,21 @@ random_hex() {
 
 ensure_env() {
   if [ ! -f .env ]; then
-    say "Creating app/.env with generated database passwords"
-    umask 077
+    say "Creating app/.env from .env.example"
+    (umask 077 && cp .env.example .env)
+  fi
+  # Fill any password still at its placeholder, whether .env was just created
+  # here or copied by hand (`cp .env.example .env`, as older docs say).
+  if grep -q '__GENERATE__' .env; then
+    say "Generating database passwords in app/.env"
+    local tmp
+    tmp="$(mktemp)"
     sed -e "s/^MONGO_ROOT_PASSWORD=__GENERATE__/MONGO_ROOT_PASSWORD=$(random_hex)/" \
-        -e "s/^MONGO_APP_PASSWORD=__GENERATE__/MONGO_APP_PASSWORD=$(random_hex)/" .env.example > .env
-    ok "app/.env created (not tracked by git)"
-  elif grep -q '__GENERATE__' .env; then
-    fail "app/.env still contains __GENERATE__ placeholders; set real passwords (openssl rand -hex 24)"
+        -e "s/^MONGO_APP_PASSWORD=__GENERATE__/MONGO_APP_PASSWORD=$(random_hex)/" .env > "$tmp"
+    cat "$tmp" > .env && rm -f "$tmp"
+    chmod 600 .env
+    grep -q '__GENERATE__' .env && fail "app/.env still has __GENERATE__ placeholders; replace them (openssl rand -hex 24)"
+    ok "app/.env ready (not tracked by git)"
   fi
 }
 
