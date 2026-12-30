@@ -1,0 +1,21 @@
+2023-10-15T14:30:00Z [INFO] game-server: Player login request received trace_id=req-000a81  
+2023-10-15T14:30:10Z [WARN] auth-service: Token validation took longer than expected (9s) trace_id=req-000a81  
+2023-10-15T14:30:15Z [ERROR] game-server: Failed to receive valid token from auth-service, retrying... attempt=1 trace_id=req-000a81  
+2023-10-15T14:30:30Z [WARN] database-service: Query execution time exceeded threshold (15s) query=SELECT_USER trace_id=req-25eb1c  
+2023-10-15T14:30:40Z [ERROR] game-server: Token validation failed after 3 attempts, giving up trace_id=req-000a81  
+2023-10-15T14:30:45Z [CRITICAL] api-gateway: Timeout while waiting for response from game-server (30s) trace_id=req-000a81  
+2023-10-15T14:31:00Z [INFO] game-server: Player login request received trace_id=req-597efe  
+2023-10-15T14:31:10Z [ERROR] auth-service: Failed to connect to database-service, retrying... attempt=1 trace_id=req-25eb1c  
+2023-10-15T14:31:20Z [WARN] game-server: High queue depth detected in login requests (50/100) trace_id=req-597efe  
+2023-10-15T14:31:30Z [ERROR] database-service: Query execution failed due to timeout query=SELECT_USER trace_id=req-25eb1c  
+2023-10-15T14:31:35Z [CRITICAL] api-gateway: HTTP 504 Gateway Timeout trace_id=req-597efe  
+2023-10-15T14:31:50Z [INFO] game-server: Player login request received trace_id=req-874445  
+2023-10-15T14:32:00Z [ERROR] auth-service: Failed to connect to database-service, retrying... attempt=2 trace_id=req-25eb1c  
+2023-10-15T14:32:10Z [WARN] game-server: High queue depth detected in login requests (60/100) trace_id=req-874445  
+2023-10-15T14:32:20Z [ERROR] database-service: Connection refused from auth-service trace_id=req-25eb1c  
+2023-10-15T14:32:30Z [CRITICAL] api-gateway: HTTP 504 Gateway Timeout trace_id=req-874445  
+2023-10-15T14:33:00Z [INFO] game-server: Player login request received trace_id=req-232d22  
+2023-10-15T14:33:10Z [ERROR] auth-service: Failed to connect to database-service, retrying... attempt=3 trace_id=req-25eb1c  
+2023-10-15T14:33:20Z [CRITICAL] game-server: Maximum queue depth reached (100/100) trace_id=req-232d22  
+2023-10-15T14:33:30Z [ERROR] database-service: Connection refused from auth-service trace_id=req-25eb1c  
+2023-10-15T14:33:40Z [CRITICAL] api-gateway: HTTP 504 Gateway Timeout trace_id=req-232d22

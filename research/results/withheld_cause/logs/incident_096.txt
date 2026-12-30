@@ -1,0 +1,16 @@
+2022-12-16T19:34:58Z [WARN] queue-manager: Failed to process job in time limit trace_id=req-57bcc0  
+2022-12-16T19:35:12Z [ERROR] build-agent: Job failed with exit code 137 trace_id=req-5079ab  
+2022-12-16T19:35:20Z [CRITICAL] webhook-notifier: Failed to deliver notification, HTTP status 504 trace_id=req-57bcc0  
+2022-12-16T19:35:30Z [WARN] container-runner: Container start timed out after 300 seconds trace_id=req-bc6f0b  
+2022-12-16T19:35:45Z [ERROR] api-gateway: Authentication failed for user 'unknown_user', HTTP status 401 trace_id=req-050135  
+2022-12-16T19:35:50Z [WARN] queue-manager: High queue depth detected, current size 150 trace_id=req-d890b1  
+2022-12-16T19:36:00Z [CRITICAL] build-agent: Job failed with exit code 137 trace_id=req-5079ab  
+2022-12-16T19:36:15Z [ERROR] webhook-notifier: Failed to deliver notification, HTTP status 504 trace_id=req-57bcc0  
+2022-12-16T19:36:22Z [WARN] container-runner: Container start timed out after 300 seconds trace_id=req-bc6f0b  
+2022-12-16T19:36:35Z [ERROR] api-gateway: Authentication failed for user 'unknown_user', HTTP status 401 trace_id=req-050135  
+2022-12-16T19:36:50Z [CRITICAL] build-agent: Job failed with exit code 137 trace_id=req-1744ba  
+2022-12-16T19:37:00Z [WARN] queue-manager: High queue depth detected, current size 200 trace_id=req-d890b1  
+2022-12-16T19:37:05Z [ERROR] webhook-notifier: Failed to deliver notification, HTTP status 504 trace_id=req-57bcc0  
+2022-12-16T19:37:10Z [CRITICAL] build-agent: Job failed with exit code 137 trace_id=req-5079ab  
+2022-12-16T19:37:15Z [ERROR] api-gateway: Authentication failed for user 'unknown_user', HTTP status 401 trace_id=req-050135  
+2022-12-16T19:37:20Z [WARN] container-runner: Container start timed out after 300 seconds trace_id=req-bc6f0b

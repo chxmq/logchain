@@ -1,0 +1,22 @@
+2015-10-08T00:00:00Z [INFO] stripe-api: Processing payment request trace_id=req-7d6ae4
+2015-10-08T00:00:02Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-7d6ae4
+2015-10-08T00:00:03Z [WARN] stripe-api: Payment processing queue depth increased to 10 trace_id=req-c56300
+2015-10-08T00:00:05Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-8e0f14
+2015-10-08T00:00:10Z [CRITICAL] stripe-api: Health check failed for stripe-api status=unhealthy trace_id=req-c87b7e
+2015-10-08T00:00:13Z [WARN] stripe-api: Payment processing queue depth increased to 20 trace_id=req-c56300
+2015-10-08T00:00:15Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-4e9441
+2015-10-08T00:00:17Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-ed75ab
+2015-10-08T00:00:20Z [CRITICAL] stripe-api: Payment processing queue depth increased to 30 trace_id=req-c56300
+2015-10-08T00:00:23Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-e50c70
+2015-10-08T00:00:25Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-45f91e
+2015-10-08T00:00:30Z [CRITICAL] stripe-api: Health check failed for stripe-api status=unhealthy trace_id=req-104a4c
+2015-10-08T00:00:33Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-ff865a
+2015-10-08T00:00:35Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-8221e1
+2015-10-08T00:00:40Z [CRITICAL] stripe-api: Payment processing queue depth increased to 40 trace_id=req-c56300
+2015-10-08T00:00:43Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-bbb3b4
+2015-10-08T00:00:45Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-ba013e
+2015-10-08T00:00:50Z [CRITICAL] stripe-api: Health check failed for stripe-api status=unhealthy trace_id=req-b8f9f1
+2015-10-08T00:00:53Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-30fdaf
+2015-10-08T00:00:55Z [CRITICAL] stripe-api: Payment processing queue depth increased to 50 trace_id=req-c56300
+2015-10-08T00:00:57Z [ERROR] stripe-api: Failed to retrieve payment details from database error=timeout trace_id=req-0fa9c9
+2015-10-08T00:01:00Z [CRITICAL] stripe-api: Health check failed for stripe-api status=unhealthy trace_id=req-452df7

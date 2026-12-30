@@ -1,0 +1,291 @@
+{
+  "n_incidents": 250,
+  "tiers": [
+    "E<0.10",
+    "0.10<=E<0.20",
+    "0.20<=E<0.35",
+    "E>=0.35"
+  ],
+  "composition": {
+    "E<0.10": {
+      "n": 180,
+      "real": 11,
+      "synthetic": 169
+    },
+    "0.10<=E<0.20": {
+      "n": 40,
+      "real": 18,
+      "synthetic": 22
+    },
+    "0.20<=E<0.35": {
+      "n": 27,
+      "real": 18,
+      "synthetic": 9
+    },
+    "E>=0.35": {
+      "n": 3,
+      "real": 3,
+      "synthetic": 0
+    }
+  },
+  "by_judge": {
+    "claude": {
+      "n_scored": 250,
+      "tiers": {
+        "E<0.10": {
+          "n": 180,
+          "mean": 0.134667,
+          "real": {
+            "n": 11,
+            "mean": 0.106364
+          },
+          "synthetic": {
+            "n": 169,
+            "mean": 0.136509
+          }
+        },
+        "0.10<=E<0.20": {
+          "n": 40,
+          "mean": 0.18125,
+          "real": {
+            "n": 18,
+            "mean": 0.205556
+          },
+          "synthetic": {
+            "n": 22,
+            "mean": 0.161364
+          }
+        },
+        "0.20<=E<0.35": {
+          "n": 27,
+          "mean": 0.234074,
+          "real": {
+            "n": 18,
+            "mean": 0.248333
+          },
+          "synthetic": {
+            "n": 9,
+            "mean": 0.205556
+          }
+        },
+        "E>=0.35": {
+          "n": 3,
+          "mean": 0.3,
+          "real": {
+            "n": 3,
+            "mean": 0.3
+          },
+          "synthetic": {
+            "n": 0,
+            "mean": null
+          }
+        }
+      },
+      "spearman_pooled": {
+        "n": 250,
+        "rho": 0.248,
+        "p": 7.47e-05
+      },
+      "spearman_synthetic": {
+        "n": 200,
+        "rho": 0.109,
+        "p": 0.126
+      },
+      "spearman_real": {
+        "n": 50,
+        "rho": 0.459,
+        "p": 0.000789
+      },
+      "lowest_tier_real_vs_synthetic": {
+        "n_real": 11,
+        "n_synthetic": 169,
+        "mean_real": 0.106364,
+        "mean_synthetic": 0.136509,
+        "mannwhitney_p": 0.218
+      },
+      "real_minus_synthetic": {
+        "raw": 0.06245,
+        "adjusted": 0.006395,
+        "adjusted_ci95": [
+          -0.030495,
+          0.047235
+        ],
+        "mannwhitney_p": 0.00622
+      },
+      "real_mean": 0.2048,
+      "synthetic_mean": 0.14235
+    },
+    "llama": {
+      "n_scored": 250,
+      "tiers": {
+        "E<0.10": {
+          "n": 180,
+          "mean": 0.142778,
+          "real": {
+            "n": 11,
+            "mean": 0.109091
+          },
+          "synthetic": {
+            "n": 169,
+            "mean": 0.14497
+          }
+        },
+        "0.10<=E<0.20": {
+          "n": 40,
+          "mean": 0.2525,
+          "real": {
+            "n": 18,
+            "mean": 0.3
+          },
+          "synthetic": {
+            "n": 22,
+            "mean": 0.213636
+          }
+        },
+        "0.20<=E<0.35": {
+          "n": 27,
+          "mean": 0.344444,
+          "real": {
+            "n": 18,
+            "mean": 0.361111
+          },
+          "synthetic": {
+            "n": 9,
+            "mean": 0.311111
+          }
+        },
+        "E>=0.35": {
+          "n": 3,
+          "mean": 0.533333,
+          "real": {
+            "n": 3,
+            "mean": 0.533333
+          },
+          "synthetic": {
+            "n": 0,
+            "mean": null
+          }
+        }
+      },
+      "spearman_pooled": {
+        "n": 250,
+        "rho": 0.371,
+        "p": 1.49e-09
+      },
+      "spearman_synthetic": {
+        "n": 200,
+        "rho": 0.209,
+        "p": 0.00298
+      },
+      "spearman_real": {
+        "n": 50,
+        "rho": 0.528,
+        "p": 8.15e-05
+      },
+      "lowest_tier_real_vs_synthetic": {
+        "n_real": 11,
+        "n_synthetic": 169,
+        "mean_real": 0.109091,
+        "mean_synthetic": 0.14497,
+        "mannwhitney_p": 0.494
+      },
+      "real_minus_synthetic": {
+        "raw": 0.134,
+        "adjusted": 0.022939,
+        "adjusted_ci95": [
+          -0.044167,
+          0.094619
+        ],
+        "mannwhitney_p": 3.85e-05
+      },
+      "real_mean": 0.294,
+      "synthetic_mean": 0.16
+    },
+    "qwen": {
+      "n_scored": 250,
+      "tiers": {
+        "E<0.10": {
+          "n": 180,
+          "mean": 0.274444,
+          "real": {
+            "n": 11,
+            "mean": 0.2
+          },
+          "synthetic": {
+            "n": 169,
+            "mean": 0.27929
+          }
+        },
+        "0.10<=E<0.20": {
+          "n": 40,
+          "mean": 0.37625,
+          "real": {
+            "n": 18,
+            "mean": 0.452778
+          },
+          "synthetic": {
+            "n": 22,
+            "mean": 0.313636
+          }
+        },
+        "0.20<=E<0.35": {
+          "n": 27,
+          "mean": 0.427778,
+          "real": {
+            "n": 18,
+            "mean": 0.436111
+          },
+          "synthetic": {
+            "n": 9,
+            "mean": 0.411111
+          }
+        },
+        "E>=0.35": {
+          "n": 3,
+          "mean": 0.6,
+          "real": {
+            "n": 3,
+            "mean": 0.6
+          },
+          "synthetic": {
+            "n": 0,
+            "mean": null
+          }
+        }
+      },
+      "spearman_pooled": {
+        "n": 250,
+        "rho": 0.291,
+        "p": 2.83e-06
+      },
+      "spearman_synthetic": {
+        "n": 200,
+        "rho": 0.146,
+        "p": 0.0396
+      },
+      "spearman_real": {
+        "n": 50,
+        "rho": 0.465,
+        "p": 0.000667
+      },
+      "lowest_tier_real_vs_synthetic": {
+        "n_real": 11,
+        "n_synthetic": 169,
+        "mean_real": 0.2,
+        "mean_synthetic": 0.27929,
+        "mannwhitney_p": 0.222
+      },
+      "real_minus_synthetic": {
+        "raw": 0.111,
+        "adjusted": 0.012254,
+        "adjusted_ci95": [
+          -0.058838,
+          0.08801
+        ],
+        "mannwhitney_p": 0.00115
+      },
+      "real_mean": 0.4,
+      "synthetic_mean": 0.289
+    }
+  }
+}

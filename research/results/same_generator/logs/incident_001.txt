@@ -1,0 +1,20 @@
+2018-07-18T11:55:00Z [INFO] autoscaler: Scaling request initiated for frontend-service target=3 trace_id=req-fcbb9c
+2018-07-18T11:55:08Z [WARN] frontend-service: High CPU usage detected: 85% trace_id=req-fcbb9c
+2018-07-18T11:55:58Z [ERROR] autoscaler: Failed to start new frontend-service instance: Insufficient CPU resources trace_id=req-fcbb9c
+2018-07-18T11:57:03Z [CRITICAL] frontend-service: Instance failed to start within timeout: 300s trace_id=req-fcbb9c
+2018-07-18T11:57:08Z [ERROR] backend-service: Connection refused to frontend-service: 127.0.0.1:8080 trace_id=req-ba9e59
+2018-07-18T11:57:18Z [WARN] load-balancer: Unhealthy backend detected: frontend-service trace_id=req-ba9e59
+2018-07-18T11:57:28Z [ERROR] frontend-service: Failed to connect to database: Timeout after 30s trace_id=req-6ea815
+2018-07-18T11:57:38Z [CRITICAL] load-balancer: Service unavailable: frontend-service trace_id=req-6ea815
+2018-07-18T11:57:58Z [ERROR] autoscaler: Scaling request failed: All nodes have exhausted CPU resources trace_id=req-3380a0
+2018-07-18T11:58:08Z [ERROR] frontend-service: Request failed with HTTP status 503: Service Unavailable trace_id=req-3380a0
+2018-07-18T11:58:18Z [WARN] monitoring: Alert: CPU reservation deadlock detected in cluster trace_id=req-8bd567
+2018-07-18T11:58:28Z [ERROR] frontend-service: Failed to process request: Connection reset by peer trace_id=req-81d36e
+2018-07-18T11:58:38Z [CRITICAL] monitoring: Alert: High latency in frontend-service: 1200ms trace_id=req-55b6aa
+2018-07-18T11:59:58Z [ERROR] backend-service: Request failed with HTTP status 503: Service Unavailable trace_id=req-5027c4
+2018-07-18T12:00:58Z [ERROR] frontend-service: Request failed with HTTP status 504: Gateway Timeout trace_id=req-5027c4
+2018-07-18T12:01:58Z [WARN] monitoring: Alert: High queue depth in load-balancer: 500 requests trace_id=req-585345
+2018-07-18T12:02:58Z [ERROR] autoscaler: Scaling request failed: Insufficient RAM resources trace_id=req-b2ba51
+2018-07-18T12:03:58Z [CRITICAL] frontend-service: Failed to start instance: Resource allocation failed trace_id=req-b2ba51
+2018-07-18T12:04:58Z [ERROR] frontend-service: Opbox service failing with HTTP status 500: Internal Server Error trace_id=req-fea4f5
+2018-07-18T12:05:08Z [CRITICAL] monitoring: Alert: Frontend service Opbox down: HTTP 500 trace_id=req-b6bbba

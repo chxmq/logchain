@@ -1,0 +1,19 @@
+2021-11-30T23:55:12Z [WARN] read-replica-01: Connection timeout to primary db, retrying attempt=1 trace_id=req-54b70b
+2021-11-30T23:55:14Z [ERROR] read-replica-02: Semaphore deadlock detected, waiting for resolution trace_id=req-54b70b
+2021-11-30T23:55:18Z [ERROR] read-replica-03: Connection failed to primary db, error_code=2006 trace_id=req-54b70b
+2021-11-30T23:55:20Z [ERROR] read-replica-04: Semaphore deadlock detected, waiting for resolution trace_id=req-6319cf
+2021-11-30T23:55:22Z [WARN] read-replica-05: Latency spike detected, current_latency=1200ms trace_id=req-959bfd
+2021-11-30T23:55:25Z [ERROR] read-replica-06: Connection failed to primary db, error_code=2006 trace_id=req-959bfd
+2021-11-30T23:55:28Z [CRITICAL] read-replica-07: High queue depth detected, queue_depth=500 trace_id=req-5fe0fc
+2021-11-30T23:55:30Z [ERROR] read-replica-08: Semaphore deadlock detected, waiting for resolution trace_id=req-5fe0fc
+2021-11-30T23:55:32Z [CRITICAL] github-api: HTTP 503 Service Unavailable, request failed trace_id=req-54b70b
+2021-11-30T23:55:35Z [ERROR] read-replica-09: Connection failed to primary db, error_code=2006 trace_id=req-5fe0fc
+2021-11-30T23:55:37Z [ERROR] github-api: HTTP 503 Service Unavailable, request failed trace_id=req-6319cf
+2021-11-30T23:55:40Z [WARN] read-replica-10: Latency spike detected, current_latency=1500ms trace_id=req-959bfd
+2021-11-30T23:55:42Z [CRITICAL] github-api: HTTP 503 Service Unavailable, request failed trace_id=req-959bfd
+2021-11-30T23:55:45Z [ERROR] read-replica-11: Semaphore deadlock detected, waiting for resolution trace_id=req-52a425
+2021-11-30T23:55:48Z [CRITICAL] github-api: HTTP 503 Service Unavailable, request failed trace_id=req-5fe0fc
+2021-11-30T23:55:50Z [ERROR] read-replica-12: Connection failed to primary db, error_code=2006 trace_id=req-52a425
+2021-11-30T23:55:52Z [CRITICAL] github-api: HTTP 503 Service Unavailable, request failed trace_id=req-52a425
+2021-11-30T23:55:55Z [ERROR] read-replica-13: Semaphore deadlock detected, waiting for resolution trace_id=req-52a425
+2021-11-30T23:55:58Z [CRITICAL] github-api: HTTP 503 Service Unavailable, request failed trace_id=req-52a425

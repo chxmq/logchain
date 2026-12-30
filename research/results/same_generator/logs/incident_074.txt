@@ -1,0 +1,24 @@
+2023-10-15T14:00:00Z [INFO] s3-request-processor: Processing request for bucket=my-bucket key=my-key trace_id=req-8ab360
+2023-10-15T14:00:02Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-8ab360
+2023-10-15T14:00:05Z [WARN] s3-request-processor: Retrying request for bucket=my-bucket key=my-key attempt=1 trace_id=req-8ab360
+2023-10-15T14:00:10Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-8ab360
+2023-10-15T14:00:15Z [WARN] s3-request-processor: Retrying request for bucket=my-bucket key=my-key attempt=2 trace_id=req-8ab360
+2023-10-15T14:00:20Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-8ab360
+2023-10-15T14:00:22Z [CRITICAL] s3-request-processor: Max retries reached for bucket=my-bucket key=my-key trace_id=req-8ab360
+2023-10-15T14:00:30Z [INFO] s3-request-processor: Processing request for bucket=my-bucket key=my-key trace_id=req-bf89ca
+2023-10-15T14:00:32Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-bf89ca
+2023-10-15T14:00:35Z [WARN] s3-request-processor: Retrying request for bucket=my-bucket key=my-key attempt=1 trace_id=req-bf89ca
+2023-10-15T14:00:40Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-bf89ca
+2023-10-15T14:00:45Z [WARN] s3-request-processor: Retrying request for bucket=my-bucket key=my-key attempt=2 trace_id=req-bf89ca
+2023-10-15T14:00:50Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-bf89ca
+2023-10-15T14:00:52Z [CRITICAL] s3-request-processor: Max retries reached for bucket=my-bucket key=my-key trace_id=req-bf89ca
+2023-10-15T14:01:00Z [WARN] s3-request-queue: Queue depth exceeded threshold for queue=s3-requests threshold=100 current=150
+2023-10-15T14:01:10Z [ERROR] s3-request-processor: Latency threshold exceeded for request bucket=my-bucket key=my-key threshold=500ms actual=1000ms trace_id=req-76f8f1
+2023-10-15T14:01:20Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-76f8f1
+2023-10-15T14:01:25Z [WARN] s3-request-processor: Retrying request for bucket=my-bucket key=my-key attempt=1 trace_id=req-76f8f1
+2023-10-15T14:01:30Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-76f8f1
+2023-10-15T14:01:35Z [WARN] s3-request-processor: Retrying request for bucket=my-bucket key=my-key attempt=2 trace_id=req-76f8f1
+2023-10-15T14:01:40Z [ERROR] s3-request-processor: Failed to parse message for bucket=my-bucket key=my-key error=invalid_message_format trace_id=req-76f8f1
+2023-10-15T14:01:42Z [CRITICAL] s3-request-processor: Max retries reached for bucket=my-bucket key=my-key trace_id=req-76f8f1
+2023-10-15T14:01:50Z [ERROR] s3-health-check: Health check failed for s3-request-processor error=resource_overload trace_id=req-a45ce1
+2023-10-15T14:01:55Z [CRITICAL] s3-alert-system: Alert triggered for high resource usage on s3-request-processor threshold=80% actual=95% trace_id=req-cce782

@@ -1,0 +1,20 @@
+2023-10-15T12:00:00Z [WARN] gitlab-database: High number of pending transactions detected, queue depth: 150 trace_id=req-baf4c0
+2023-10-15T12:01:00Z [ERROR] gitlab-database: Replication lag detected, current lag: 120 seconds trace_id=req-baf4c0
+2023-10-15T12:02:00Z [ERROR] gitlab-database: Connection timeout for replica, timeout=30s trace_id=req-baf4c0
+2023-10-15T12:03:00Z [CRITICAL] gitlab-database: Failed to apply transaction, retry count exceeded, transaction_id=tx-4567 trace_id=req-baf4c0
+2023-10-15T12:04:00Z [ERROR] gitlab-web: Database request failed, retrying, error_code=500 trace_id=req-baf4c0
+2023-10-15T12:05:00Z [WARN] gitlab-database: High CPU usage detected, current usage: 95% trace_id=req-baf4c0
+2023-10-15T12:06:00Z [ERROR] gitlab-database: Connection pool exhausted, max connections: 100 trace_id=req-baf4c0
+2023-10-15T12:07:00Z [ERROR] gitlab-web: Database request failed, retrying, error_code=500 trace_id=req-0fe0a7
+2023-10-15T12:08:00Z [CRITICAL] gitlab-database: Failed to apply transaction, retry count exceeded, transaction_id=tx-8901 trace_id=req-0fe0a7
+2023-10-15T12:09:00Z [ERROR] gitlab-web: Database request failed, error_code=503 trace_id=req-0fe0a7
+2023-10-15T12:10:00Z [CRITICAL] gitlab-database: High memory usage detected, current usage: 98% trace_id=req-baf4c0
+2023-10-15T12:11:00Z [ERROR] gitlab-database: Connection timeout for replica, timeout=30s trace_id=req-baf4c0
+2023-10-15T12:12:00Z [ERROR] gitlab-web: Database request failed, error_code=503 trace_id=req-cae03a
+2023-10-15T12:13:00Z [CRITICAL] gitlab-database: High number of pending transactions detected, queue depth: 200 trace_id=req-cae03a
+2023-10-15T12:14:00Z [ERROR] gitlab-web: Database request failed, error_code=503 trace_id=req-cae03a
+2023-10-15T12:15:00Z [CRITICAL] gitlab-database: Failed to apply transaction, retry count exceeded, transaction_id=tx-2345 trace_id=req-cae03a
+2023-10-15T12:16:00Z [ERROR] gitlab-web: Database request failed, error_code=503 trace_id=req-6ae259
+2023-10-15T12:17:00Z [CRITICAL] gitlab-database: High number of pending transactions detected, queue depth: 250 trace_id=req-6ae259
+2023-10-15T12:18:00Z [ERROR] gitlab-web: Database request failed, error_code=503 trace_id=req-6ae259
+2023-10-15T12:19:00Z [CRITICAL] gitlab-database: High latency detected, current latency: 5000ms trace_id=req-6ae259

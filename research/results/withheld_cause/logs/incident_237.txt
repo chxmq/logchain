@@ -1,0 +1,16 @@
+2020-09-24T14:27:00Z [WARN] api-server: Request timed out after 30 seconds trace_id=req-6e99ec
+2020-09-24T14:27:05Z [ERROR] log-agent: Failed to send logs to server, retrying in 5s. Error code: 503 trace_id=req-c14afc
+2020-09-24T14:27:55Z [CRITICAL] monitor-service: Health check failed for service 'api-server'. Status code: 500 trace_id=req-627381
+2020-09-24T14:28:25Z [ERROR] log-agent: Failed to send logs to server, retrying in 10s. Error code: 503 trace_id=req-c14afc
+2020-09-24T14:28:55Z [WARN] api-server: Request failed due to internal server error. Status code: 500 trace_id=req-363fe8
+2020-09-24T14:29:55Z [ERROR] alert-manager: Failed to fetch alerts from monitor-service, retrying in 10s. Error code: 503 trace_id=req-cab479
+2020-09-24T14:30:55Z [CRITICAL] monitor-service: Health check failed for service 'api-server'. Status code: 500 trace_id=req-627381
+2020-09-24T14:31:55Z [ERROR] log-agent: Failed to send logs to server, retrying in 20s. Error code: 503 trace_id=req-c14afc
+2020-09-24T14:32:25Z [WARN] api-server: Request failed due to internal server error. Status code: 500 trace_id=req-363fe8
+2020-09-24T14:32:55Z [ERROR] alert-manager: Failed to fetch alerts from monitor-service, retrying in 20s. Error code: 503 trace_id=req-cab479
+2020-09-24T14:33:55Z [CRITICAL] apm-service: Health check failed for service 'api-server'. Status code: 500 trace_id=req-708108
+2020-09-24T14:34:55Z [ERROR] log-agent: Failed to send logs to server, retrying in 40s. Error code: 503 trace_id=req-c14afc
+2020-09-24T14:35:55Z [WARN] api-server: Request failed due to internal server error. Status code: 500 trace_id=req-363fe8
+2020-09-24T14:36:55Z [ERROR] alert-manager: Failed to fetch alerts from monitor-service, retrying in 40s. Error code: 503 trace_id=req-cab479
+2020-09-24T14:37:55Z [CRITICAL] apm-service: Health check failed for service 'api-server'. Status code: 500 trace_id=req-708108
+2020-09-24T14:38:55Z [ERROR] log-agent: Failed to send logs to server, retrying in 60s. Error code: 503 trace_id=req-c14afc

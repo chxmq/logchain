@@ -1,0 +1,23 @@
+2023-10-10T12:00:00Z [INFO] mysql-instapaper: Connection established for req-4e1a45
+2023-10-10T12:00:01Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-4e1a45
+2023-10-10T12:00:02Z [WARN] instapaper-api: Retry attempt 1 for req-4e1a45 due to database error
+2023-10-10T12:00:05Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-4e1a45
+2023-10-10T12:00:06Z [WARN] instapaper-api: Retry attempt 2 for req-4e1a45 due to database error
+2023-10-10T12:00:10Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-4e1a45
+2023-10-10T12:00:11Z [ERROR] instapaper-api: Request failed after 3 retries: HTTP 500 trace_id=req-4e1a45
+2023-10-10T12:00:15Z [CRITICAL] health-checks: Service health check failed for mysql-instapaper: HTTP 503 trace_id=req-aa4971
+2023-10-10T12:00:20Z [INFO] mysql-instapaper: Connection established for req-3ae521
+2023-10-10T12:00:21Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-3ae521
+2023-10-10T12:00:22Z [WARN] instapaper-api: Retry attempt 1 for req-3ae521 due to database error
+2023-10-10T12:00:25Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-3ae521
+2023-10-10T12:00:26Z [WARN] instapaper-api: Retry attempt 2 for req-3ae521 due to database error
+2023-10-10T12:00:30Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-3ae521
+2023-10-10T12:00:31Z [ERROR] instapaper-api: Request failed after 3 retries: HTTP 500 trace_id=req-3ae521
+2023-10-10T12:00:35Z [CRITICAL] health-checks: Service health check failed for mysql-instapaper: HTTP 503 trace_id=req-d76e7e
+2023-10-10T12:00:40Z [INFO] mysql-instapaper: Connection established for req-cdb013
+2023-10-10T12:00:41Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-cdb013
+2023-10-10T12:00:42Z [WARN] instapaper-api: Retry attempt 1 for req-cdb013 due to database error
+2023-10-10T12:00:45Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-cdb013
+2023-10-10T12:00:46Z [WARN] instapaper-api: Retry attempt 2 for req-cdb013 due to database error
+2023-10-10T12:00:50Z [ERROR] mysql-instapaper: INSERT failed with error 1114 (the table 'bookmarks' is full) trace_id=req-cdb013
+2023-10-10T12:00:51Z [ERROR] instapaper-api: Request failed after 3 retries: HTTP 500 trace_id=req-cdb013

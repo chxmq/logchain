@@ -1,0 +1,418 @@
+{
+  "by_judge": {
+    "claude": {
+      "n": 200,
+      "means": {
+        "leaky": 0.5175,
+        "gated": 0.1415,
+        "masked_words": 0.272,
+        "masked_other": 0.5082
+      },
+      "primary_other_minus_cause_masked": {
+        "mean": 0.2363,
+        "ci95": [
+          0.2039,
+          0.2693
+        ],
+        "wilcoxon_p": 1.7529337976273141e-25
+      },
+      "leaky_minus_other_masked": {
+        "mean": 0.0092,
+        "ci95": [
+          -0.0142,
+          0.033
+        ]
+      },
+      "leaky_minus_cause_masked": {
+        "mean": 0.2455,
+        "ci95": [
+          0.2134,
+          0.2782
+        ]
+      },
+      "share_of_gap_removed_cause_words": {
+        "mean": 0.6531,
+        "ci95": [
+          0.5937,
+          0.712
+        ]
+      },
+      "share_of_gap_removed_other_words": {
+        "mean": 0.0246,
+        "ci95": [
+          -0.0394,
+          0.0858
+        ]
+      },
+      "reading": "mostly the cause's words",
+      "same_machine_only": {
+        "n": 51,
+        "means": {
+          "leaky": 0.6431,
+          "gated": 0.1294,
+          "masked_words": 0.3176,
+          "masked_other": 0.6275
+        },
+        "primary_other_minus_cause_masked": {
+          "mean": 0.3098,
+          "ci95": [
+            0.2402,
+            0.3794
+          ],
+          "wilcoxon_p": 2.1913814455510804e-08
+        },
+        "leaky_minus_other_masked": {
+          "mean": 0.0157,
+          "ci95": [
+            -0.0284,
+            0.0627
+          ]
+        },
+        "leaky_minus_cause_masked": {
+          "mean": 0.3255,
+          "ci95": [
+            0.2608,
+            0.3912
+          ]
+        },
+        "share_of_gap_removed_cause_words": {
+          "mean": 0.6336,
+          "ci95": [
+            0.5322,
+            0.7304
+          ]
+        },
+        "share_of_gap_removed_other_words": {
+          "mean": 0.0305,
+          "ci95": [
+            -0.0562,
+            0.1214
+          ]
+        },
+        "reading": "mostly the cause's words"
+      },
+      "no_level_word_masked": {
+        "n": 196,
+        "means": {
+          "leaky": 0.5163,
+          "gated": 0.1411,
+          "masked_words": 0.2709,
+          "masked_other": 0.5061
+        },
+        "primary_other_minus_cause_masked": {
+          "mean": 0.2353,
+          "ci95": [
+            0.2026,
+            0.2688
+          ],
+          "wilcoxon_p": 7.57677674256291e-25
+        },
+        "leaky_minus_other_masked": {
+          "mean": 0.0102,
+          "ci95": [
+            -0.0133,
+            0.0344
+          ]
+        },
+        "leaky_minus_cause_masked": {
+          "mean": 0.2455,
+          "ci95": [
+            0.2123,
+            0.2791
+          ]
+        },
+        "share_of_gap_removed_cause_words": {
+          "mean": 0.6541,
+          "ci95": [
+            0.5923,
+            0.7137
+          ]
+        },
+        "share_of_gap_removed_other_words": {
+          "mean": 0.0272,
+          "ci95": [
+            -0.0371,
+            0.0895
+          ]
+        },
+        "reading": "mostly the cause's words"
+      }
+    },
+    "llama": {
+      "n": 200,
+      "means": {
+        "leaky": 0.6304,
+        "gated": 0.16,
+        "masked_words": 0.3845,
+        "masked_other": 0.6301
+      },
+      "primary_other_minus_cause_masked": {
+        "mean": 0.2457,
+        "ci95": [
+          0.2085,
+          0.2835
+        ],
+        "wilcoxon_p": 4.3346387534554e-22
+      },
+      "leaky_minus_other_masked": {
+        "mean": 0.0002,
+        "ci95": [
+          -0.025,
+          0.027
+        ]
+      },
+      "leaky_minus_cause_masked": {
+        "mean": 0.2459,
+        "ci95": [
+          0.2095,
+          0.2837
+        ]
+      },
+      "share_of_gap_removed_cause_words": {
+        "mean": 0.5227,
+        "ci95": [
+          0.4532,
+          0.5955
+        ]
+      },
+      "share_of_gap_removed_other_words": {
+        "mean": 0.0005,
+        "ci95": [
+          -0.0549,
+          0.0561
+        ]
+      },
+      "reading": "mostly the cause's words",
+      "same_machine_only": {
+        "n": 51,
+        "means": {
+          "leaky": 0.7231,
+          "gated": 0.1608,
+          "masked_words": 0.4412,
+          "masked_other": 0.7016
+        },
+        "primary_other_minus_cause_masked": {
+          "mean": 0.2604,
+          "ci95": [
+            0.1823,
+            0.3408
+          ],
+          "wilcoxon_p": 1.5069201784108619e-06
+        },
+        "leaky_minus_other_masked": {
+          "mean": 0.0216,
+          "ci95": [
+            -0.0196,
+            0.0745
+          ]
+        },
+        "leaky_minus_cause_masked": {
+          "mean": 0.282,
+          "ci95": [
+            0.2039,
+            0.362
+          ]
+        },
+        "share_of_gap_removed_cause_words": {
+          "mean": 0.5014,
+          "ci95": [
+            0.3741,
+            0.6309
+          ]
+        },
+        "share_of_gap_removed_other_words": {
+          "mean": 0.0384,
+          "ci95": [
+            -0.0362,
+            0.1316
+          ]
+        },
+        "reading": "mostly the cause's words"
+      },
+      "no_level_word_masked": {
+        "n": 196,
+        "means": {
+          "leaky": 0.628,
+          "gated": 0.1607,
+          "masked_words": 0.3832,
+          "masked_other": 0.6272
+        },
+        "primary_other_minus_cause_masked": {
+          "mean": 0.244,
+          "ci95": [
+            0.2068,
+            0.2819
+          ],
+          "wilcoxon_p": 1.3939897924246228e-21
+        },
+        "leaky_minus_other_masked": {
+          "mean": 0.0008,
+          "ci95": [
+            -0.0258,
+            0.0283
+          ]
+        },
+        "leaky_minus_cause_masked": {
+          "mean": 0.2448,
+          "ci95": [
+            0.2069,
+            0.2824
+          ]
+        },
+        "share_of_gap_removed_cause_words": {
+          "mean": 0.5239,
+          "ci95": [
+            0.4512,
+            0.5959
+          ]
+        },
+        "share_of_gap_removed_other_words": {
+          "mean": 0.0016,
+          "ci95": [
+            -0.0568,
+            0.0592
+          ]
+        },
+        "reading": "mostly the cause's words"
+      }
+    },
+    "qwen": {
+      "n": 200,
+      "means": {
+        "leaky": 0.7082,
+        "gated": 0.2833,
+        "masked_words": 0.4808,
+        "masked_other": 0.6945
+      },
+      "primary_other_minus_cause_masked": {
+        "mean": 0.2137,
+        "ci95": [
+          0.176,
+          0.2525
+        ],
+        "wilcoxon_p": 2.7521365207398007e-19
+      },
+      "leaky_minus_other_masked": {
+        "mean": 0.0137,
+        "ci95": [
+          -0.0118,
+          0.0403
+        ]
+      },
+      "leaky_minus_cause_masked": {
+        "mean": 0.2275,
+        "ci95": [
+          0.1927,
+          0.2635
+        ]
+      },
+      "share_of_gap_removed_cause_words": {
+        "mean": 0.5352,
+        "ci95": [
+          0.4566,
+          0.6203
+        ]
+      },
+      "share_of_gap_removed_other_words": {
+        "mean": 0.0322,
+        "ci95": [
+          -0.0284,
+          0.0932
+        ]
+      },
+      "reading": "mostly the cause's words",
+      "same_machine_only": {
+        "n": 51,
+        "means": {
+          "leaky": 0.7675,
+          "gated": 0.2755,
+          "masked_words": 0.5255,
+          "masked_other": 0.7294
+        },
+        "primary_other_minus_cause_masked": {
+          "mean": 0.2039,
+          "ci95": [
+            0.1245,
+            0.2853
+          ],
+          "wilcoxon_p": 2.6069383538165187e-05
+        },
+        "leaky_minus_other_masked": {
+          "mean": 0.038,
+          "ci95": [
+            -0.0049,
+            0.0896
+          ]
+        },
+        "leaky_minus_cause_masked": {
+          "mean": 0.242,
+          "ci95": [
+            0.1694,
+            0.3159
+          ]
+        },
+        "share_of_gap_removed_cause_words": {
+          "mean": 0.4918,
+          "ci95": [
+            0.3551,
+            0.6304
+          ]
+        },
+        "share_of_gap_removed_other_words": {
+          "mean": 0.0773,
+          "ci95": [
+            -0.0102,
+            0.1849
+          ]
+        },
+        "reading": "mostly the cause's words"
+      },
+      "no_level_word_masked": {
+        "n": 196,
+        "means": {
+          "leaky": 0.7068,
+          "gated": 0.2814,
+          "masked_words": 0.4814,
+          "masked_other": 0.6923
+        },
+        "primary_other_minus_cause_masked": {
+          "mean": 0.211,
+          "ci95": [
+            0.173,
+            0.25
+          ],
+          "wilcoxon_p": 9.25463082695105e-19
+        },
+        "leaky_minus_other_masked": {
+          "mean": 0.0145,
+          "ci95": [
+            -0.0118,
+            0.0423
+          ]
+        },
+        "leaky_minus_cause_masked": {
+          "mean": 0.2255,
+          "ci95": [
+            0.1894,
+            0.2617
+          ]
+        },
+        "share_of_gap_removed_cause_words": {
+          "mean": 0.5299,
+          "ci95": [
+            0.4498,
+            0.6137
+          ]
+        },
+        "share_of_gap_removed_other_words": {
+          "mean": 0.0341,
+          "ci95": [
+            -0.0288,
+            0.0978
+          ]
+        },
+        "reading": "mostly the cause's words"
+      }
+    }
+  }
+}

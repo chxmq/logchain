@@ -1,0 +1,18 @@
+2023-10-15T14:30:00Z [WARN]  api-gateway: Request timeout for /store/purchase trace_id=req-429ddd
+2023-10-15T14:30:05Z [ERROR] payment-service: Failed to process transaction, status_code=503 trace_id=req-429ddd
+2023-10-15T14:30:10Z [CRITICAL] inventory-service: Stock update failed for product ID 12345, error_code=CONCURRENCY_LIMIT_EXCEEDED trace_id=req-429ddd
+2023-10-15T14:30:15Z [INFO]  api-gateway: Retrying request /store/purchase trace_id=req-429ddd
+2023-10-15T14:30:20Z [WARN]  payment-service: High latency detected, response_time=600ms trace_id=req-832630
+2023-10-15T14:30:25Z [ERROR] user-service: Health check failed for instance us-east-1-instance-007 trace_id=req-e22ded
+2023-10-15T14:30:30Z [CRITICAL] inventory-service: Queue depth exceeded, current_depth=150 max_depth=100 trace_id=req-832630
+2023-10-15T14:30:35Z [INFO]  api-gateway: Request timeout for /user/profile trace_id=req-e22ded
+2023-10-15T14:30:40Z [WARN]  payment-service: Transaction failed, status_code=500 trace_id=req-b22620
+2023-10-15T14:30:45Z [ERROR] inventory-service: Stock update failed for product ID 67890, error_code=DATABASE_ERROR trace_id=req-b22620
+2023-10-15T14:30:50Z [CRITICAL] user-service: Failed to retrieve user data, status_code=404 trace_id=req-e22ded
+2023-10-15T14:30:55Z [INFO]  api-gateway: Retrying request /user/profile trace_id=req-e22ded
+2023-10-15T14:31:00Z [WARN]  payment-service: High latency detected, response_time=700ms trace_id=req-c8ed31
+2023-10-15T14:31:05Z [ERROR] inventory-service: Failed to process order, status_code=504 trace_id=req-c8ed31
+2023-10-15T14:31:10Z [CRITICAL] user-service: Health check failed for instance us-east-1-instance-008 trace_id=req-b22620
+2023-10-15T14:31:15Z [INFO]  api-gateway: Request timeout for /store/purchase trace_id=req-c8ed31
+2023-10-15T14:31:20Z [WARN]  payment-service: Transaction failed, status_code=503 trace_id=req-b22620
+2023-10-15T14:31:25Z [ERROR] inventory-service: Stock update failed for product ID 12345, error_code=CONCURRENCY_LIMIT_EXCEEDED trace_id=req-b22620

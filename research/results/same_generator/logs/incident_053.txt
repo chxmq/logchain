@@ -1,0 +1,17 @@
+2016-04-11T00:00:00Z [WARN] bgp-router: BGP session with peer 1.2.3.4 flapping, last state: Idle trace_id=req-544387
+2016-04-11T00:00:05Z [ERROR] http-load-balancer: Backend instance group failed health checks for 5 consecutive attempts trace_id=req-544387
+2016-04-11T00:00:10Z [CRITICAL] customer-portal: Failed to establish connection to API endpoint, timeout after 30 seconds trace_id=req-544387
+2016-04-11T00:00:15Z [ERROR] bgp-router: BGP session with peer 1.2.3.4 failed to establish, last error: No routes received trace_id=req-544387
+2016-04-11T00:00:20Z [WARN] http-load-balancer: Increased request queue depth to 500, exceeding threshold of 200 trace_id=req-ccb2cb
+2016-04-11T00:00:25Z [ERROR] customer-portal: HTTP 500 error from API gateway, request failed trace_id=req-ccb2cb
+2016-04-11T00:00:30Z [CRITICAL] bgp-router: BGP session with peer 1.2.3.4 terminated, reason: Hold Timer Expired trace_id=req-ccb2cb
+2016-04-11T00:00:35Z [WARN] api-gateway: Latency spike detected, average response time increased from 200ms to 1200ms trace_id=req-afb0bd
+2016-04-11T00:00:40Z [ERROR] http-load-balancer: Backend instance group failed health checks for 10 consecutive attempts trace_id=req-afb0bd
+2016-04-11T00:00:45Z [CRITICAL] customer-portal: Failed to establish connection to API endpoint, timeout after 60 seconds trace_id=req-afb0bd
+2016-04-11T00:00:50Z [ERROR] bgp-router: BGP session with peer 1.2.3.4 failed to establish, last error: No routes received trace_id=req-afb0bd
+2016-04-11T00:00:55Z [WARN] api-gateway: Increased request queue depth to 600, exceeding threshold of 200 trace_id=req-35ea2d
+2016-04-11T00:01:00Z [ERROR] customer-portal: HTTP 500 error from API gateway, request failed trace_id=req-35ea2d
+2016-04-11T00:01:05Z [CRITICAL] bgp-router: BGP session with peer 1.2.3.4 terminated, reason: Hold Timer Expired trace_id=req-35ea2d
+2016-04-11T00:01:10Z [WARN] http-load-balancer: Latency spike detected, average response time increased from 1200ms to 1500ms trace_id=req-35ea2d
+2016-04-11T00:01:15Z [ERROR] customer-portal: Failed to establish connection to API endpoint, timeout after 90 seconds trace_id=req-35ea2d
+2016-04-11T00:01:20Z [CRITICAL] http-load-balancer: Backend instance group failed health checks for 15 consecutive attempts trace_id=req-35ea2d

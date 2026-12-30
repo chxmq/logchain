@@ -1,0 +1,19 @@
+2023-10-05T14:00:00Z [INFO] scheduler-service: Job execution timeout exceeded job_id=job-abc trace_id=req-4b8fcb
+2023-10-05T14:00:30Z [WARN] api-gateway: Slow response detected for request path=/v1/jobs latency=6.7s trace_id=req-188bd8
+2023-10-05T14:01:00Z [ERROR] database-service: Connection pool exhausted max_connections_reached=100 trace_id=req-4b8fcb
+2023-10-05T14:01:15Z [WARN] api-gateway: Request failed with HTTP status code 504 gateway_timeout trace_id=req-188bd8
+2023-10-05T14:01:20Z [INFO] scheduler-service: Retrying job execution attempt=2 max_attempts=3 trace_id=req-4b8fcb
+2023-10-05T14:01:30Z [CRITICAL] database-service: Database health check failed timeout_error=true trace_id=req-3b6e00
+2023-10-05T14:02:00Z [ERROR] scheduler-service: Job execution failure error_code=500 internal_server_error trace_id=req-4b8fcb
+2023-10-05T14:02:10Z [WARN] api-gateway: Slow response detected for request path=/v1/jobs latency=7.2s trace_id=req-ebdf05
+2023-10-05T14:02:20Z [ERROR] database-service: Connection refused error_code=ECONNREFUSED trace_id=req-3b6e00
+2023-10-05T14:02:30Z [CRITICAL] scheduler-service: Job execution timeout exceeded job_id=job-def trace_id=req-a20a63
+2023-10-05T14:02:40Z [WARN] api-gateway: Request failed with HTTP status code 504 gateway_timeout trace_id=req-ebdf05
+2023-10-05T14:03:00Z [ERROR] scheduler-service: Retrying job execution attempt=1 max_attempts=3 trace_id=req-a20a63
+2023-10-05T14:03:15Z [CRITICAL] database-service: Connection pool exhausted max_connections_reached=100 trace_id=req-a20a63
+2023-10-05T14:03:30Z [ERROR] scheduler-service: Job execution failure error_code=500 internal_server_error trace_id=req-a20a63
+2023-10-05T14:03:45Z [WARN] api-gateway: Slow response detected for request path=/v1/jobs latency=7.8s trace_id=req-c9935a
+2023-10-05T14:04:00Z [ERROR] database-service: Connection refused error_code=ECONNREFUSED trace_id=req-c9935a
+2023-10-05T14:04:15Z [CRITICAL] scheduler-service: Job execution timeout exceeded job_id=job-mno trace_id=req-6391b8
+2023-10-05T14:04:30Z [WARN] api-gateway: Request failed with HTTP status code 504 gateway_timeout trace_id=req-c9935a
+2023-10-05T14:04:45Z [ERROR] scheduler-service: Retrying job execution attempt=1 max_attempts=3 trace_id=req-6391b8

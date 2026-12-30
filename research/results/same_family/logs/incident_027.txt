@@ -1,0 +1,27 @@
+Here are 15-25 log lines showing observable symptoms of the incident:
+
+1. 2014-03-24T00:00:05Z [ERROR] api gateway: 503 Service Unavailable - retrying req-79f9
+2. 2014-03-24T00:00:10Z [WARN] load balancer: queue depth exceeded (requests: 100, capacity: 50) req-79f9
+3. 2014-03-24T00:00:12Z [INFO] redis: latency exceeded threshold (latency: 500ms, threshold: 300ms) req-79f9
+4. 2014-03-24T00:00:15Z [CRITICAL] database: connection timeout (timeout: 5s, max timeout: 3s) req-79f9
+5. 2014-03-24T00:00:20Z [ERROR] cache layer: cache miss rate exceeded threshold (cache miss rate: 0.2, threshold: 0.1) req-79f9
+6. 2014-03-24T00:00:22Z [WARN] message queue: retry failure (retry count: 3, max retries: 10) req-79f9
+7. 2014-03-24T00:00:25Z [INFO] authentication service: authentication failure rate exceeded threshold (auth failure rate: 0.05, threshold: 0.01) req-79f9
+8. 2014-03-24T00:00:30Z [CRITICAL] content delivery: request rate exceeded threshold (requests: 200, threshold: 100) req-79f9
+9. 2014-03-24T00:00:35Z [ERROR] session management: session timeout (timeout: 2m, max timeout: 1m) req-79f9
+10. 2014-03-24T00:00:40Z [WARN] logging service: log file rotation failure (log file rotation: failed) req-79f9
+11. 2014-03-24T00:00:42Z [INFO] notification service: notification failure (notification: failed) req-79f9
+12. 2014-03-24T00:00:45Z [CRITICAL] security: authentication failure (auth failure: failed) req-79f9
+13. 2014-03-24T00:00:50Z [ERROR] load balancer: node failure (node: failed) req-79f9
+14. 2014-03-24T00:00:55Z [WARN] redis: connection refused (connection refused) req-79f9
+15. 2014-03-24T00:01:00Z [INFO] api gateway: rate limiting exceeded threshold (requests: 500, threshold: 200) req-79f9
+16. 2014-03-24T00:01:05Z [CRITICAL] database: database connection refused (connection refused) req-79f9
+17. 2014-03-24T00:01:10Z [ERROR] message queue: message queue full (queue full: failed) req-79f9
+18. 2014-03-24T00:01:15Z [WARN] authentication service: authentication failure (auth failure: failed) req-79f9
+19. 2014-03-24T00:01:20Z [INFO] content delivery: cache hit rate exceeded threshold (cache hit rate: 0.8, threshold: 0.7) req-79f9
+20. 2014-03-24T00:01:25Z [CRITICAL] security: security breach detected (security breach: detected) req-79f9
+21. 2014-03-24T00:01:30Z [ERROR] load balancer: load balancer failure (load balancer: failed) req-79f9
+22. 2014-03-24T00:01:35Z [WARN] redis: connection timeout (connection timeout: 10s) req-79f9
+23. 2014-03-24T00:01:40Z [INFO] api gateway: error rate exceeded threshold (errors: 100, threshold: 50) req-79f9
+24. 2014-03-24T00:01:45Z [CRITICAL] database: database connection timeout (connection timeout: 30s) req-79f9
+25. 2014-03-24T00:01:50Z [ERROR] message queue: message queue retry failure (retry failure: failed) req-79f9

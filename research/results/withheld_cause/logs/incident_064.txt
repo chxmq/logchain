@@ -1,0 +1,20 @@
+2023-10-15T14:22:15Z [WARN] webkit-api-gateway: Request timed out trace_id=req-91e3b2  
+2023-10-15T14:22:17Z [INFO] webkit-renderer: Received request for resource /styles.css trace_id=req-5835a6  
+2023-10-15T14:22:18Z [ERROR] webkit-storage: Failed to fetch object key=css/styles.css error=TimeoutError trace_id=req-5835a6  
+2023-10-15T14:22:20Z [WARN] webkit-api-gateway: Retrying request for /styles.css attempt=1 trace_id=req-5835a6  
+2023-10-15T14:22:23Z [CRITICAL] webkit-renderer: Resource fetch failed url=/styles.css status_code=504 trace_id=req-91e3b2  
+2023-10-15T14:22:25Z [ERROR] webkit-storage: Failed to fetch object key=css/styles.css error=TimeoutError trace_id=req-5835a6  
+2023-10-15T14:22:26Z [WARN] webkit-api-gateway: Retrying request for /styles.css attempt=2 trace_id=req-5835a6  
+2023-10-15T14:22:30Z [CRITICAL] webkit-renderer: Failed to load page due to resource failure url=/index.html status_code=500 trace_id=req-91e3b2  
+2023-10-15T14:22:31Z [ERROR] webkit-storage: Failed to fetch object key=index.html error=TimeoutError trace_id=req-66900e  
+2023-10-15T14:22:33Z [WARN] webkit-api-gateway: Retrying request for /index.html attempt=1 trace_id=req-66900e  
+2023-10-15T14:22:38Z [ERROR] webkit-storage: Failed to fetch object key=index.html error=TimeoutError trace_id=req-66900e  
+2023-10-15T14:22:40Z [WARN] webkit-api-gateway: Retrying request for /index.html attempt=2 trace_id=req-66900e  
+2023-10-15T14:22:45Z [ERROR] webkit-storage: Failed to fetch object key=index.html error=TimeoutError trace_id=req-66900e  
+2023-10-15T14:22:47Z [CRITICAL] webkit-renderer: Page load failed due to resource failure url=/index.html status_code=500 trace_id=req-66900e  
+2023-10-15T14:22:50Z [WARN] webkit-api-gateway: High queue depth for /styles.css requests count=15 trace_id=req-522ef3  
+2023-10-15T14:22:52Z [ERROR] webkit-storage: Failed to fetch object key=css/styles.css error=TimeoutError trace_id=req-522ef3  
+2023-10-15T14:22:55Z [WARN] webkit-api-gateway: Retrying request for /styles.css attempt=1 trace_id=req-522ef3  
+2023-10-15T14:23:00Z [ERROR] webkit-storage: Failed to fetch object key=css/styles.css error=TimeoutError trace_id=req-522ef3  
+2023-10-15T14:23:02Z [WARN] webkit-api-gateway: Retrying request for /styles.css attempt=2 trace_id=req-522ef3  
+2023-10-15T14:23:05Z [CRITICAL] webkit-renderer: Resource fetch failed url=/styles.css status_code=504 trace_id=req-522ef3

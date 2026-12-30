@@ -1,0 +1,21 @@
+2023-10-15T12:00:00Z [WARN] storage-shard-3: Increased request latency detected, avg=450ms, max=700ms trace_id=req-8db20c
+2023-10-15T12:01:05Z [ERROR] storage-shard-3: Disk I/O timeout, operation=write, duration=10s trace_id=req-8db20c
+2023-10-15T12:02:10Z [ERROR] storage-shard-1: Failed to write data, error_code=503, message="Disk write failure" trace_id=req-b90e2d
+2023-10-15T12:03:15Z [CRITICAL] storage-shard-3: Multiple disk I/O errors, triggering failover, error_code=500 trace_id=req-8db20c
+2023-10-15T12:04:20Z [ERROR] storage-shard-2: High queue depth detected, current=250, threshold=200 trace_id=req-52533b
+2023-10-15T12:05:25Z [WARN] storage-shard-1: Increased read latency, avg=500ms, max=800ms trace_id=req-b90e2d
+2023-10-15T12:06:30Z [ERROR] storage-shard-2: Disk write failed, operation=write, duration=12s trace_id=req-52533b
+2023-10-15T12:07:35Z [CRITICAL] storage-shard-2: Disk hot spot detected, triggering reallocation, error_code=500 trace_id=req-52533b
+2023-10-15T12:08:40Z [INFO] health-check: Shard 3 health check failed, status_code=503 trace_id=req-a07779
+2023-10-15T12:09:45Z [INFO] health-check: Shard 1 health check failed, status_code=503 trace_id=req-a07779
+2023-10-15T12:10:50Z [ERROR] storage-shard-1: Disk I/O timeout, operation=read, duration=11s trace_id=req-ed4c9c
+2023-10-15T12:11:55Z [WARN] storage-shard-2: Increased request latency detected, avg=400ms, max=650ms trace_id=req-80f8d1
+2023-10-15T12:13:00Z [ERROR] storage-shard-3: Disk read failed, operation=read, duration=13s trace_id=req-8db20c
+2023-10-15T12:14:05Z [CRITICAL] storage-shard-1: Disk hot spot detected, triggering reallocation, error_code=500 trace_id=req-ed4c9c
+2023-10-15T12:15:10Z [WARN] storage-shard-2: High queue depth detected, current=280, threshold=200 trace_id=req-80f8d1
+2023-10-15T12:16:15Z [ERROR] storage-shard-3: Failed to write data, error_code=503, message="Disk write failure" trace_id=req-8db20c
+2023-10-15T12:17:20Z [CRITICAL] storage-shard-3: Disk hot spot detected, triggering reallocation, error_code=500 trace_id=req-8db20c
+2023-10-15T12:18:25Z [INFO] health-check: Shard 2 health check failed, status_code=503 trace_id=req-a07779
+2023-10-15T12:19:30Z [ERROR] storage-shard-1: Disk I/O timeout, operation=read, duration=14s trace_id=req-ed4c9c
+2023-10-15T12:20:35Z [ERROR] storage-shard-2: Disk I/O timeout, operation=write, duration=15s trace_id=req-80f8d1
+2023-10-15T12:21:40Z [CRITICAL] storage-shard-2: Disk hot spot detected, triggering reallocation, error_code=500 trace_id=req-80f8d1

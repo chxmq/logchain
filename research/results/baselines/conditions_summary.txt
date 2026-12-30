@@ -1,0 +1,26 @@
+Conditions: zero-shot vs pipeline vs RAG
+Corpus: 50 real + 200 synthetic = 250 (real logs and gated logs)   |   temp 0 everywhere; seed 42 on ollama gen/judge
+
+judge      zero-shot    pipeline       RAG    RAG-pipe
+claude        0.1886      0.1548    0.1161     -0.0388
+llama         0.2376      0.1868    0.1416     -0.0452
+qwen           0.358      0.3112     0.287     -0.0242
+
+Pooled per incident (one delta per incident, mean over judges):
+  parity (zero - pipe): mean 0.0438  n=250 (nz=230)  Wilcoxon p=4.08e-05
+  RAG    (rag  - pipe): mean -0.0361  n=250 (nz=220)  Wilcoxon p=6.09e-09
+
+Per-judge parity (zero - pipe), paired n:
+  claude mean 0.0338  paired n=250 (nz=192)  p=0.0301
+  llama  mean 0.0508  paired n=250 (nz=140)  p=3.51e-05
+  qwen   mean 0.0468  paired n=250 (nz=191)  p=0.000991
+Per-judge RAG-pipe Wilcoxon:
+  claude mean -0.0388  n=250 (nz=174)  p=6.62e-16
+  llama  mean -0.0452  n=250 (nz=123)  p=1.4e-07
+  qwen   mean -0.0242  n=250 (nz=182)  p=0.0123
+
+Zero-shot cross-judge matrix (row=judge, col=model scored):
+judge\model     claude     llama      qwen
+claude          0.1886    0.1956    0.1718
+llama           0.2616    0.2376    0.2312
+qwen             0.399    0.3722     0.358

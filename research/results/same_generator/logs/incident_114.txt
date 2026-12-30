@@ -1,0 +1,21 @@
+2023-10-10T14:00:00Z [INFO] github-webhook: Received push event for repository gentoo-repo trace_id=req-7197ba
+2023-10-10T14:00:02Z [WARN] github-webhook: Unauthorized user detected in push event trace_id=req-7197ba
+2023-10-10T14:00:05Z [ERROR] github-webhook: Failed to authenticate user for repository gentoo-repo trace_id=req-7197ba
+2023-10-10T14:00:10Z [CRITICAL] github-webhook: Security violation: Unauthorized commits detected in gentoo-repo trace_id=req-7197ba
+2023-10-10T14:01:00Z [ERROR] github-api: Failed to retrieve user permissions for gentoo-repo, status_code=403 trace_id=req-eea9f3
+2023-10-10T14:01:05Z [WARN] github-api: Access denied to repository gentoo-repo for user gentoo-dev1 trace_id=req-eea9f3
+2023-10-10T14:01:10Z [ERROR] github-api: Failed to remove unauthorized user, status_code=500 trace_id=req-eea9f3
+2023-10-10T14:02:00Z [INFO] github-webhook: Received push event for repository gentoo-tools trace_id=req-baf5df
+2023-10-10T14:02:02Z [WARN] github-webhook: Unauthorized user detected in push event trace_id=req-baf5df
+2023-10-10T14:02:05Z [ERROR] github-webhook: Failed to authenticate user for repository gentoo-tools trace_id=req-baf5df
+2023-10-10T14:02:10Z [CRITICAL] github-webhook: Security violation: Unauthorized commits detected in gentoo-tools trace_id=req-baf5df
+2023-10-10T14:03:00Z [ERROR] github-api: Failed to retrieve user permissions for gentoo-tools, status_code=403 trace_id=req-566599
+2023-10-10T14:03:05Z [WARN] github-api: Access denied to repository gentoo-tools for user gentoo-dev2 trace_id=req-566599
+2023-10-10T14:03:10Z [ERROR] github-api: Failed to remove unauthorized user, status_code=500 trace_id=req-566599
+2023-10-10T14:04:00Z [INFO] github-webhook: Received push event for repository gentoo-docs trace_id=req-f1fe82
+2023-10-10T14:04:02Z [WARN] github-webhook: Unauthorized user detected in push event trace_id=req-f1fe82
+2023-10-10T14:04:05Z [ERROR] github-webhook: Failed to authenticate user for repository gentoo-docs trace_id=req-f1fe82
+2023-10-10T14:04:10Z [CRITICAL] github-webhook: Security violation: Unauthorized commits detected in gentoo-docs trace_id=req-f1fe82
+2023-10-10T14:05:00Z [ERROR] github-api: Failed to retrieve user permissions for gentoo-docs, status_code=403 trace_id=req-34f4cd
+2023-10-10T14:05:05Z [WARN] github-api: Access denied to repository gentoo-docs for user gentoo-dev3 trace_id=req-34f4cd
+2023-10-10T14:05:10Z [ERROR] github-api: Failed to remove unauthorized user, status_code=500 trace_id=req-34f4cd

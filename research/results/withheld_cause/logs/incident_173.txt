@@ -1,0 +1,20 @@
+2023-10-05T14:30:00Z [INFO] web-server: Received request for /questions trace_id=req-739866
+2023-10-05T14:30:01Z [WARN] database: Slow query detected, took 1.5s trace_id=req-739866
+2023-10-05T14:30:02Z [ERROR] web-server: Failed to fetch data from database, retrying... trace_id=req-739866
+2023-10-05T14:30:05Z [INFO] web-server: Received request for /questions trace_id=req-c67208
+2023-10-05T14:30:05Z [WARN] database: Slow query detected, took 1.6s trace_id=req-c67208
+2023-10-05T14:30:07Z [ERROR] web-server: Failed to fetch data from database, retrying... trace_id=req-c67208
+2023-10-05T14:30:10Z [INFO] web-server: Received request for /questions trace_id=req-282d34
+2023-10-05T14:30:11Z [WARN] database: Slow query detected, took 1.7s trace_id=req-282d34
+2023-10-05T14:30:13Z [ERROR] web-server: Failed to fetch data from database, retrying... trace_id=req-282d34
+2023-10-05T14:30:18Z [CRITICAL] load-balancer: High response times detected, increasing timeout settings
+2023-10-05T14:30:20Z [ERROR] web-server: Failed to fetch data from database after 3 retries trace_id=req-739866
+2023-10-05T14:30:21Z [CRITICAL] health-checks: Database health check failed, marking instance as unhealthy
+2023-10-05T14:30:23Z [ERROR] web-server: Failed to fetch data from database after 3 retries trace_id=req-c67208
+2023-10-05T14:30:26Z [ERROR] web-server: Failed to fetch data from database, retrying... trace_id=req-282d34
+2023-10-05T14:30:30Z [CRITICAL] load-balancer: High queue depth detected, current depth 500
+2023-10-05T14:30:35Z [ERROR] web-server: Failed to fetch data from database after 3 retries trace_id=req-282d34
+2023-10-05T14:30:38Z [INFO] web-server: Received request for /questions trace_id=req-7c0172
+2023-10-05T14:30:39Z [WARN] database: Slow query detected, took 2.0s trace_id=req-7c0172
+2023-10-05T14:30:41Z [ERROR] web-server: Failed to fetch data from database, retrying... trace_id=req-7c0172
+2023-10-05T14:30:47Z [CRITICAL] alerts: Database response time is critically high, alert triggered

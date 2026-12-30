@@ -1,0 +1,23 @@
+2023-10-15T14:22:01Z [INFO] game-server: Player req-fa269b connected player_id=12345
+2023-10-15T14:22:05Z [WARN] api-gateway: Request timeout trace_id=req-fa269b
+2023-10-15T14:22:06Z [ERROR] game-server: Failed to process request from player_id=12345 error_code=504 trace_id=req-fa269b
+2023-10-15T14:22:10Z [INFO] database: Query execution time exceeded threshold query_id=qry-abc123 duration=6.2s trace_id=req-fa269b
+2023-10-15T14:22:15Z [ERROR] load-balancer: Backend service unhealthy service-name=game-server trace_id=req-fa269b
+2023-10-15T14:22:20Z [CRITICAL] game-server: High memory usage detected usage=98% threshold=95%
+2023-10-15T14:22:25Z [INFO] game-server: Player req-083027 connected player_id=67890
+2023-10-15T14:22:28Z [WARN] api-gateway: Request timeout trace_id=req-083027
+2023-10-15T14:22:30Z [ERROR] game-server: Failed to process request from player_id=67890 error_code=504 trace_id=req-083027
+2023-10-15T14:22:35Z [INFO] database: Query execution time exceeded threshold query_id=qry-def456 duration=7.1s trace_id=req-083027
+2023-10-15T14:22:40Z [ERROR] load-balancer: Backend service unhealthy service-name=game-server trace_id=req-083027
+2023-10-15T14:22:45Z [CRITICAL] game-server: High CPU usage detected usage=92% threshold=85%
+2023-10-15T14:22:50Z [INFO] game-server: Player req-7d4933 connected player_id=13579
+2023-10-15T14:22:53Z [WARN] api-gateway: Request timeout trace_id=req-7d4933
+2023-10-15T14:22:55Z [ERROR] game-server: Failed to process request from player_id=13579 error_code=504 trace_id=req-7d4933
+2023-10-15T14:23:00Z [INFO] database: Query execution time exceeded threshold query_id=qry-ghi789 duration=6.8s trace_id=req-7d4933
+2023-10-15T14:23:05Z [ERROR] load-balancer: Backend service unhealthy service-name=game-server trace_id=req-7d4933
+2023-10-15T14:23:10Z [CRITICAL] game-server: High memory usage detected usage=98% threshold=95%
+2023-10-15T14:23:15Z [INFO] game-server: Player req-33587d connected player_id=24680
+2023-10-15T14:23:17Z [WARN] api-gateway: Request timeout trace_id=req-33587d
+2023-10-15T14:23:19Z [ERROR] game-server: Failed to process request from player_id=24680 error_code=504 trace_id=req-33587d
+2023-10-15T14:23:24Z [INFO] database: Query execution time exceeded threshold query_id=qry-jkl012 duration=7.5s trace_id=req-33587d
+2023-10-15T14:23:29Z [ERROR] load-balancer: Backend service unhealthy service-name=game-server trace_id=req-33587d

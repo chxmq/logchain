@@ -1,0 +1,24 @@
+2015-07-23T00:00:00Z [WARN] postgres: Autovacuum failed to vacuum database 'sentry' within the maintenance window trace_id=req-44e34a
+2015-07-23T00:01:00Z [ERROR] postgres: could not extend file "base/16384/1259": No space left on device trace_id=req-5c2b3e
+2015-07-23T00:02:00Z [WARN] postgres: database "sentry": xid_wrap_limit is 2147483647, limited by oldest xmin 1073741823 trace_id=req-44e34a
+2015-07-23T00:03:00Z [ERROR] sentry-web: Error when saving event: transaction ID wraparound imminent -- write activity blocked trace_id=req-8989cf
+2015-07-23T00:04:00Z [CRITICAL] sentry-web: HTTP 500 error handling request for /api/0/store/ trace_id=req-5a5b92
+2015-07-23T00:05:00Z [ERROR] postgres: could not extend file "base/16384/1259": No space left on device trace_id=req-5c2b3e
+2015-07-23T00:06:00Z [WARN] sentry-web: Slow query detected: SELECT * FROM sentry_event WHERE project_id = 42 trace_id=req-ba6bd8
+2015-07-23T00:07:00Z [ERROR] sentry-celery: Task failed: DatabaseError: write activity blocked due to transaction ID wraparound trace_id=req-d16f03
+2015-07-23T00:08:00Z [CRITICAL] sentry-web: HTTP 500 error handling request for /api/0/projects/ trace_id=req-9f70b2
+2015-07-23T00:09:00Z [ERROR] postgres: could not extend file "base/16384/1259": No space left on device trace_id=req-5c2b3e
+2015-07-23T00:10:00Z [WARN] sentry-web: Slow query detected: SELECT * FROM sentry_group WHERE project_id = 42 trace_id=req-8fcffe
+2015-07-23T00:11:00Z [CRITICAL] sentry-web: HTTP 503 error handling request for /api/0/store/ trace_id=req-0ac9e6
+2015-07-23T00:12:00Z [ERROR] sentry-celery: Task failed: DatabaseError: write activity blocked due to transaction ID wraparound trace_id=req-5f23a8
+2015-07-23T00:13:00Z [CRITICAL] sentry-web: HTTP 503 error handling request for /api/0/projects/ trace_id=req-cdec4a
+2015-07-23T00:14:00Z [ERROR] postgres: could not extend file "base/16384/1259": No space left on device trace_id=req-5c2b3e
+2015-07-23T00:15:00Z [WARN] postgres: database "sentry": xid_wrap_limit is 2147483647, limited by oldest xmin 1073741823 trace_id=req-44e34a
+2015-07-23T00:16:00Z [ERROR] sentry-web: Error when saving event: transaction ID wraparound imminent -- write activity blocked trace_id=req-b8e2a0
+2015-07-23T00:17:00Z [CRITICAL] sentry-web: HTTP 500 error handling request for /api/0/store/ trace_id=req-f784f1
+2015-07-23T00:18:00Z [ERROR] postgres: could not extend file "base/16384/1259": No space left on device trace_id=req-5c2b3e
+2015-07-23T00:19:00Z [ERROR] sentry-web: Error when saving event: transaction ID wraparound imminent -- write activity blocked trace_id=req-788f57
+2015-07-23T00:20:00Z [CRITICAL] sentry-web: HTTP 500 error handling request for /api/0/store/ trace_id=req-22a57e
+2015-07-23T00:21:00Z [ERROR] postgres: could not extend file "base/16384/1259": No space left on device trace_id=req-5c2b3e
+2015-07-23T00:22:00Z [ERROR] sentry-web: Error when saving event: transaction ID wraparound imminent -- write activity blocked trace_id=req-ada798
+2015-07-23T00:23:00Z [CRITICAL] sentry-web: HTTP 500 error handling request for /api/0/store/ trace_id=req-bc013f

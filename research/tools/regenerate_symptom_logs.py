@@ -2,8 +2,7 @@
 """
 Regenerate synthetic incident logs as SYMPTOM-ONLY telemetry.
 
-Why: the original generation prompt (data/real_incidents/manage.py
-generate-logs) handed the model the ground-truth root cause with no
+Why: the original generation prompt (kept in tools/generate_leaky.py) handed the model the ground-truth root cause with no
 instruction to hide it, so many logs.txt files state the answer
 verbatim.  Any RCA pipeline evaluated on them gets inflated accuracy.
 
@@ -17,6 +16,9 @@ Originals are preserved as logs_leaky.txt the first time an incident
 is regenerated.  Incidents whose ground_truth.json has
 "logs_available": true (real production logs) are never touched.
 
+A full run OVERWRITES logs.txt of the 200 synthetic incidents.  The published
+results belong to the logs in the repository, so run it only on a copy.
+
 Usage:
   python regenerate_symptom_logs.py --dry-run          # preview 3 incidents
   python regenerate_symptom_logs.py                    # full run
@@ -26,9 +28,9 @@ Usage:
 After a full run, ALWAYS finish the pipeline (both steps are idempotent):
   python research/tools/fix_log_artifacts.py      # dedupe trace ids, align dates
   python research/tools/check_log_leakage.py      # gate: must exit 0
-Then rerun experiments 07 and 08:
-  python research/experiments/multi_judge_validation/run_experiment.py
-  python research/experiments/rag_real_world/run_experiment.py --judge all
+Then rerun the accuracy and baselines experiments:
+  python research/experiments/accuracy/run_experiment.py
+  python research/experiments/baselines/run_experiment.py --judge all
 """
 
 import argparse
@@ -237,7 +239,8 @@ def main():
         print(f"[{i}/{len(folders)}] {folder.name}: {result['status']} "
               f"(leakage {result['leakage_ratio']}, {result['attempts']} attempts, {elapsed:.0f}s)")
 
-        if not args.dry_run:
+        # A candidate that failed the gate never replaces logs.txt.
+        if not args.dry_run and result["status"] == "accepted":
             backup = folder / BACKUP_NAME
             logs_file = folder / "logs.txt"
             if logs_file.exists() and not backup.exists():
@@ -257,12 +260,19 @@ def main():
         "needs_review": needs_review,
         "skipped_real_logs": skipped,
     }
-    report_file = Path(__file__).parent / "reports" / "regeneration_report.json"
-    report_file.write_text(json.dumps(report, indent=2))
     print(f"\nDone: {accepted} accepted, {needs_review} need review, {skipped} skipped (real logs)")
-    print(f"Report: {report_file}")
+    if not args.dry_run:
+        report_file = Path(__file__).parent / "reports" / "regeneration_report.json"
+        report_file.parent.mkdir(exist_ok=True)
+        # Merge by id, so a partial run (--only, SMOKE_TEST) keeps the record of
+        # every incident regenerated before it.  "summary" counts this run only.
+        previous = json.loads(report_file.read_text()).get("incidents", []) if report_file.exists() else []
+        ran = {entry["id"] for entry in report["incidents"]}
+        report["incidents"] = [e for e in previous if e["id"] not in ran] + report["incidents"]
+        report_file.write_text(json.dumps(report, indent=2))
+        print(f"Report: {report_file}")
     if needs_review:
-        print("Incidents marked needs_review kept their best (lowest-leakage) candidate;")
+        print("Incidents marked needs_review were left unchanged (no candidate passed the gate);")
         print("inspect them manually or rerun with --only <incident_id> and a stronger --model.")
 
 

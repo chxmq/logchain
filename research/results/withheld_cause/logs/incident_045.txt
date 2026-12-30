@@ -1,0 +1,15 @@
+2018-08-23T00:00:00Z [WARN] buildkite-agent: Failed to fetch job details from scheduler HTTP status code 404 trace_id=req-d610d7  
+2018-08-23T00:00:05Z [ERROR] buildkite-scheduler: Job request timed out after 30 seconds trace_id=req-d610d7  
+2018-08-23T00:00:10Z [CRITICAL] buildkite-webhook-receiver: Failed to process webhook, HTTP status code 500 trace_id=req-ba3a72  
+2018-08-23T00:01:00Z [ERROR] buildkite-agent: Retrying job fetch after 404 error trace_id=req-d610d7  
+2018-08-23T00:02:00Z [INFO] buildkite-scheduler: Queue depth at critical level, current size: 500 trace_id=req-0c017b  
+2018-08-23T00:02:05Z [WARN] buildkite-agent: Job request failed with HTTP status code 408 (Request Timeout) trace_id=req-4a7ca0  
+2018-08-23T00:03:00Z [ERROR] buildkite-webhook-receiver: Webhook processing error, retrying... trace_id=req-ba3a72  
+2018-08-23T00:03:30Z [CRITICAL] buildkite-agent: Job request failed after 5 retries with HTTP status code 408 trace_id=req-4a7ca0  
+2018-08-23T00:04:00Z [ERROR] buildkite-scheduler: Failed to update job status, HTTP status code 503 trace_id=req-0c017b  
+2018-08-23T00:04:30Z [WARN] buildkite-webhook-receiver: Webhook processing failed after 3 retries, moving to retry queue trace_id=req-ba3a72  
+2018-08-23T00:05:00Z [ERROR] buildkite-agent: Failed to connect to scheduler, connection timed out trace_id=req-d610d7  
+2018-08-23T00:05:30Z [CRITICAL] buildkite-scheduler: Queue processing halted due to critical errors trace_id=req-0c017b  
+2018-08-23T00:06:00Z [ERROR] buildkite-agent: Job request failed, scheduler not responding trace_id=req-4a7ca0  
+2018-08-23T00:07:00Z [CRITICAL] buildkite-webhook-receiver: Webhook queue overflow detected, processing suspended trace_id=req-ba3a72  
+2018-08-23T00:08:00Z [ERROR] buildkite-agent: Retry limit exceeded for job request trace_id=req-4a7ca0

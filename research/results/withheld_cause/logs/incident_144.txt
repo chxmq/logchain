@@ -1,0 +1,18 @@
+2023-10-05T14:05:00Z [INFO] mailgun-smtp: Connection established to relay.mailgun.org trace_id=req-8e87d7  
+2023-10-05T14:06:00Z [WARN] mailgun-webhooks: Timeout while processing webhook for event_id=e12345 trace_id=req-8e87d7  
+2023-10-05T14:06:10Z [ERROR] mailgun-bounce-handler: Failed to retrieve bounce details, HTTP 502 Bad Gateway trace_id=req-8e87d7  
+2023-10-05T14:06:20Z [INFO] mailgun-smtp: Sending retry for message msg-abc123, attempt 1/3 trace_id=req-8e87d7  
+2023-10-05T14:07:00Z [CRITICAL] mailgun-api-gateway: High latency detected in API requests, average response time 12s trace_id=req-2bc049  
+2023-10-05T14:07:10Z [ERROR] mailgun-webhooks: Webhook processing failed for event_id=e67890, retrying... trace_id=req-11fbf0  
+2023-10-05T14:07:20Z [WARN] mailgun-smtp: Connection timeout to relay.mailgun.org trace_id=req-8e87d7  
+2023-10-05T14:08:00Z [ERROR] mailgun-bounce-handler: Failed to retrieve bounce details, HTTP 502 Bad Gateway trace_id=req-2bc049  
+2023-10-05T14:08:10Z [INFO] mailgun-smtp: Sending retry for message msg-def456, attempt 2/3 trace_id=req-11fbf0  
+2023-10-05T14:08:30Z [CRITICAL] mailgun-api-gateway: API gateway health check failed, status code 503 Service Unavailable trace_id=req-c692fa  
+2023-10-05T14:09:00Z [ERROR] mailgun-webhooks: Webhook processing failed for event_id=e12345, retrying... trace_id=req-8e87d7  
+2023-10-05T14:09:10Z [INFO] mailgun-smtp: Sending retry for message msg-abc123, attempt 2/3 trace_id=req-8e87d7  
+2023-10-05T14:10:00Z [WARN] mailgun-smtp: Connection timeout to relay.mailgun.org trace_id=req-8e87d7  
+2023-10-05T14:10:10Z [ERROR] mailgun-bounce-handler: Failed to retrieve bounce details, HTTP 502 Bad Gateway trace_id=req-2bc049  
+2023-10-05T14:11:00Z [CRITICAL] mailgun-api-gateway: API gateway health check failed, status code 503 Service Unavailable trace_id=req-c692fa  
+2023-10-05T14:11:10Z [ERROR] mailgun-webhooks: Webhook processing failed for event_id=e67890, retrying... trace_id=req-11fbf0  
+2023-10-05T14:11:20Z [INFO] mailgun-smtp: Sending retry for message msg-def456, attempt 3/3 trace_id=req-11fbf0  
+2023-10-05T14:12:00Z [CRITICAL] mailgun-api-gateway: API gateway health check failed, status code 503 Service Unavailable trace_id=req-c692fa

@@ -1,0 +1,27 @@
+2023-10-15T12:00:00Z [INFO] user-service: Received request to fetch user profile user_id=12345 trace_id=req-d697c6
+2023-10-15T12:00:01Z [WARN] user-service: Timeout while waiting for response from recommendation-service trace_id=req-d697c6
+2023-10-15T12:00:02Z [ERROR] recommendation-service: Failed to fetch recommendations for user_id=12345, error: connection refused trace_id=req-d697c6
+2023-10-15T12:00:03Z [WARN] user-service: Retrying request to recommendation-service, attempt 1 trace_id=req-d697c6
+2023-10-15T12:00:05Z [WARN] user-service: Timeout while waiting for response from recommendation-service trace_id=req-d697c6
+2023-10-15T12:00:06Z [ERROR] recommendation-service: Failed to fetch recommendations for user_id=12345, error: connection refused trace_id=req-d697c6
+2023-10-15T12:00:07Z [WARN] user-service: Retrying request to recommendation-service, attempt 2 trace_id=req-d697c6
+2023-10-15T12:00:09Z [ERROR] user-service: Failed to fetch recommendations after 3 attempts, giving up trace_id=req-d697c6
+2023-10-15T12:00:10Z [CRITICAL] user-service: Service degradation detected, high latency and error rates trace_id=req-d697c6
+2023-10-15T12:00:12Z [ERROR] payment-service: Failed to process payment, error: service unavailable trace_id=req-08ba6b
+2023-10-15T12:00:15Z [WARN] payment-service: Retrying request to database, attempt 1 trace_id=req-08ba6b
+2023-10-15T12:00:17Z [ERROR] database: Connection timed out trace_id=req-08ba6b
+2023-10-15T12:00:18Z [WARN] payment-service: Retrying request to database, attempt 2 trace_id=req-08ba6b
+2023-10-15T12:00:20Z [ERROR] database: Connection timed out trace_id=req-08ba6b
+2023-10-15T12:00:21Z [CRITICAL] payment-service: Failed to process payment after 3 attempts, giving up trace_id=req-08ba6b
+2023-10-15T12:00:23Z [ERROR] recommendation-service: Failed to fetch recommendations for user_id=67890, error: connection refused trace_id=req-553d1e
+2023-10-15T12:00:25Z [WARN] recommendation-service: Retrying request to recommendation-service, attempt 1 trace_id=req-553d1e
+2023-10-15T12:00:28Z [ERROR] recommendation-service: Failed to fetch recommendations for user_id=67890, error: connection refused trace_id=req-553d1e
+2023-10-15T12:00:29Z [WARN] recommendation-service: Retrying request to recommendation-service, attempt 2 trace_id=req-553d1e
+2023-10-15T12:00:31Z [ERROR] recommendation-service: Failed to fetch recommendations after 3 attempts, giving up trace_id=req-553d1e
+2023-10-15T12:00:33Z [CRITICAL] recommendation-service: High error rate and timeouts detected trace_id=req-553d1e
+2023-10-15T12:00:35Z [ERROR] catalog-service: Failed to fetch product details, error: service unavailable trace_id=req-7e577b
+2023-10-15T12:00:37Z [WARN] catalog-service: Retrying request to catalog-service, attempt 1 trace_id=req-7e577b
+2023-10-15T12:00:39Z [ERROR] catalog-service: Failed to fetch product details, error: service unavailable trace_id=req-7e577b
+2023-10-15T12:00:40Z [WARN] catalog-service: Retrying request to catalog-service, attempt 2 trace_id=req-7e577b
+2023-10-15T12:00:42Z [ERROR] catalog-service: Failed to fetch product details after 3 attempts, giving up trace_id=req-7e577b
+2023-10-15T12:00:43Z [CRITICAL] catalog-service: Service degradation detected, high error rates and timeouts trace_id=req-7e577b

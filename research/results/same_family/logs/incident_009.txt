@@ -1,0 +1,18 @@
+2021-10-04T15:39:00Z [ERROR] bgp-peer-1234: BGP session reset due to peer timeout
+2021-10-04T15:39:01Z [WARNING] bgp-peer-1234: BGP router ID mismatch
+2021-10-04T15:39:02Z [CRITICAL] bgp-peer-1234: BGP neighbor unreachable
+2021-10-04T15:39:03Z [ERROR] http-server-5678: HTTP connection refused (Timeout)
+2021-10-04T15:39:04Z [INFO] bgp-peer-1234: BGP route withdrawal detected
+2021-10-04T15:39:05Z [CRITICAL] http-server-5678: HTTP request timeout
+2021-10-04T15:39:06Z [WARNING] bgp-peer-1234: BGP router configuration inconsistency
+2021-10-04T15:39:07Z [ERROR] bgp-peer-1234: BGP neighbor authentication failure
+2021-10-04T15:39:08Z [INFO] bgp-peer-1234: BGP peer connection attempt
+2021-10-04T15:39:09Z [CRITICAL] http-server-5678: HTTP request error (500 Internal Server)
+2021-10-04T15:39:10Z [WARNING] bgp-peer-1234: BGP router stability issue
+2021-10-04T15:39:11Z [ERROR] bgp-peer-1234: BGP neighbor unreachable (retry)
+2021-10-04T15:39:12Z [INFO] bgp-peer-1234: BGP peer connection refused
+2021-10-04T15:39:13Z [CRITICAL] http-server-5678: HTTP request error (503 Service Unavailable)
+2021-10-04T15:39:14Z [WARNING] bgp-peer-1234: BGP router configuration inconsistency
+2021-10-04T15:39:15Z [ERROR] bgp-peer-1234: BGP neighbor authentication failure (retry)
+2021-10-04T15:39:16Z [INFO] bgp-peer-1234: BGP peer connection attempt
+2021-10-04T15:39:17Z [CRITICAL] http-server-5678: HTTP request timeout (repeat)

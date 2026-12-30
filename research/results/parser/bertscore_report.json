@@ -1,0 +1,53 @@
+{
+  "coverage": {
+    "BGL": {
+      "lines_with_ground_truth": 1850,
+      "lines_parsed_by_model": 1778,
+      "fraction": 0.9611,
+      "lines_supplied_by_fallback": 0,
+      "lines_without_entry": 72
+    },
+    "HDFS": {
+      "lines_with_ground_truth": 2000,
+      "lines_parsed_by_model": 1852,
+      "fraction": 0.926,
+      "lines_supplied_by_fallback": 148,
+      "lines_without_entry": 0
+    }
+  },
+  "fidelity": {
+    "BGL": {
+      "message": {
+        "n": 1778,
+        "bertscore_f1_raw": 0.9156,
+        "bertscore_f1_rescaled": 0.5002,
+        "bertscore_f1_rescaled_p25": 0.1374,
+        "exact_match": 0.2598
+      },
+      "component": {
+        "n": 1778,
+        "bertscore_f1_raw": 0.823,
+        "bertscore_f1_rescaled": -0.0489,
+        "bertscore_f1_rescaled_p25": -0.2964,
+        "exact_match": 0.0051
+      }
+    },
+    "HDFS": {
+      "message": {
+        "n": 1852,
+        "bertscore_f1_raw": 0.9707,
+        "bertscore_f1_rescaled": 0.8266,
+        "bertscore_f1_rescaled_p25": 0.7613,
+        "exact_match": 0.236
+      },
+      "component": {
+        "n": 1852,
+        "bertscore_f1_raw": 0.9062,
+        "bertscore_f1_rescaled": 0.4445,
+        "bertscore_f1_rescaled_p25": 0.2254,
+        "exact_match": 0.0043
+      }
+    }
+  },
+  "smoke_test": false
+}

@@ -17,8 +17,8 @@ reintroduce root-cause leakage):
    preserving the intervals between lines.
 
 Real-log incidents (ground_truth logs_available: true) are never touched.
-Idempotent: trace ids are re-derived from the current ids deterministically
-and the timestamp shift is 0 once aligned.
+Idempotent: ids already in the remapped form are left alone, and the
+timestamp shift is 0 once aligned, so a second run changes nothing.
 
 Usage:
   python research/tools/fix_log_artifacts.py          # apply
@@ -28,6 +28,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -37,6 +38,12 @@ INCIDENT_DIR = PROJECT_ROOT / "data" / "real_incidents"
 
 CORR_RE = re.compile(r"\b(trace_id|request_id)=([\w.-]+)")
 TS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)")
+REMAPPED_RE = re.compile(r"(?:req|rq)-[0-9a-f]{6}")
+
+
+def _token(value: str) -> re.Pattern:
+    """``value`` as a whole id, never as part of a longer id."""
+    return re.compile(rf"(?<![\w.-]){re.escape(value)}(?![\w.-])")
 
 
 def parse_ts(raw: str) -> datetime | None:
@@ -52,6 +59,8 @@ def remap_ids(incident_id: str, text: str) -> tuple:
 
     def repl(m):
         key, old = m.group(1), m.group(2)
+        if REMAPPED_RE.fullmatch(old):
+            return m.group(0)       # done on an earlier run; rehashing would churn every file
         if old not in mapping:
             digest = hashlib.sha256(f"{incident_id}:{old}".encode()).hexdigest()[:6]
             prefix = "req" if key == "trace_id" else "rq"
@@ -59,16 +68,17 @@ def remap_ids(incident_id: str, text: str) -> tuple:
         return f"{key}={mapping[old]}"
 
     text = CORR_RE.sub(repl, text)
-    # The generator sometimes wrote ids into free text without the key=
-    # prefix; remap those too so no original id survives anywhere.
-    for old, new in mapping.items():
-        text = text.replace(old, new)
     # The prompt's example id may linger in files whose keyed occurrences
     # were already remapped on a previous run.
-    if "req-4f2a" in text:
+    if _token("req-4f2a").search(text):
         digest = hashlib.sha256(f"{incident_id}:req-4f2a".encode()).hexdigest()[:6]
-        text = text.replace("req-4f2a", f"req-{digest}")
-        mapping["req-4f2a"] = f"req-{digest}"
+        mapping.setdefault("req-4f2a", f"req-{digest}")
+    # The generator sometimes wrote ids into free text without the key=
+    # prefix; remap those too so no original id survives anywhere.  A bare
+    # number in free text is a value (a port, a count, a clock field), not an id.
+    for old, new in mapping.items():
+        if not old.isdigit():
+            text = _token(old).sub(new, text)
 
     return text, len(mapping)
 
@@ -93,7 +103,7 @@ def shift_timestamps(text: str, target_start: datetime) -> tuple:
         ts = parse_ts(m.group(1))
         if ts is None:
             return line
-        new = (ts + delta).strftime("%Y-%m-%dT%H:%M:%SZ")
+        new = (ts + delta).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         return new + line[m.end(1):]
 
     return "\n".join(fix_line(l) for l in lines), True
@@ -104,7 +114,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Report without writing")
     args = parser.parse_args()
 
-    touched_ids = shifted = skipped_real = no_target_ts = 0
+    touched_ids = shifted = skipped_real = no_target_ts = changed = 0
     for folder in sorted(INCIDENT_DIR.glob("incident_*")):
         gt_file = folder / "ground_truth.json"
         logs_file = folder / "logs.txt"
@@ -141,11 +151,16 @@ def main():
         else:
             no_target_ts += 1
 
-        if not args.check and new_text != text:
-            logs_file.write_text(new_text if new_text.endswith("\n") else new_text + "\n")
+        if new_text != text:
+            changed += 1
+            if not args.check:
+                # Write-then-rename: an interrupted run never leaves a truncated logs.txt.
+                tmp = logs_file.with_name("logs.txt.tmp")
+                tmp.write_text(new_text if new_text.endswith("\n") else new_text + "\n")
+                os.replace(tmp, logs_file)
 
     mode = "CHECK" if args.check else "APPLIED"
-    print(f"[{mode}] incidents with ids remapped: {touched_ids}, "
+    print(f"[{mode}] files changed: {changed}, incidents with ids remapped: {touched_ids}, "
           f"timestamps shifted: {shifted}, real-log skipped: {skipped_real}, "
           f"no usable root_cause_timestamp: {no_target_ts}")
 

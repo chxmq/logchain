@@ -1,0 +1,21 @@
+2023-06-08T15:25:00Z [INFO] edge-proxy: Received configuration update for customer service config_id=12345 trace_id=req-93610c
+2023-06-08T15:25:05Z [WARN] edge-proxy: Configuration change detected, applying new settings config_id=12345 trace_id=req-93610c
+2023-06-08T15:26:10Z [ERROR] edge-proxy: Timeout while processing request to backend server backend=backend-1 trace_id=req-93610c
+2023-06-08T15:26:15Z [ERROR] edge-proxy: Retry attempt 1 failed for request to backend server backend=backend-1 trace_id=req-93610c
+2023-06-08T15:26:20Z [ERROR] edge-proxy: Retry attempt 2 failed for request to backend server backend=backend-1 trace_id=req-93610c
+2023-06-08T15:26:25Z [CRITICAL] edge-proxy: Maximum retries exceeded for request to backend server backend=backend-1 trace_id=req-93610c
+2023-06-08T15:26:30Z [INFO] edge-proxy: Received configuration update for customer service config_id=67890 trace_id=req-2e51a8
+2023-06-08T15:26:35Z [WARN] edge-proxy: Configuration change detected, applying new settings config_id=67890 trace_id=req-2e51a8
+2023-06-08T15:27:00Z [ERROR] edge-proxy: Timeout while processing request to backend server backend=backend-2 trace_id=req-2e51a8
+2023-06-08T15:27:05Z [ERROR] edge-proxy: Retry attempt 1 failed for request to backend server backend=backend-2 trace_id=req-2e51a8
+2023-06-08T15:27:10Z [ERROR] edge-proxy: Retry attempt 2 failed for request to backend server backend=backend-2 trace_id=req-2e51a8
+2023-06-08T15:27:15Z [CRITICAL] edge-proxy: Maximum retries exceeded for request to backend server backend=backend-2 trace_id=req-2e51a8
+2023-06-08T15:27:20Z [INFO] health-checker: Health check failed for backend server backend=backend-1 trace_id=req-360a6a
+2023-06-08T15:27:25Z [INFO] health-checker: Health check failed for backend server backend=backend-2 trace_id=req-360a6a
+2023-06-08T15:27:30Z [ERROR] alert-manager: Alert fired: High latency detected for service service_id=service-1 trace_id=req-dbb89d
+2023-06-08T15:27:35Z [ERROR] alert-manager: Alert fired: Backend server unreachable backend=backend-1 trace_id=req-dbb89d
+2023-06-08T15:27:40Z [ERROR] alert-manager: Alert fired: Backend server unreachable backend=backend-2 trace_id=req-dbb89d
+2023-06-08T15:27:45Z [CRITICAL] alert-manager: Critical alert: Service outage detected for service service_id=service-1 trace_id=req-dbb89d
+2023-06-08T15:27:50Z [INFO] edge-proxy: Received configuration update for customer service config_id=13579 trace_id=req-089bb1
+2023-06-08T15:27:55Z [WARN] edge-proxy: Configuration change detected, applying new settings config_id=13579 trace_id=req-089bb1
+2023-06-08T15:28:20Z [ERROR] edge-proxy: Timeout while processing request to backend server backend=backend-3 trace_id=req-089bb1

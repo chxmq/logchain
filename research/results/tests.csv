@@ -1,0 +1,70 @@
+family,comparison,test,n,estimate,p,p_holm
+Evidence explicitness,E of real logs against gated logs,Mann-Whitney U,50 vs 200,means 0.172 and 0.034,2.247287271403381e-22,1.2584808719858933e-20
+Dose response,"E of the leaky logs against the score on them, Claude Haiku 5.5",Spearman,200,rho = 0.463,4.9138122171408885e-12,2.3094917420562176e-10
+Dose response,"E of the gated logs against the score on them, Claude Haiku 5.5",Spearman,200,rho = 0.133,0.061167360798540724,0.9786777727766516
+Dose response,"E of the leaky logs against the score on them, Llama-3.3-70B",Spearman,200,rho = 0.434,1.318570207520542e-10,5.933565933842439e-09
+Dose response,"E of the gated logs against the score on them, Llama-3.3-70B",Spearman,200,rho = 0.215,0.0022613049411773227,0.05653262352943307
+Dose response,"E of the leaky logs against the score on them, Qwen3-32B",Spearman,200,rho = 0.440,7.232615008621002e-11,3.327002903965661e-09
+Dose response,"E of the gated logs against the score on them, Qwen3-32B",Spearman,200,rho = 0.137,0.05307583840001585,0.9022892528002694
+Dose response,"E of the leaky logs with E at most the gate against the score, Claude Haiku 5.5",Spearman,41,rho = 0.522,0.00045895115414453224,0.014227485778480499
+Dose response,"E of the leaky logs with E at most the gate against the score, Llama-3.3-70B",Spearman,41,rho = 0.496,0.0009874990048335192,0.027649972135338537
+Dose response,"E of the leaky logs with E at most the gate against the score, Qwen3-32B",Spearman,41,rho = 0.292,0.06388294731868147,0.9786777727766516
+Leaky against same generator,"leaky against same-generator logs, Claude Haiku 5.5",Wilcoxon signed-rank,200,difference +0.231,5.586107394051235e-20,3.016497992787667e-18
+Leaky against same generator,"leaky against same-generator logs, Llama-3.3-70B",Wilcoxon signed-rank,200,difference +0.250,4.090598107526799e-17,2.1271110159139354e-15
+Leaky against same generator,"leaky against same-generator logs, Qwen3-32B",Wilcoxon signed-rank,200,difference +0.203,4.669701918917249e-16,2.3815479786477967e-14
+Cause masking,"other words masked against the cause's words masked, Claude Haiku 5.5",Wilcoxon signed-rank,200,difference +0.236,1.7529337976273141e-25,1.0167016026238422e-23
+Cause masking,"other words masked against the cause's words masked, Llama-3.3-70B",Wilcoxon signed-rank,200,difference +0.246,4.3346387534554e-22,2.38405131440047e-20
+Cause masking,"other words masked against the cause's words masked, Qwen3-32B",Wilcoxon signed-rank,200,difference +0.214,2.7521365207398007e-19,1.4586323559920945e-17
+Withheld cause,"gated against withheld-cause logs, Claude Haiku 5.5",Wilcoxon signed-rank,50,difference +0.047,8.82e-05,0.0028224
+Withheld cause,"gated against withheld-cause logs, Llama-3.3-70B",Wilcoxon signed-rank,50,difference +0.108,5.39e-06,0.00021021
+Withheld cause,"gated against withheld-cause logs, Qwen3-32B",Wilcoxon signed-rank,50,difference +0.130,1.7e-05,0.000646
+Same family,"same-family against cross-family logs, all incidents",Wilcoxon signed-rank,50,difference -0.006,0.8185779803657116,1.0
+Same family,"same-family against cross-family logs, gate-passing incidents",Wilcoxon signed-rank,42,difference -0.008,0.8140026652058239,1.0
+Benchmark scores,"real against synthetic stratum, Claude Haiku 5.5",Mann-Whitney U,250,means 0.205 and 0.142,0.0062169610334531136,0.14299010376942162
+Benchmark scores,"real against synthetic stratum, Llama-3.3-70B",Mann-Whitney U,250,means 0.294 and 0.160,3.85077599503435e-05,0.001386279358212366
+Benchmark scores,"real against synthetic stratum, Qwen3-32B",Mann-Whitney U,250,means 0.400 and 0.289,0.0011486834845160579,0.029865770597417504
+Benchmark scores,per-incident scores of Claude Haiku 5.5 and Llama-3.3-70B,Spearman,250,rho = 0.776,1.4038090583172646e-51,9.405520690725674e-50
+Benchmark scores,per-incident scores of Claude Haiku 5.5 and Qwen3-32B,Spearman,250,rho = 0.795,1.0808231154885552e-55,7.349597185322176e-54
+Benchmark scores,per-incident scores of Llama-3.3-70B and Qwen3-32B,Spearman,250,rho = 0.838,3.360080630843482e-67,2.3184556352820023e-65
+Evidence and score,"E against the score, all 250 incidents, Claude Haiku 5.5",Spearman,250,rho = 0.248,7.47e-05,0.0025398
+Evidence and score,"E against the score, synthetic incidents, Claude Haiku 5.5",Spearman,200,rho = 0.109,0.126,1.0
+Evidence and score,"E against the score, real incidents, Claude Haiku 5.5",Spearman,50,rho = 0.459,0.000789,0.022881
+Evidence and score,"real against synthetic at E < 0.10, Claude Haiku 5.5",Mann-Whitney U,180,means 0.106 and 0.137,0.218,1.0
+Evidence and score,"E against the score, all 250 incidents, Llama-3.3-70B",Spearman,250,rho = 0.371,1.49e-09,6.556e-08
+Evidence and score,"E against the score, synthetic incidents, Llama-3.3-70B",Spearman,200,rho = 0.209,0.00298,0.07152
+Evidence and score,"E against the score, real incidents, Llama-3.3-70B",Spearman,50,rho = 0.528,8.15e-05,0.0026895
+Evidence and score,"real against synthetic at E < 0.10, Llama-3.3-70B",Mann-Whitney U,180,means 0.109 and 0.145,0.494,1.0
+Evidence and score,"E against the score, all 250 incidents, Qwen3-32B",Spearman,250,rho = 0.291,2.83e-06,0.00011603
+Evidence and score,"E against the score, synthetic incidents, Qwen3-32B",Spearman,200,rho = 0.146,0.0396,0.7524000000000001
+Evidence and score,"E against the score, real incidents, Qwen3-32B",Spearman,50,rho = 0.465,0.000667,0.02001
+Evidence and score,"real against synthetic at E < 0.10, Qwen3-32B",Mann-Whitney U,180,means 0.200 and 0.279,0.222,1.0
+Frequent organizations,"five most frequent organizations against the rest, synthetic incidents, Claude Haiku 5.5",Mann-Whitney U,200,means 0.132 and 0.145,0.493,1.0
+Frequent organizations,"five most frequent organizations against the rest, synthetic incidents, Llama-3.3-70B",Mann-Whitney U,200,means 0.156 and 0.161,0.667,1.0
+Frequent organizations,"five most frequent organizations against the rest, synthetic incidents, Qwen3-32B",Mann-Whitney U,200,means 0.297 and 0.287,0.689,1.0
+Frequent organizations,"five most frequent organizations against the rest, real incidents, Claude Haiku 5.5",Mann-Whitney U,50,means 0.221 and 0.173,0.162,1.0
+Frequent organizations,"five most frequent organizations against the rest, real incidents, Llama-3.3-70B",Mann-Whitney U,50,means 0.318 and 0.247,0.274,1.0
+Frequent organizations,"five most frequent organizations against the rest, real incidents, Qwen3-32B",Mann-Whitney U,50,means 0.420 and 0.362,0.336,1.0
+Frequent organizations,"five most frequent organizations against the rest, all 250 incidents, Claude Haiku 5.5",Mann-Whitney U,250,means 0.175 and 0.147,0.187,1.0
+Frequent organizations,"five most frequent organizations against the rest, all 250 incidents, Llama-3.3-70B",Mann-Whitney U,250,means 0.233 and 0.169,0.0138,0.2898
+Frequent organizations,"five most frequent organizations against the rest, all 250 incidents, Qwen3-32B",Mann-Whitney U,250,means 0.356 and 0.294,0.0434,0.7812
+Baselines,"zero-shot against pipeline, Claude Haiku 5.5",Wilcoxon signed-rank,250,difference +0.034,0.0301,0.602
+Baselines,"RAG against pipeline, Claude Haiku 5.5",Wilcoxon signed-rank,250,difference -0.039,6.62e-16,3.31e-14
+Baselines,"RAG against pipeline with four-fold retrieval, Claude Haiku 5.5",Wilcoxon signed-rank,250,difference -0.035,1.33e-13,6.517e-12
+Baselines,"zero-shot against pipeline, Llama-3.3-70B",Wilcoxon signed-rank,250,difference +0.051,3.51e-05,0.0012987
+Baselines,"RAG against pipeline, Llama-3.3-70B",Wilcoxon signed-rank,250,difference -0.045,1.4e-07,5.8800000000000005e-06
+Baselines,"RAG against pipeline with four-fold retrieval, Llama-3.3-70B",Wilcoxon signed-rank,250,difference -0.039,4.78e-06,0.00019119999999999999
+Baselines,"zero-shot against pipeline, Qwen3-32B",Wilcoxon signed-rank,250,difference +0.047,0.000991,0.027649972135338537
+Baselines,"RAG against pipeline, Qwen3-32B",Wilcoxon signed-rank,250,difference -0.024,0.0123,0.2706
+Baselines,"RAG against pipeline with four-fold retrieval, Qwen3-32B",Wilcoxon signed-rank,250,difference -0.018,0.0657,0.9786777727766516
+Baselines,"zero-shot against pipeline, pooled per incident",Wilcoxon signed-rank,250,difference +0.044,4.08e-05,0.001428
+Baselines,"RAG against pipeline, pooled per incident",Wilcoxon signed-rank,250,difference -0.036,6.09e-09,2.6187e-07
+RCAEval,E across the four fault classes,Kruskal-Wallis,360,,1.32e-30,7.788e-29
+RCAEval,E of code faults against resource faults,Mann-Whitney U,90 vs 135,,9.64e-23,5.4948e-21
+RCAEval,E against structural Avg@5,Spearman,360,rho = 0.622,5.66e-40,3.5092000000000003e-38
+RCAEval,E against mention Avg@5,Spearman,360,rho = 0.374,2.21e-13,1.0608e-11
+Self-retrieval,"leaky against gated query, 0 decoys",McNemar exact,200,"149 leaky-only, 0 gated-only",2.802596928649634e-45,1.821688003622262e-43
+Self-retrieval,"leaky against gated query, 100 decoys",McNemar exact,200,"151 leaky-only, 0 gated-only",7.006492321624085e-46,4.624284932271896e-44
+Self-retrieval,"leaky against gated query, 250 decoys",McNemar exact,200,"144 leaky-only, 0 gated-only",8.96831017167883e-44,5.739718509874451e-42
+Self-retrieval,"leaky against gated query, 500 decoys",McNemar exact,200,"134 leaky-only, 0 gated-only",9.183549615799121e-41,5.7856362579534463e-39
+Self-retrieval,"leaky against gated query, 750 decoys",McNemar exact,200,"126 leaky-only, 0 gated-only",2.350988701644575e-38,1.4341031080031908e-36
+Self-retrieval,"leaky against gated query, 1000 decoys",McNemar exact,200,"115 leaky-only, 0 gated-only",4.81482486096809e-35,2.8888949165808538e-33

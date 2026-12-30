@@ -1,0 +1,14 @@
+2010-10-04T00:00:05Z [ERROR] db-service: Service is unavailable, HTTP status code 503 trace_id=req-66a3
+2010-10-04T00:00:10Z [WARN] api-service: API request to db-service timed out, retrying in 2s trace_id=req-66a3
+2010-10-04T00:00:12Z [INFO] db-service: Connection pool idle timeout exceeded, increasing timeout to 30s trace_id=req-66a3
+2010-10-04T00:00:15Z [CRITICAL] api-service: API request to db-service failed again, 503 status code trace_id=req-66a3
+2010-10-04T00:00:20Z [ERROR] cache-service: Cache store is full, unable to write new data trace_id=req-67a2
+2010-10-04T00:00:25Z [INFO] db-service: Query execution time exceeded 2s, throttling incoming requests trace_id=req-67a2
+2010-10-04T00:00:30Z [WARN] api-service: API request to db-service has high latency (2.5s), retrying in 1s trace_id=req-67a2
+2010-10-04T00:00:35Z [ERROR] db-service: Service is unavailable, HTTP status code 503 trace_id=req-67a2
+2010-10-04T00:00:40Z [CRITICAL] api-service: API request to db-service failed again, 503 status code trace_id=req-67a2
+2010-10-04T00:00:45Z [INFO] db-service: Connection pool is exhausted, increasing connection limit to 100 trace_id=req-67a2
+2010-10-04T00:00:50Z [ERROR] db-service: Error retrieving data from storage, HTTP status code 500 trace_id=req-67a3
+2010-10-04T00:00:55Z [CRITICAL] api-service: API request to db-service failed again, 500 status code trace_id=req-67a3
+2010-10-04T00:01:00Z [INFO] db-service: Service is down, restarting in 10s trace_id=req-67a3
+2010-10-04T00:01:10Z [ERROR] db-service: Service is unavailable, HTTP status code 503 trace_id=req-67a3

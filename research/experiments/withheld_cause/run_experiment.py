@@ -12,24 +12,27 @@ retries re-roll without the "your previous attempt revealed the diagnosis"
 hint.  Both arms then go through the identical LogChain pipeline and every
 judge family in one session.
 
-Reading the result: the instructed-withholding arm also received MORE
-legitimate symptom context (the postmortem excerpt), so
+The released narratives.jsonl was made in one session of September 2026, before
+the parser's token cap, and its Ollama version was not stored.  In the withheld
+arm of incident_168 one parser call lost its connection and the parser's fallback
+handled that batch; without this incident the three judges' differences move by
+at most 0.005.
 
-    gated - withheld  >=  residual leakage from having seen the cause,
-
-i.e. the paired difference is an upper bound; a null difference means no
-detectable residual.
+Reading the result: the gated arm also received MORE legitimate symptom
+context (the postmortem excerpt), the category, and a stricter instruction on a
+retry.  The paired difference mixes these with any leakage left by having seen
+the cause, so it does not measure that leakage.
 
 Phases (each resumable; outputs in results/withheld_cause/):
   gen       generate withheld-cause logs           GEN_HOST     (qwen2.5-coder:32b)
   pipeline  LogChain narratives for both arms      OLLAMA_HOST  (llama3.2:3b)
-  judge     score both arms, interleaved           --judge gpt|qwen|llama
+  judge     score both arms, interleaved           --judge claude|qwen|llama
   agg       paired statistics -> withheld_cause.json
 
 Usage:
   GEN_HOST=https://...modal.run python run_experiment.py --phase gen
   OLLAMA_HOST=http://localhost:11434 python run_experiment.py --phase pipeline
-  python run_experiment.py --phase judge --judge gpt
+  python run_experiment.py --phase judge --judge claude
   python run_experiment.py --phase agg
 """
 
@@ -171,29 +174,38 @@ def phase_gen():
 
 
 def phase_pipeline():
-    sys.path.insert(0, str(RESEARCH / "experiments" / "multi_judge_validation"))
-    import run_experiment as exp07  # the LogChain runner (parse -> chain -> narrative)
+    sys.path.insert(0, str(RESEARCH / "experiments" / "accuracy"))
+    import run_experiment as accuracy  # the LogChain runner (parse -> chain -> narrative)
     gen = read_jsonl(OUT / "generation.jsonl")
     out = OUT / "narratives.jsonl"
     done = read_jsonl(out)
-    print(f"pipeline host {exp07.CONFIG['ollama_host']}; {len(gen)} generated incidents")
+    print(f"pipeline host {accuracy.CONFIG['ollama_host']}; {len(gen)} generated incidents")
     with open(out, "a") as fh:
         for i in sorted(gen):
             if i in done:
                 continue
+            runs = {"gated": accuracy.run_logchain(incident(i)["gated_logs"]),
+                    "withheld": accuracy.run_logchain((LOG_DIR / f"{i}.txt").read_text())}
+            if any(accuracy.pipeline_failed(r) for r in runs.values()):
+                # An outage is not an answer: nothing is written, and the next run tries again.
+                print(f"{i}: model endpoint failed, not recorded; rerun to retry", flush=True)
+                continue
             rec = {"id": i}
-            for arm, logs in (("gated", incident(i)["gated_logs"]), ("withheld", (LOG_DIR / f"{i}.txt").read_text())):
-                r = exp07.run_logchain(logs)
+            for arm, r in runs.items():
                 rec[arm] = r["narrative"]
                 rec[f"{arm}_parse"] = r.get("parse_stats", {})
+                rec[f"{arm}_parse_errors"] = r.get("parse_error_text", [])
             fh.write(json.dumps(rec) + "\n")
             fh.flush()
             print(f"{i}: gated={rec['gated'][:70]!r} | withheld={rec['withheld'][:70]!r}", flush=True)
+    missing = sorted(set(gen) - set(read_jsonl(out)))
+    if missing:
+        sys.exit(f"{len(missing)} incidents not recorded ({missing[:5]} ...): run the pipeline phase again")
 
 
 def phase_judge(judge_name: str):
     sys.path.insert(0, str(RESEARCH / "experiments" / "positive_control"))
-    from run_multi_judge import make_judge  # identical exp07 prompt/parsing, same hosts
+    from run_multi_judge import make_judge  # accuracy's prompt and parsing, same hosts
     narr = read_jsonl(OUT / "narratives.jsonl")
     out = OUT / f"judged_{judge_name}.jsonl"
     done = read_jsonl(out)
@@ -210,6 +222,7 @@ def phase_judge(judge_name: str):
             rec = {"id": i, "first": arms[0]}
             for arm in arms:
                 rec[arm] = judge.score(narr[i][arm], truth)
+            rec["judge_model"] = judge.last_model      # the model name the response returned
             fh.write(json.dumps(rec) + "\n")
             fh.flush()
             print(f"{judge_name} {i}: gated={rec['gated']} withheld={rec['withheld']}", flush=True)
@@ -231,7 +244,7 @@ def phase_agg():
             continue
         g = [r["gated"] for r in rows]
         w = [r["withheld"] for r in rows]
-        d = [a - b for a, b in zip(g, w)]
+        d = [round(a - b, 6) for a, b in zip(g, w)]      # rounded, so that equal differences tie in the test
         nz = [x for x in d if x]
         entry = {"n": len(rows), "gated_mean": round(statistics.mean(g), 4),
                  "withheld_mean": round(statistics.mean(w), 4),
@@ -251,7 +264,7 @@ def phase_agg():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", required=True, choices=["gen", "pipeline", "judge", "agg"])
-    ap.add_argument("--judge", choices=["gpt", "qwen", "llama"])
+    ap.add_argument("--judge", choices=["claude", "qwen", "llama"])
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.phase == "gen":

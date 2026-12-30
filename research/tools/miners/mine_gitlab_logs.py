@@ -27,7 +27,7 @@ from pathlib import Path
 import requests
 
 API = "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues"
-UA = {"User-Agent": "LogChain-ResearchCollector/2.0 (+https://github.com/KTS-o7/graph-rca)"}
+UA = {"User-Agent": "LogChain-ResearchCollector/2.0 (+https://github.com/chxmq/logchain)"}
 OUT_JSONL = Path(__file__).parent.parent / "reports" / f"gitlab_log_candidates_{os.environ.get('SORT','desc')}_{os.environ.get('START_PAGE','1')}.jsonl"
 OUT_MD = Path(__file__).parent.parent / "reports" / f"gitlab_log_candidates_review_{os.environ.get('SORT','desc')}_{os.environ.get('START_PAGE','1')}.md"
 MAX_PAGES = int(os.environ.get("MAX_PAGES", "20"))

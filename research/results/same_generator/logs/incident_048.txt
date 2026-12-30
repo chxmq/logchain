@@ -1,0 +1,15 @@
+2024-01-15T00:00:00Z [WARN] load-balancer: Increased request queue depth to 200 trace_id=req-6660ef
+2024-01-15T00:00:05Z [INFO] autoscaler: Scaling up based on current load trace_id=req-af7a9e
+2024-01-15T00:00:15Z [ERROR] web-server: Request timeout after 30s trace_id=req-6660ef
+2024-01-15T00:00:25Z [WARN] database: High query latency, avg 500ms trace_id=req-3dd68f
+2024-01-15T00:00:35Z [CRITICAL] web-server: Failed to connect to database, retries exhausted trace_id=req-3adb58
+2024-01-15T00:00:45Z [ERROR] autoscaler: Scaling operation failed, no available instances trace_id=req-af7a9e
+2024-01-15T00:00:55Z [WARN] load-balancer: Queue depth increased to 300, dropping requests trace_id=req-15f354
+2024-01-15T00:01:05Z [CRITICAL] web-server: Health check failed, 5xx status codes trace_id=req-b6ae2a
+2024-01-15T00:01:15Z [ERROR] api-gateway: Service unavailable, HTTP 503 trace_id=req-9df08d
+2024-01-15T00:01:25Z [WARN] autoscaler: Failed to launch new instances, capacity limit reached trace_id=req-4aad9b
+2024-01-15T00:01:35Z [ERROR] web-server: Connection refused, no backends available trace_id=req-86cae2
+2024-01-15T00:01:45Z [CRITICAL] database: Connection pool exhausted, unable to handle new connections trace_id=req-3dd68f
+2024-01-15T00:01:55Z [ERROR] autoscaler: Unable to scale down, no scaling actions available trace_id=req-af7a9e
+2024-01-15T00:02:05Z [WARN] load-balancer: Queue depth at critical level, 500 requests pending trace_id=req-77e13b
+2024-01-15T00:02:15Z [CRITICAL] api-gateway: Maximum retries exceeded, request failed trace_id=req-9df08d

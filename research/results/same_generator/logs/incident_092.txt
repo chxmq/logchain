@@ -1,0 +1,17 @@
+2023-10-05T14:25:00Z [INFO] logging-service: Initializing logging channels trace_id=req-65c455
+2023-10-05T14:25:05Z [WARN] logging-service: High queue depth detected for channel 'game-events' trace_id=req-65c455
+2023-10-05T14:25:10Z [ERROR] logging-service: Failed to send log entry to channel 'game-events': timeout trace_id=req-65c455
+2023-10-05T14:25:15Z [ERROR] logging-service: Retry attempt 1 for channel 'game-events' failed: timeout trace_id=req-65c455
+2023-10-05T14:25:20Z [ERROR] logging-service: Retry attempt 2 for channel 'game-events' failed: timeout trace_id=req-65c455
+2023-10-05T14:25:25Z [CRITICAL] logging-service: Channel 'game-events' permanently disabled due to excessive failures trace_id=req-65c455
+2023-10-05T14:25:30Z [ERROR] cluster-manager: Node 'node-01' failed health check trace_id=req-a31f5f
+2023-10-05T14:25:35Z [ERROR] cluster-manager: Node 'node-02' failed health check trace_id=req-a31f5f
+2023-10-05T14:25:40Z [WARN] cluster-manager: High node failure rate detected trace_id=req-a31f5f
+2023-10-05T14:25:45Z [ERROR] logging-service: Failed to send log entry to channel 'system-events': timeout trace_id=req-8cfb5c
+2023-10-05T14:25:50Z [ERROR] logging-service: Retry attempt 1 for channel 'system-events' failed: timeout trace_id=req-8cfb5c
+2023-10-05T14:25:55Z [ERROR] logging-service: Retry attempt 2 for channel 'system-events' failed: timeout trace_id=req-8cfb5c
+2023-10-05T14:26:00Z [CRITICAL] logging-service: Channel 'system-events' permanently disabled due to excessive failures trace_id=req-8cfb5c
+2023-10-05T14:26:05Z [ERROR] cluster-manager: Node 'node-03' failed health check trace_id=req-ec9798
+2023-10-05T14:26:10Z [ERROR] cluster-manager: Node 'node-04' failed health check trace_id=req-ec9798
+2023-10-05T14:26:15Z [WARN] cluster-manager: Cluster startup sequence interrupted due to node failures trace_id=req-ec9798
+2023-10-05T14:26:20Z [CRITICAL] cluster-manager: Cluster startup failed, initiating rollback trace_id=req-ec9798

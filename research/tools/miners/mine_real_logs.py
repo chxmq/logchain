@@ -33,7 +33,7 @@ import requests
 from bs4 import BeautifulSoup
 
 OUT = Path(__file__).parent.parent / "reports" / "real_log_candidates.jsonl"
-UA = {"User-Agent": "LogChain-ResearchCollector/2.0 (+https://github.com/KTS-o7/graph-rca)"}
+UA = {"User-Agent": "LogChain-ResearchCollector/2.0 (+https://github.com/chxmq/logchain)"}
 
 SOURCE_LISTS = [
     ("danluu", "https://raw.githubusercontent.com/danluu/post-mortems/master/README.md"),

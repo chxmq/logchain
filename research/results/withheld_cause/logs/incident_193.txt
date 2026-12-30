@@ -1,0 +1,22 @@
+2023-10-15T14:00:00Z [ERROR] gitlab-rails: Failed to fetch repository data from Gitaly error=timeout trace_id=req-6f61d5  
+2023-10-15T14:00:05Z [WARN] gitaly: Repository read operation failed, retrying attempt=1 trace_id=req-11c7d2  
+2023-10-15T14:00:10Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:00:15Z [ERROR] gitaly: Repository read operation failed, retrying attempt=2 trace_id=req-11c7d2  
+2023-10-15T14:00:20Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:00:25Z [ERROR] gitaly: Repository read operation failed, retrying attempt=3 trace_id=req-11c7d2  
+2023-10-15T14:00:30Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:00:35Z [ERROR] gitaly: Repository read operation failed, retrying attempt=4 trace_id=req-11c7d2  
+2023-10-15T14:00:40Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:00:45Z [ERROR] gitaly: Repository read operation failed, retrying attempt=5 trace_id=req-11c7d2  
+2023-10-15T14:00:50Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:00:55Z [ERROR] gitaly: Repository read operation failed, retrying attempt=6 trace_id=req-11c7d2  
+2023-10-15T14:01:00Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:01:05Z [ERROR] gitaly: Repository read operation failed, retrying attempt=7 trace_id=req-11c7d2  
+2023-10-15T14:01:10Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:01:15Z [ERROR] gitaly: Repository read operation failed, retrying attempt=8 trace_id=req-11c7d2  
+2023-10-15T14:01:20Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:01:25Z [ERROR] gitaly: Repository read operation failed, retrying attempt=9 trace_id=req-11c7d2  
+2023-10-15T14:01:30Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-6f61d5  
+2023-10-15T14:01:35Z [ERROR] gitaly: Repository read operation failed, retrying attempt=10 trace_id=req-11c7d2  
+2023-10-15T14:01:40Z [CRITICAL] gitlab-workhorse: HTTP 502 Bad Gateway received from upstream trace_id=req-3c3000  
+2023-10-15T14:01:45Z [WARN] gitaly: Repository read operation failed, retrying attempt=1 trace_id=req-b1a9af

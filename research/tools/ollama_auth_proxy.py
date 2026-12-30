@@ -10,7 +10,7 @@ OLLAMA_HOST at it:
   export MODAL_KEY=wk-...  MODAL_SECRET=ws-...        # Modal dashboard -> Proxy Auth Tokens
   python research/tools/ollama_auth_proxy.py --upstream "$MODAL_OLLAMA_HOST" &
   export OLLAMA_HOST=http://127.0.0.1:11500
-  python research/experiments/positive_control/run_experiment.py
+  python research/tools/write_narratives.py --set leaky
 
 It listens on 127.0.0.1 only: the credentials it holds are yours, and anyone
 who can reach the port can spend them.  Standard library only.

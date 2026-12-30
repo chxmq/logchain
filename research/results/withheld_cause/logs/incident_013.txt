@@ -1,0 +1,18 @@
+2017-01-31T23:00:00Z [ERROR] web: Failed to load issues for project 12345 error="database timeout" trace_id=req-79c3f4  
+2017-01-31T23:01:05Z [CRITICAL] db: Transaction failed on primary replica error="disk I/O error" trace_id=req-03c1d6  
+2017-01-31T23:01:10Z [ERROR] web: Failed to create merge request for project 67890 error="database connection lost" trace_id=req-79c3f4  
+2017-01-31T23:01:55Z [WARN] db: Slow query detected duration=5s query="SELECT * FROM issues WHERE project_id = 12345" trace_id=req-ecb022  
+2017-01-31T23:02:15Z [ERROR] web: Internal server error for user authentication request error="unable to fetch user data from db" trace_id=req-954dd5  
+2017-01-31T23:03:00Z [CRITICAL] redis: Connection pool is exhausted max_retries=3 trace_id=req-899190  
+2017-01-31T23:03:05Z [ERROR] web: Failed to update user profile error="redis command failed" trace_id=req-954dd5  
+2017-01-31T23:03:55Z [WARN] db: High number of deadlocks detected in last minute count=10 trace_id=req-fd9faf  
+2017-01-31T23:04:55Z [ERROR] web: Failed to fetch merge request comments error="database timeout" trace_id=req-3b3f74  
+2017-01-31T23:05:25Z [CRITICAL] db: Primary replica failed over to secondary error="data corruption detected" trace_id=req-03c1d6  
+2017-01-31T23:05:55Z [ERROR] web: Failed to create issue for project 11111 error="database connection lost" trace_id=req-fe7bd7  
+2017-01-31T23:06:55Z [WARN] db: Query queue depth exceeded threshold depth=200 trace_id=req-ecb022  
+2017-01-31T23:07:55Z [ERROR] web: Failed to load project dashboard error="database timeout" trace_id=req-b3fe5f  
+2017-01-31T23:09:00Z [CRITICAL] db: Secondary replica failed over to tertiary error="data corruption detected" trace_id=req-03c1d6  
+2017-01-31T23:09:55Z [ERROR] web: Failed to fetch user activity log error="database timeout" trace_id=req-c97955  
+2017-01-31T23:11:00Z [CRITICAL] db: Tertiary replica failed over to backup error="data corruption detected" trace_id=req-03c1d6  
+2017-01-31T23:11:55Z [ERROR] web: Failed to load project commits error="database timeout" trace_id=req-f39f66  
+2017-01-31T23:13:00Z [CRITICAL] db: Backup replica failed over to maintenance mode error="data corruption detected" trace_id=req-03c1d6

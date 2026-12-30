@@ -1,0 +1,20 @@
+2023-10-05T14:22:01Z [INFO] load-balancer: Request timed out trace_id=req-4bd07d
+2023-10-05T14:22:02Z [WARN] frontend-web: Backend service responded with HTTP 503 trace_id=req-4bd07d
+2023-10-05T14:22:03Z [ERROR] backend-api: Failed to connect to database, retrying... attempt=1 trace_id=req-4bd07d
+2023-10-05T14:22:04Z [CRITICAL] frontend-web: Request failed after 3 retries trace_id=req-4bd07d
+2023-10-05T14:22:05Z [INFO] load-balancer: Request timed out trace_id=req-bfd464
+2023-10-05T14:22:06Z [WARN] frontend-web: Backend service responded with HTTP 503 trace_id=req-bfd464
+2023-10-05T14:22:07Z [ERROR] backend-api: Failed to connect to database, retrying... attempt=1 trace_id=req-bfd464
+2023-10-05T14:22:08Z [CRITICAL] frontend-web: Request failed after 3 retries trace_id=req-bfd464
+2023-10-05T14:22:10Z [INFO] load-balancer: Request timed out trace_id=req-dad626
+2023-10-05T14:22:11Z [WARN] frontend-web: Backend service responded with HTTP 503 trace_id=req-dad626
+2023-10-05T14:22:12Z [ERROR] backend-api: Failed to connect to database, retrying... attempt=1 trace_id=req-dad626
+2023-10-05T14:22:13Z [CRITICAL] frontend-web: Request failed after 3 retries trace_id=req-dad626
+2023-10-05T14:22:15Z [INFO] load-balancer: Request timed out trace_id=req-384024
+2023-10-05T14:22:16Z [WARN] frontend-web: Backend service responded with HTTP 503 trace_id=req-384024
+2023-10-05T14:22:17Z [ERROR] backend-api: Failed to connect to database, retrying... attempt=1 trace_id=req-384024
+2023-10-05T14:22:18Z [CRITICAL] frontend-web: Request failed after 3 retries trace_id=req-384024
+2023-10-05T14:22:20Z [ERROR] backend-api: High database connection queue depth detected, current=50 max=50 trace_id=req-4bd07d
+2023-10-05T14:22:21Z [ERROR] backend-api: High database connection queue depth detected, current=50 max=50 trace_id=req-bfd464
+2023-10-05T14:22:22Z [ERROR] backend-api: High database connection queue depth detected, current=50 max=50 trace_id=req-dad626
+2023-10-05T14:22:23Z [ERROR] backend-api: High database connection queue depth detected, current=50 max=50 trace_id=req-384024

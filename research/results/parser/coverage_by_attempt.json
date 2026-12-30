@@ -1,0 +1,20 @@
+{
+  "about": "Lines of each LogHub sample for which the parser had returned an entry after its first, second, ... attempt. A line without an entry was tried again each time bertscore_eval.py was started again; HDFS was one pass. Counted from the run logs and the order of parse_pairs_BGL.jsonl. The reference pattern for BGL needs a leading '-', so it covers none of the alert lines of the sample (first column not '-').",
+  "BGL": {
+    "sample_lines": 2000,
+    "alert_lines_in_the_sample": 143,
+    "lines": 1850,
+    "with_entry_after_attempt": [
+      1269,
+      1687,
+      1772,
+      1778
+    ]
+  },
+  "HDFS": {
+    "lines": 2000,
+    "with_entry_after_attempt": [
+      2000
+    ]
+  }
+}

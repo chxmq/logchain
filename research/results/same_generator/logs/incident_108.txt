@@ -1,0 +1,21 @@
+2023-10-10T14:00:00Z [INFO] elasticsearch-cluster: Latency spike detected in cluster access latency=1200ms trace_id=req-9495bb
+2023-10-10T14:01:00Z [WARN] kibana-proxy: Timeout while waiting for response from backend service timeout=30s trace_id=req-9495bb
+2023-10-10T14:02:00Z [ERROR] elasticsearch-node: Failed to connect to peer node node_id=n2 error="connection refused" trace_id=req-ed45a2
+2023-10-10T14:03:00Z [WARN] elasticsearch-cluster: Increased queue depth detected queue_depth=500 trace_id=req-ed45a2
+2023-10-10T14:04:00Z [CRITICAL] kibana-proxy: Exceeded maximum retries retries=5 trace_id=req-9495bb
+2023-10-10T14:05:00Z [ERROR] elasticsearch-node: Shard allocation failed shard_id=1 error="primary shard not active" trace_id=req-c7fa74
+2023-10-10T14:06:00Z [INFO] elasticsearch-monitor: Health-check failed status=red trace_id=req-c7fa74
+2023-10-10T14:07:00Z [WARN] kibana-proxy: High latency detected latency=1500ms trace_id=req-05d25d
+2023-10-10T14:08:00Z [ERROR] elasticsearch-node: Network partition detected between nodes trace_id=req-05d25d
+2023-10-10T14:09:00Z [CRITICAL] elasticsearch-cluster: Cluster unresponsive for 10 minutes trace_id=req-05d25d
+2023-10-10T14:10:00Z [INFO] elasticsearch-monitor: Increased number of failed health-checks checks=3 trace_id=req-168e77
+2023-10-10T14:11:00Z [WARN] kibana-proxy: Queue overflow detected queue_depth=1000 trace_id=req-168e77
+2023-10-10T14:12:00Z [ERROR] elasticsearch-node: Shard relocation failed shard_id=2 error="timeout" trace_id=req-c3462e
+2023-10-10T14:13:00Z [CRITICAL] kibana-proxy: Service unavailable HTTP status=503 trace_id=req-9495bb
+2023-10-10T14:14:00Z [ERROR] elasticsearch-cluster: Failed to allocate new primary shard shard_id=3 error="no suitable node found" trace_id=req-fb0c4f
+2023-10-10T14:15:00Z [WARN] elasticsearch-monitor: Cluster status degraded status=yellow trace_id=req-fb0c4f
+2023-10-10T14:16:00Z [ERROR] kibana-proxy: Connection reset by peer error="ECONNRESET" trace_id=req-c3462e
+2023-10-10T14:17:00Z [INFO] elasticsearch-monitor: Latency recovered to normal levels latency=200ms trace_id=req-168e77
+2023-10-10T14:18:00Z [WARN] elasticsearch-cluster: Partially degraded access detected trace_id=req-fb0c4f
+2023-10-10T14:19:00Z [ERROR] kibana-proxy: Failed to establish connection error="ETIMEDOUT" trace_id=req-965acc
+2023-10-10T14:20:00Z [CRITICAL] elasticsearch-cluster: Cluster health degraded status=red trace_id=req-965acc

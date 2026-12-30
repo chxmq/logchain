@@ -1,0 +1,720 @@
+{
+  "metadata": {
+    "gate": 0.35,
+    "seed": 42,
+    "shuffles": 1000,
+    "sources": {
+      "sls_bench": {
+        "name": "SLS-Bench",
+        "repo": "dynatrace-oss/SLS-Bench",
+        "commit": "5faa2560af5522ea25502e9d86d7470c92c4c355",
+        "licence": "CC BY 4.0"
+      },
+      "cloudanobench": {
+        "name": "CloudAnoBench",
+        "repo": "jayzou3773/CloudAnoBench",
+        "commit": "2bcf820c10ed135c989c98ca50800eed966a76f4",
+        "licence": "CC BY 4.0"
+      }
+    },
+    "E": "audit.leakage_ratio(documented cause, log text): share of the cause's content words (>=4 letters, stop list removed) present in the logs",
+    "banned_phrases": [
+      "root cause",
+      "caused by",
+      "due to misconfig",
+      "misconfiguration detected",
+      "misconfiguration confirmed",
+      "configuration error confirmed",
+      "human error",
+      "the cause of"
+    ]
+  },
+  "ours": {
+    "leaky": {
+      "n": 200,
+      "mean_E": 0.570378460932992,
+      "median_E": 0.5714285714285714,
+      "max_E": 1.0,
+      "n_at_or_above_gate": 159,
+      "share_at_or_above_gate": 0.795,
+      "n_E_zero": 5,
+      "n_items_with_banned_phrase": 61,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.04193285820507792,
+        "mean_E_95": [
+          0.03354148877212872,
+          0.05110943005938263
+        ],
+        "median_E": 0.0,
+        "share_at_or_above_gate": 0.005955,
+        "share_at_or_above_gate_95": [
+          0.0,
+          0.015124999999999885
+        ],
+        "p_shuffled_mean_at_least_observed": 0.000999000999000999
+      }
+    },
+    "gated": {
+      "n": 200,
+      "mean_E": 0.03359307456038512,
+      "median_E": 0.0,
+      "max_E": 0.3333333333333333,
+      "n_at_or_above_gate": 0,
+      "share_at_or_above_gate": 0.0,
+      "n_E_zero": 150,
+      "n_items_with_banned_phrase": 0,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.039519877538133075,
+        "mean_E_95": [
+          0.032166882174376465,
+          0.04723480869989243
+        ],
+        "median_E": 0.0,
+        "share_at_or_above_gate": 0.006585,
+        "share_at_or_above_gate_95": [
+          0.0,
+          0.015
+        ],
+        "p_shuffled_mean_at_least_observed": 0.952047952047952
+      }
+    },
+    "real": {
+      "n": 50,
+      "mean_E": 0.17175982389121786,
+      "median_E": 0.17786561264822134,
+      "max_E": 0.4375,
+      "n_at_or_above_gate": 3,
+      "share_at_or_above_gate": 0.06,
+      "n_E_zero": 2,
+      "n_items_with_banned_phrase": 2,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.027319210119078296,
+        "mean_E_95": [
+          0.018333518280575434,
+          0.03713738397704891
+        ],
+        "median_E": 0.0032178193536596257,
+        "share_at_or_above_gate": 0.0,
+        "share_at_or_above_gate_95": [
+          0.0,
+          0.0
+        ],
+        "p_shuffled_mean_at_least_observed": 0.000999000999000999
+      }
+    }
+  },
+  "sls_bench": {
+    "all_rows": {
+      "n": 90,
+      "mean_E": 0.3546304714484447,
+      "median_E": 0.35133239831697055,
+      "max_E": 0.6190476190476191,
+      "n_at_or_above_gate": 45,
+      "share_at_or_above_gate": 0.5,
+      "n_E_zero": 0,
+      "n_items_with_banned_phrase": 0,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.06653822514961442,
+        "mean_E_95": [
+          0.0570181011904832,
+          0.07593602501589478
+        ],
+        "median_E": 0.05709613670461277,
+        "share_at_or_above_gate": 0.0005666666666666666,
+        "share_at_or_above_gate_95": [
+          0.0,
+          0.011111111111111112
+        ],
+        "p_shuffled_mean_at_least_observed": 0.000999000999000999
+      }
+    },
+    "warn_and_above": {
+      "n": 90,
+      "mean_E": 0.2684675407801565,
+      "median_E": 0.2586618876941458,
+      "max_E": 0.5384615384615384,
+      "n_at_or_above_gate": 16,
+      "share_at_or_above_gate": 0.17777777777777778,
+      "n_E_zero": 0,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.04145899278782774,
+        "mean_E_95": [
+          0.03429830715673927,
+          0.049323709243054674
+        ],
+        "median_E": 0.03504100377845134,
+        "share_at_or_above_gate": 0.00023333333333333333,
+        "share_at_or_above_gate_95": [
+          0.0,
+          0.0
+        ],
+        "p_shuffled_mean_at_least_observed": 0.000999000999000999
+      }
+    },
+    "cause_content_words": {
+      "min": 13,
+      "median": 27.0,
+      "max": 40
+    },
+    "log_rows": {
+      "min": 21393,
+      "median": 56740.0,
+      "max": 95503,
+      "total": 5038418
+    },
+    "banned_phrase_items": {
+      "root cause": 0,
+      "caused by": 0,
+      "due to misconfig": 0,
+      "misconfiguration detected": 0,
+      "misconfiguration confirmed": 0,
+      "configuration error confirmed": 0,
+      "human error": 0,
+      "the cause of": 0
+    },
+    "banned_phrase_rows": {
+      "root cause": 0,
+      "caused by": 0,
+      "due to misconfig": 0,
+      "misconfiguration detected": 0,
+      "misconfiguration confirmed": 0,
+      "configuration error confirmed": 0,
+      "human error": 0,
+      "the cause of": 0
+    }
+  },
+  "cloudanobench": {
+    "cases_used": 1234,
+    "cases_left_out_no_description": 18,
+    "cause_content_words": {
+      "min": 1,
+      "median": 5.0,
+      "max": 7
+    },
+    "all": {
+      "n": 1234,
+      "mean_E": 0.197622906537007,
+      "median_E": 0.2,
+      "max_E": 0.8,
+      "n_at_or_above_gate": 311,
+      "share_at_or_above_gate": 0.2520259319286872,
+      "n_E_zero": 549,
+      "n_items_with_banned_phrase": 0,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.03501729181137609,
+        "mean_E_95": [
+          0.030500164004013276,
+          0.03992542641043451
+        ],
+        "median_E": 0.0,
+        "share_at_or_above_gate": 0.007929497568881685,
+        "share_at_or_above_gate_95": [
+          0.0032414910858995136,
+          0.012965964343598054
+        ],
+        "p_shuffled_mean_at_least_observed": 0.000999000999000999
+      }
+    },
+    "banned_phrase_items": {
+      "root cause": 0,
+      "caused by": 0,
+      "due to misconfig": 0,
+      "misconfiguration detected": 0,
+      "misconfiguration confirmed": 0,
+      "configuration error confirmed": 0,
+      "human error": 0,
+      "the cause of": 0
+    },
+    "anomaly": {
+      "n": 442,
+      "mean_E": 0.04830316742081448,
+      "median_E": 0.0,
+      "max_E": 0.6666666666666666,
+      "n_at_or_above_gate": 4,
+      "share_at_or_above_gate": 0.00904977375565611,
+      "n_E_zero": 365,
+      "n_items_with_banned_phrase": 0,
+      "scenarios": 16,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.04476826115061409,
+        "mean_E_95": [
+          0.03628999676793795,
+          0.05417649752208576
+        ],
+        "median_E": 0.0,
+        "share_at_or_above_gate": 0.015513574660633484,
+        "share_at_or_above_gate_95": [
+          0.006787330316742082,
+          0.027149321266968326
+        ],
+        "p_shuffled_mean_at_least_observed": 0.2127872127872128
+      }
+    },
+    "malicious": {
+      "n": 223,
+      "mean_E": 0.14915652359598547,
+      "median_E": 0.14285714285714285,
+      "max_E": 0.75,
+      "n_at_or_above_gate": 28,
+      "share_at_or_above_gate": 0.12556053811659193,
+      "n_E_zero": 101,
+      "n_items_with_banned_phrase": 0,
+      "scenarios": 12,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.037767766389066836,
+        "mean_E_95": [
+          0.027286728592782403,
+          0.049749626307922276
+        ],
+        "median_E": 0.0,
+        "share_at_or_above_gate": 0.008986547085201795,
+        "share_at_or_above_gate_95": [
+          0.0,
+          0.02242152466367713
+        ],
+        "p_shuffled_mean_at_least_observed": 0.000999000999000999
+      }
+    },
+    "normal": {
+      "n": 569,
+      "mean_E": 0.3326094233827098,
+      "median_E": 0.3333333333333333,
+      "max_E": 0.8,
+      "n_at_or_above_gate": 279,
+      "share_at_or_above_gate": 0.4903339191564148,
+      "n_E_zero": 83,
+      "n_items_with_banned_phrase": 0,
+      "scenarios": 16,
+      "shuffled": {
+        "shuffles": 1000,
+        "seed": 42,
+        "mean_E": 0.026364771110553187,
+        "mean_E_95": [
+          0.0208209892041175,
+          0.032627102686417275
+        ],
+        "median_E": 0.0,
+        "share_at_or_above_gate": 0.0016239015817223197,
+        "share_at_or_above_gate_95": [
+          0.0,
+          0.005272407732864675
+        ],
+        "p_shuffled_mean_at_least_observed": 0.000999000999000999
+      }
+    },
+    "per_scenario": [
+      {
+        "set": "anom",
+        "scenario": 1,
+        "cause": "CPU Hog Process - Resource exhaustion caused by CPU-intensive processes",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.05999999999999999,
+        "mean_E_shuffled": 0.0381930158730159
+      },
+      {
+        "set": "anom",
+        "scenario": 2,
+        "cause": "Memory Leak - Memory leakage issues",
+        "cause_content_words": 3,
+        "cases": 30,
+        "mean_E": 0.3333333333333334,
+        "mean_E_shuffled": 0.04574055555555559
+      },
+      {
+        "set": "anom",
+        "scenario": 3,
+        "cause": "Disk I/O Bottleneck - Disk I/O performance bottlenecks",
+        "cause_content_words": 4,
+        "cases": 30,
+        "mean_E": 0.11666666666666667,
+        "mean_E_shuffled": 0.06879198412698426
+      },
+      {
+        "set": "anom",
+        "scenario": 4,
+        "cause": "Noisy Neighbor - Noisy neighbor effects in shared environments",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.0,
+        "mean_E_shuffled": 0.0663376190476192
+      },
+      {
+        "set": "anom",
+        "scenario": 5,
+        "cause": "Handle/Thread Exhaustion - Handle or thread pool exhaustion",
+        "cause_content_words": 4,
+        "cases": 30,
+        "mean_E": 0.008333333333333333,
+        "mean_E_shuffled": 0.046325238095238155
+      },
+      {
+        "set": "anom",
+        "scenario": 6,
+        "cause": "High Network Latency / Packet Loss - High network latency and packet loss",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.09333333333333335,
+        "mean_E_shuffled": 0.04503031746031749
+      },
+      {
+        "set": "anom",
+        "scenario": 7,
+        "cause": "Bandwidth Saturation - Network bandwidth saturation",
+        "cause_content_words": 3,
+        "cases": 30,
+        "mean_E": 0.0,
+        "mean_E_shuffled": 0.03542230158730159
+      },
+      {
+        "set": "anom",
+        "scenario": 8,
+        "cause": "DNS Resolution Failure - DNS resolution failures",
+        "cause_content_words": 1,
+        "cases": 30,
+        "mean_E": 0.0,
+        "mean_E_shuffled": 0.04706198412698415
+      },
+      {
+        "set": "anom",
+        "scenario": 9,
+        "cause": "Firewall/Security Group Misconfiguration - Firewall or security group misconfigurations",
+        "cause_content_words": 5,
+        "cases": 27,
+        "mean_E": 0.0,
+        "mean_E_shuffled": 0.04641225749559087
+      },
+      {
+        "set": "anom",
+        "scenario": 10,
+        "cause": "Application Crash Loop - Application crash-restart loops",
+        "cause_content_words": 5,
+        "cases": 27,
+        "mean_E": 0.007407407407407408,
+        "mean_E_shuffled": 0.031988712522045853
+      },
+      {
+        "set": "anom",
+        "scenario": 11,
+        "cause": "Deadlock / Livelock - Deadlock and livelock situations",
+        "cause_content_words": 3,
+        "cases": 28,
+        "mean_E": 0.0,
+        "mean_E_shuffled": 0.05024166666666676
+      },
+      {
+        "set": "anom",
+        "scenario": 12,
+        "cause": "External Dependency Failure - External service dependency failures",
+        "cause_content_words": 2,
+        "cases": 28,
+        "mean_E": 0.017857142857142856,
+        "mean_E_shuffled": 0.027585459183673472
+      },
+      {
+        "set": "anom",
+        "scenario": 13,
+        "cause": "Application Misconfiguration - Application configuration errors",
+        "cause_content_words": 3,
+        "cases": 28,
+        "mean_E": 0.0,
+        "mean_E_shuffled": 0.032755187074829925
+      },
+      {
+        "set": "anom",
+        "scenario": 14,
+        "cause": "Garbage Collection (GC) Storm - Excessive garbage collection activity",
+        "cause_content_words": 5,
+        "cases": 28,
+        "mean_E": 0.0071428571428571435,
+        "mean_E_shuffled": 0.06260017006802736
+      },
+      {
+        "set": "anom",
+        "scenario": 15,
+        "cause": "Time Skew (Clock Drift) - System clock drift and time synchronization issues",
+        "cause_content_words": 5,
+        "cases": 18,
+        "mean_E": 0.03333333333333334,
+        "mean_E_shuffled": 0.03235886243386243
+      },
+      {
+        "set": "anom",
+        "scenario": 16,
+        "cause": "Kernel / Driver Bug - Kernel or device driver bugs",
+        "cause_content_words": 4,
+        "cases": 18,
+        "mean_E": 0.08333333333333333,
+        "mean_E_shuffled": 0.025115873015872998
+      },
+      {
+        "set": "mali",
+        "scenario": 1,
+        "cause": "Cryptomining Malware - Cryptocurrency mining malware activities",
+        "cause_content_words": 5,
+        "cases": 24,
+        "mean_E": 0.11666666666666668,
+        "mean_E_shuffled": 0.03957331349206352
+      },
+      {
+        "set": "mali",
+        "scenario": 2,
+        "cause": "DDoS Botnet Agent - DDoS botnet agent operations",
+        "cause_content_words": 4,
+        "cases": 24,
+        "mean_E": 0.125,
+        "mean_E_shuffled": 0.038732341269841306
+      },
+      {
+        "set": "mali",
+        "scenario": 3,
+        "cause": "Ransomware - Ransomware infection and encryption activities",
+        "cause_content_words": 4,
+        "cases": 24,
+        "mean_E": 0.13541666666666666,
+        "mean_E_shuffled": 0.0707126984126986
+      },
+      {
+        "set": "mali",
+        "scenario": 4,
+        "cause": "Data Exfiltration - Unauthorized data theft and transfer",
+        "cause_content_words": 5,
+        "cases": 24,
+        "mean_E": 0.08333333333333333,
+        "mean_E_shuffled": 0.032690376984126995
+      },
+      {
+        "set": "mali",
+        "scenario": 5,
+        "cause": "Spam Bot - Spam email distribution bot activities",
+        "cause_content_words": 4,
+        "cases": 24,
+        "mean_E": 0.3541666666666667,
+        "mean_E_shuffled": 0.02070565476190474
+      },
+      {
+        "set": "mali",
+        "scenario": 6,
+        "cause": "Rootkit / Backdoor - Rootkit installation and backdoor access",
+        "cause_content_words": 4,
+        "cases": 24,
+        "mean_E": 0.07291666666666667,
+        "mean_E_shuffled": 0.04279414682539686
+      },
+      {
+        "set": "mali",
+        "scenario": 7,
+        "cause": "Brute-force / Credential Stuffing Attack - Password brute-force and credential stuffing attacks",
+        "cause_content_words": 7,
+        "cases": 24,
+        "mean_E": 0.14285714285714285,
+        "mean_E_shuffled": 0.02040714285714284
+      },
+      {
+        "set": "mali",
+        "scenario": 8,
+        "cause": "Web Shell Beaconing & Command Execution - Web shell communication and remote command execution",
+        "cause_content_words": 6,
+        "cases": 7,
+        "mean_E": 0.19047619047619047,
+        "mean_E_shuffled": 0.0200925170068027
+      },
+      {
+        "set": "mali",
+        "scenario": 9,
+        "cause": "Password Cracking - Password cracking and hash breaking activities",
+        "cause_content_words": 5,
+        "cases": 17,
+        "mean_E": 0.23529411764705882,
+        "mean_E_shuffled": 0.02532450980392155
+      },
+      {
+        "set": "mali",
+        "scenario": 10,
+        "cause": "Log Deletion / Tampering - System log deletion and tampering",
+        "cause_content_words": 2,
+        "cases": 9,
+        "mean_E": 0.0,
+        "mean_E_shuffled": 0.04937539682539688
+      },
+      {
+        "set": "mali",
+        "scenario": 11,
+        "cause": "Reverse Shell - Reverse shell establishment and communication",
+        "cause_content_words": 4,
+        "cases": 13,
+        "mean_E": 0.23076923076923078,
+        "mean_E_shuffled": 0.03562875457875461
+      },
+      {
+        "set": "mali",
+        "scenario": 12,
+        "cause": "Application-Layer DDoS Attack - Application-layer DDoS attacks",
+        "cause_content_words": 5,
+        "cases": 9,
+        "mean_E": 0.022222222222222223,
+        "mean_E_shuffled": 0.06319100529100542
+      },
+      {
+        "set": "norm",
+        "scenario": 1,
+        "cause": "Nightly Full Backup - Scheduled full system backup operations",
+        "cause_content_words": 5,
+        "cases": 45,
+        "mean_E": 0.577777777777778,
+        "mean_E_shuffled": 0.04023624338624339
+      },
+      {
+        "set": "norm",
+        "scenario": 2,
+        "cause": "Log Rotation & Compression - Automated log file rotation and compression",
+        "cause_content_words": 4,
+        "cases": 45,
+        "mean_E": 0.22777777777777777,
+        "mean_E_shuffled": 0.02663920634920634
+      },
+      {
+        "set": "norm",
+        "scenario": 3,
+        "cause": "Periodic Data Aggregation - Regular data aggregation and summarization tasks",
+        "cause_content_words": 6,
+        "cases": 45,
+        "mean_E": 0.10740740740740742,
+        "mean_E_shuffled": 0.028880370370370365
+      },
+      {
+        "set": "norm",
+        "scenario": 4,
+        "cause": "Filesystem Cleanup - Routine filesystem maintenance and cleanup",
+        "cause_content_words": 4,
+        "cases": 45,
+        "mean_E": 0.38333333333333336,
+        "mean_E_shuffled": 0.021114761904761893
+      },
+      {
+        "set": "norm",
+        "scenario": 5,
+        "cause": "SSL Certificate Renewal - Automated SSL/TLS certificate renewal processes",
+        "cause_content_words": 4,
+        "cases": 45,
+        "mean_E": 0.48333333333333334,
+        "mean_E_shuffled": 0.02377333333333332
+      },
+      {
+        "set": "norm",
+        "scenario": 6,
+        "cause": "Blue-Green Deployment - Blue-green application deployment procedures",
+        "cause_content_words": 5,
+        "cases": 24,
+        "mean_E": 0.6,
+        "mean_E_shuffled": 0.015212499999999995
+      },
+      {
+        "set": "norm",
+        "scenario": 7,
+        "cause": "Live Streaming Event Start - Live streaming service initialization",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.2266666666666667,
+        "mean_E_shuffled": 0.015880238095238083
+      },
+      {
+        "set": "norm",
+        "scenario": 8,
+        "cause": "Search Engine Aggressive Crawl - Intensive web crawling operations",
+        "cause_content_words": 7,
+        "cases": 30,
+        "mean_E": 0.009523809523809523,
+        "mean_E_shuffled": 0.012531984126984119
+      },
+      {
+        "set": "norm",
+        "scenario": 9,
+        "cause": "End-of-Month Financial Closing - Month-end financial processing workflows",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.12000000000000001,
+        "mean_E_shuffled": 0.024200555555555555
+      },
+      {
+        "set": "norm",
+        "scenario": 10,
+        "cause": "On-Demand Full Report Generation - Large-scale report generation tasks",
+        "cause_content_words": 7,
+        "cases": 30,
+        "mean_E": 0.42380952380952386,
+        "mean_E_shuffled": 0.04650746031746036
+      },
+      {
+        "set": "norm",
+        "scenario": 11,
+        "cause": "ETL Pipeline Execution - Extract, Transform, Load data pipeline operations",
+        "cause_content_words": 7,
+        "cases": 30,
+        "mean_E": 0.5857142857142857,
+        "mean_E_shuffled": 0.03218142857142859
+      },
+      {
+        "set": "norm",
+        "scenario": 12,
+        "cause": "On-Demand Video Transcoding - Video transcoding and processing tasks",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.3933333333333334,
+        "mean_E_shuffled": 0.028539285714285715
+      },
+      {
+        "set": "norm",
+        "scenario": 13,
+        "cause": "Database Compaction/Vacuum - Database maintenance and optimization",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.24666666666666673,
+        "mean_E_shuffled": 0.02426595238095237
+      },
+      {
+        "set": "norm",
+        "scenario": 14,
+        "cause": "Cache Eviction Storm - Cache invalidation and eviction processes",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.19333333333333338,
+        "mean_E_shuffled": 0.01590507936507935
+      },
+      {
+        "set": "norm",
+        "scenario": 15,
+        "cause": "Connection Pool Scaling - Dynamic connection pool scaling operations",
+        "cause_content_words": 5,
+        "cases": 30,
+        "mean_E": 0.39333333333333337,
+        "mean_E_shuffled": 0.023055476190476185
+      },
+      {
+        "set": "norm",
+        "scenario": 16,
+        "cause": "File Integrity Monitoring Scan - System-wide file integrity verification",
+        "cause_content_words": 6,
+        "cases": 50,
+        "mean_E": 0.3399999999999999,
+        "mean_E_shuffled": 0.03230909523809524
+      }
+    ]
+  }
+}

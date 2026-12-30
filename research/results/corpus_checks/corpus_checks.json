@@ -1,0 +1,880 @@
+{
+  "records": 250,
+  "repeated_outages": 38,
+  "records_of_repeated_outages": 81,
+  "groups": [
+    [
+      "incident_006",
+      "incident_065"
+    ],
+    [
+      "incident_007",
+      "incident_139"
+    ],
+    [
+      "incident_008",
+      "incident_173"
+    ],
+    [
+      "incident_009",
+      "incident_060"
+    ],
+    [
+      "incident_010",
+      "incident_073"
+    ],
+    [
+      "incident_013",
+      "incident_117",
+      "incident_193"
+    ],
+    [
+      "incident_014",
+      "incident_099"
+    ],
+    [
+      "incident_015",
+      "incident_070"
+    ],
+    [
+      "incident_017",
+      "incident_164"
+    ],
+    [
+      "incident_018",
+      "incident_163"
+    ],
+    [
+      "incident_019",
+      "incident_168"
+    ],
+    [
+      "incident_020",
+      "incident_122"
+    ],
+    [
+      "incident_021",
+      "incident_096"
+    ],
+    [
+      "incident_022",
+      "incident_102"
+    ],
+    [
+      "incident_023",
+      "incident_111",
+      "incident_192"
+    ],
+    [
+      "incident_024",
+      "incident_113"
+    ],
+    [
+      "incident_026",
+      "incident_128"
+    ],
+    [
+      "incident_027",
+      "incident_084"
+    ],
+    [
+      "incident_028",
+      "incident_088"
+    ],
+    [
+      "incident_029",
+      "incident_063"
+    ],
+    [
+      "incident_031",
+      "incident_155"
+    ],
+    [
+      "incident_032",
+      "incident_161",
+      "incident_191"
+    ],
+    [
+      "incident_033",
+      "incident_170",
+      "incident_194"
+    ],
+    [
+      "incident_034",
+      "incident_167"
+    ],
+    [
+      "incident_035",
+      "incident_176"
+    ],
+    [
+      "incident_036",
+      "incident_079"
+    ],
+    [
+      "incident_037",
+      "incident_184"
+    ],
+    [
+      "incident_038",
+      "incident_189"
+    ],
+    [
+      "incident_044",
+      "incident_086"
+    ],
+    [
+      "incident_045",
+      "incident_090"
+    ],
+    [
+      "incident_046",
+      "incident_150"
+    ],
+    [
+      "incident_047",
+      "incident_154"
+    ],
+    [
+      "incident_050",
+      "incident_083"
+    ],
+    [
+      "incident_055",
+      "incident_160",
+      "incident_221"
+    ],
+    [
+      "incident_056",
+      "incident_177"
+    ],
+    [
+      "incident_057",
+      "incident_178"
+    ],
+    [
+      "incident_058",
+      "incident_127"
+    ],
+    [
+      "incident_059",
+      "incident_074"
+    ]
+  ],
+  "distinct_outages": 207,
+  "distinct_synthetic_outages": 158,
+  "public_list": {
+    "linked": 185,
+    "cause_quoted": 130,
+    "ids_with_quoted_cause": [
+      "incident_018",
+      "incident_020",
+      "incident_053",
+      "incident_057",
+      "incident_060",
+      "incident_061",
+      "incident_062",
+      "incident_063",
+      "incident_064",
+      "incident_065",
+      "incident_067",
+      "incident_068",
+      "incident_069",
+      "incident_070",
+      "incident_071",
+      "incident_073",
+      "incident_074",
+      "incident_075",
+      "incident_076",
+      "incident_077",
+      "incident_078",
+      "incident_079",
+      "incident_080",
+      "incident_081",
+      "incident_082",
+      "incident_083",
+      "incident_084",
+      "incident_085",
+      "incident_086",
+      "incident_087",
+      "incident_088",
+      "incident_090",
+      "incident_091",
+      "incident_092",
+      "incident_093",
+      "incident_094",
+      "incident_095",
+      "incident_096",
+      "incident_097",
+      "incident_098",
+      "incident_099",
+      "incident_100",
+      "incident_101",
+      "incident_102",
+      "incident_103",
+      "incident_104",
+      "incident_105",
+      "incident_106",
+      "incident_107",
+      "incident_108",
+      "incident_109",
+      "incident_110",
+      "incident_111",
+      "incident_112",
+      "incident_113",
+      "incident_114",
+      "incident_115",
+      "incident_116",
+      "incident_117",
+      "incident_118",
+      "incident_119",
+      "incident_120",
+      "incident_121",
+      "incident_122",
+      "incident_123",
+      "incident_124",
+      "incident_125",
+      "incident_126",
+      "incident_127",
+      "incident_128",
+      "incident_129",
+      "incident_130",
+      "incident_131",
+      "incident_133",
+      "incident_134",
+      "incident_135",
+      "incident_136",
+      "incident_138",
+      "incident_139",
+      "incident_140",
+      "incident_141",
+      "incident_142",
+      "incident_143",
+      "incident_144",
+      "incident_145",
+      "incident_146",
+      "incident_147",
+      "incident_148",
+      "incident_149",
+      "incident_150",
+      "incident_151",
+      "incident_152",
+      "incident_153",
+      "incident_154",
+      "incident_155",
+      "incident_156",
+      "incident_157",
+      "incident_158",
+      "incident_159",
+      "incident_160",
+      "incident_161",
+      "incident_162",
+      "incident_163",
+      "incident_164",
+      "incident_165",
+      "incident_166",
+      "incident_167",
+      "incident_168",
+      "incident_169",
+      "incident_170",
+      "incident_171",
+      "incident_173",
+      "incident_174",
+      "incident_175",
+      "incident_176",
+      "incident_177",
+      "incident_178",
+      "incident_179",
+      "incident_180",
+      "incident_181",
+      "incident_182",
+      "incident_183",
+      "incident_184",
+      "incident_185",
+      "incident_186",
+      "incident_187",
+      "incident_188",
+      "incident_189",
+      "incident_190",
+      "incident_192"
+    ]
+  },
+  "cause_names_no_cause": 23,
+  "cause_stops_inside_a_sentence": 18,
+  "sets": {
+    "all": {
+      "n": 200,
+      "claude": {
+        "leaky": {
+          "mean": 0.5186,
+          "gated_mean": 0.1401,
+          "ratio": 3.701642,
+          "ratio_ci95": [
+            3.36343,
+            4.087056
+          ],
+          "difference": 0.3785,
+          "difference_ci95": [
+            0.345299,
+            0.412401
+          ]
+        },
+        "same_generator": {
+          "mean": 0.28745,
+          "gated_mean": 0.1401,
+          "ratio": 2.051749,
+          "ratio_ci95": [
+            1.856943,
+            2.271329
+          ],
+          "difference": 0.14735,
+          "difference_ci95": [
+            0.123,
+            0.1728
+          ]
+        }
+      },
+      "llama": {
+        "leaky": {
+          "mean": 0.6299,
+          "gated_mean": 0.1585,
+          "ratio": 3.974132,
+          "ratio_ci95": [
+            3.444342,
+            4.662582
+          ],
+          "difference": 0.4714,
+          "difference_ci95": [
+            0.432248,
+            0.511001
+          ]
+        },
+        "same_generator": {
+          "mean": 0.3795,
+          "gated_mean": 0.1585,
+          "ratio": 2.394322,
+          "ratio_ci95": [
+            2.084468,
+            2.785447
+          ],
+          "difference": 0.221,
+          "difference_ci95": [
+            0.185,
+            0.2575
+          ]
+        }
+      },
+      "qwen": {
+        "leaky": {
+          "mean": 0.7102,
+          "gated_mean": 0.2845,
+          "ratio": 2.496309,
+          "ratio_ci95": [
+            2.263468,
+            2.777893
+          ],
+          "difference": 0.4257,
+          "difference_ci95": [
+            0.3879,
+            0.463401
+          ]
+        },
+        "same_generator": {
+          "mean": 0.507,
+          "gated_mean": 0.2845,
+          "ratio": 1.782074,
+          "ratio_ci95": [
+            1.623422,
+            1.962696
+          ],
+          "difference": 0.2225,
+          "difference_ci95": [
+            0.1885,
+            0.25625
+          ]
+        }
+      }
+    },
+    "one_record_per_outage": {
+      "n": 158,
+      "claude": {
+        "leaky": {
+          "mean": 0.519114,
+          "gated_mean": 0.136835,
+          "ratio": 3.79371,
+          "ratio_ci95": [
+            3.397113,
+            4.239964
+          ],
+          "difference": 0.382278,
+          "difference_ci95": [
+            0.344555,
+            0.419495
+          ]
+        },
+        "same_generator": {
+          "mean": 0.288734,
+          "gated_mean": 0.136835,
+          "ratio": 2.110083,
+          "ratio_ci95": [
+            1.885022,
+            2.362869
+          ],
+          "difference": 0.151899,
+          "difference_ci95": [
+            0.124367,
+            0.180445
+          ]
+        }
+      },
+      "llama": {
+        "leaky": {
+          "mean": 0.636582,
+          "gated_mean": 0.153797,
+          "ratio": 4.139095,
+          "ratio_ci95": [
+            3.49749,
+            4.979158
+          ],
+          "difference": 0.482785,
+          "difference_ci95": [
+            0.437848,
+            0.526582
+          ]
+        },
+        "same_generator": {
+          "mean": 0.390506,
+          "gated_mean": 0.153797,
+          "ratio": 2.539095,
+          "ratio_ci95": [
+            2.165374,
+            3.016246
+          ],
+          "difference": 0.236709,
+          "difference_ci95": [
+            0.196203,
+            0.278481
+          ]
+        }
+      },
+      "qwen": {
+        "leaky": {
+          "mean": 0.713228,
+          "gated_mean": 0.281329,
+          "ratio": 2.535208,
+          "ratio_ci95": [
+            2.265277,
+            2.859467
+          ],
+          "difference": 0.431899,
+          "difference_ci95": [
+            0.388538,
+            0.474367
+          ]
+        },
+        "same_generator": {
+          "mean": 0.514557,
+          "gated_mean": 0.281329,
+          "ratio": 1.829021,
+          "ratio_ci95": [
+            1.646999,
+            2.045955
+          ],
+          "difference": 0.233228,
+          "difference_ci95": [
+            0.195253,
+            0.272152
+          ]
+        }
+      }
+    },
+    "cause_names_a_cause": {
+      "n": 177,
+      "claude": {
+        "leaky": {
+          "mean": 0.549548,
+          "gated_mean": 0.136554,
+          "ratio": 4.02441,
+          "ratio_ci95": [
+            3.64026,
+            4.44764
+          ],
+          "difference": 0.412994,
+          "difference_ci95": [
+            0.378417,
+            0.446949
+          ]
+        },
+        "same_generator": {
+          "mean": 0.297401,
+          "gated_mean": 0.136554,
+          "ratio": 2.177906,
+          "ratio_ci95": [
+            1.955709,
+            2.424698
+          ],
+          "difference": 0.160847,
+          "difference_ci95": [
+            0.134517,
+            0.188531
+          ]
+        }
+      },
+      "llama": {
+        "leaky": {
+          "mean": 0.666554,
+          "gated_mean": 0.153107,
+          "ratio": 4.353506,
+          "ratio_ci95": [
+            3.740967,
+            5.144809
+          ],
+          "difference": 0.513446,
+          "difference_ci95": [
+            0.473894,
+            0.551583
+          ]
+        },
+        "same_generator": {
+          "mean": 0.39209,
+          "gated_mean": 0.153107,
+          "ratio": 2.560886,
+          "ratio_ci95": [
+            2.204323,
+            3.004116
+          ],
+          "difference": 0.238983,
+          "difference_ci95": [
+            0.200565,
+            0.27798
+          ]
+        }
+      },
+      "qwen": {
+        "leaky": {
+          "mean": 0.731582,
+          "gated_mean": 0.274859,
+          "ratio": 2.661665,
+          "ratio_ci95": [
+            2.401493,
+            2.967351
+          ],
+          "difference": 0.456723,
+          "difference_ci95": [
+            0.418023,
+            0.494804
+          ]
+        },
+        "same_generator": {
+          "mean": 0.509322,
+          "gated_mean": 0.274859,
+          "ratio": 1.853032,
+          "ratio_ci95": [
+            1.680788,
+            2.054983
+          ],
+          "difference": 0.234463,
+          "difference_ci95": [
+            0.198588,
+            0.269774
+          ]
+        }
+      }
+    },
+    "no_known_flaw": {
+      "n": 125,
+      "claude": {
+        "leaky": {
+          "mean": 0.56136,
+          "gated_mean": 0.13296,
+          "ratio": 4.222022,
+          "ratio_ci95": [
+            3.739344,
+            4.787109
+          ],
+          "difference": 0.4284,
+          "difference_ci95": [
+            0.38736,
+            0.46952
+          ]
+        },
+        "same_generator": {
+          "mean": 0.30016,
+          "gated_mean": 0.13296,
+          "ratio": 2.257521,
+          "ratio_ci95": [
+            1.987487,
+            2.564032
+          ],
+          "difference": 0.1672,
+          "difference_ci95": [
+            0.13528,
+            0.2
+          ]
+        }
+      },
+      "llama": {
+        "leaky": {
+          "mean": 0.67104,
+          "gated_mean": 0.1456,
+          "ratio": 4.608791,
+          "ratio_ci95": [
+            3.830271,
+            5.718889
+          ],
+          "difference": 0.52544,
+          "difference_ci95": [
+            0.4784,
+            0.5712
+          ]
+        },
+        "same_generator": {
+          "mean": 0.3976,
+          "gated_mean": 0.1456,
+          "ratio": 2.730769,
+          "ratio_ci95": [
+            2.278302,
+            3.341944
+          ],
+          "difference": 0.252,
+          "difference_ci95": [
+            0.2056,
+            0.2992
+          ]
+        }
+      },
+      "qwen": {
+        "leaky": {
+          "mean": 0.73752,
+          "gated_mean": 0.2672,
+          "ratio": 2.76018,
+          "ratio_ci95": [
+            2.430497,
+            3.179472
+          ],
+          "difference": 0.47032,
+          "difference_ci95": [
+            0.4228,
+            0.5176
+          ]
+        },
+        "same_generator": {
+          "mean": 0.5152,
+          "gated_mean": 0.2672,
+          "ratio": 1.928144,
+          "ratio_ci95": [
+            1.709547,
+            2.2
+          ],
+          "difference": 0.248,
+          "difference_ci95": [
+            0.2056,
+            0.2908
+          ]
+        }
+      }
+    },
+    "without_completed_pairs": {
+      "n": 196,
+      "claude": {
+        "leaky": {
+          "mean": 0.521276,
+          "gated_mean": 0.139133,
+          "ratio": 3.746608,
+          "ratio_ci95": [
+            3.405396,
+            4.119974
+          ],
+          "difference": 0.382143,
+          "difference_ci95": [
+            0.348314,
+            0.415818
+          ]
+        },
+        "same_generator": {
+          "mean": 0.286684,
+          "gated_mean": 0.139133,
+          "ratio": 2.060506,
+          "ratio_ci95": [
+            1.86075,
+            2.289084
+          ],
+          "difference": 0.147551,
+          "difference_ci95": [
+            0.122857,
+            0.173624
+          ]
+        }
+      },
+      "llama": {
+        "leaky": {
+          "mean": 0.63102,
+          "gated_mean": 0.156122,
+          "ratio": 4.04183,
+          "ratio_ci95": [
+            3.49529,
+            4.729232
+          ],
+          "difference": 0.474898,
+          "difference_ci95": [
+            0.435714,
+            0.514439
+          ]
+        },
+        "same_generator": {
+          "mean": 0.378061,
+          "gated_mean": 0.156122,
+          "ratio": 2.421569,
+          "ratio_ci95": [
+            2.094286,
+            2.824845
+          ],
+          "difference": 0.221939,
+          "difference_ci95": [
+            0.185204,
+            0.259694
+          ]
+        }
+      },
+      "qwen": {
+        "leaky": {
+          "mean": 0.711939,
+          "gated_mean": 0.283163,
+          "ratio": 2.514234,
+          "ratio_ci95": [
+            2.274876,
+            2.797801
+          ],
+          "difference": 0.428776,
+          "difference_ci95": [
+            0.390764,
+            0.466327
+          ]
+        },
+        "same_generator": {
+          "mean": 0.505357,
+          "gated_mean": 0.283163,
+          "ratio": 1.784685,
+          "ratio_ci95": [
+            1.625987,
+            1.97361
+          ],
+          "difference": 0.222194,
+          "difference_ci95": [
+            0.188776,
+            0.257653
+          ]
+        }
+      }
+    },
+    "first_prompt_only": {
+      "n": 186,
+      "claude": {
+        "leaky": {
+          "mean": 0.524839,
+          "gated_mean": 0.137742,
+          "ratio": 3.810304,
+          "ratio_ci95": [
+            3.441837,
+            4.224513
+          ],
+          "difference": 0.387097,
+          "difference_ci95": [
+            0.350374,
+            0.422852
+          ]
+        },
+        "same_generator": {
+          "mean": 0.285161,
+          "gated_mean": 0.137742,
+          "ratio": 2.070258,
+          "ratio_ci95": [
+            1.863373,
+            2.29317
+          ],
+          "difference": 0.147419,
+          "difference_ci95": [
+            0.122634,
+            0.173281
+          ]
+        }
+      },
+      "llama": {
+        "leaky": {
+          "mean": 0.632151,
+          "gated_mean": 0.151613,
+          "ratio": 4.169504,
+          "ratio_ci95": [
+            3.570284,
+            4.912124
+          ],
+          "difference": 0.480538,
+          "difference_ci95": [
+            0.43871,
+            0.521237
+          ]
+        },
+        "same_generator": {
+          "mean": 0.375269,
+          "gated_mean": 0.151613,
+          "ratio": 2.475177,
+          "ratio_ci95": [
+            2.127724,
+            2.900794
+          ],
+          "difference": 0.223656,
+          "difference_ci95": [
+            0.186022,
+            0.261828
+          ]
+        }
+      },
+      "qwen": {
+        "leaky": {
+          "mean": 0.711505,
+          "gated_mean": 0.27957,
+          "ratio": 2.545,
+          "ratio_ci95": [
+            2.289518,
+            2.849527
+          ],
+          "difference": 0.431935,
+          "difference_ci95": [
+            0.391397,
+            0.471774
+          ]
+        },
+        "same_generator": {
+          "mean": 0.503763,
+          "gated_mean": 0.27957,
+          "ratio": 1.801923,
+          "ratio_ci95": [
+            1.634331,
+            1.998886
+          ],
+          "difference": 0.224194,
+          "difference_ci95": [
+            0.189241,
+            0.259677
+          ]
+        }
+      }
+    }
+  },
+  "benchmark_mean_where_the_cause_names_a_cause": {
+    "n": 227,
+    "claude": 0.153128,
+    "llama": 0.185463,
+    "qwen": 0.304405
+  },
+  "queries_answered_by_the_same_outage": [
+    "incident_035",
+    "incident_037",
+    "incident_070",
+    "incident_096",
+    "incident_099",
+    "incident_122",
+    "incident_160",
+    "incident_178"
+  ]
+}

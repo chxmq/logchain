@@ -1,0 +1,44 @@
+{
+  "n_incidents": 200,
+  "judge": "claude-haiku-5-5",
+  "seed": 42,
+  "logchain_reference": {
+    "n": 200,
+    "leaky_mean": 0.5186,
+    "gated_mean": 0.1401,
+    "inflation_ratio": 3.702
+  },
+  "systems": {
+    "severity": {
+      "leaky_mean": 0.1562,
+      "gated_mean": 0.0249,
+      "inflation_ratio": 6.288,
+      "inflation_ratio_ci95": [
+        5.026,
+        8.031
+      ],
+      "n": 200
+    },
+    "content": {
+      "leaky_mean": 0.237,
+      "gated_mean": 0.0728,
+      "inflation_ratio": 3.253,
+      "inflation_ratio_ci95": [
+        2.862,
+        3.696
+      ],
+      "n": 200
+    },
+    "random": {
+      "leaky_mean": 0.108,
+      "gated_mean": 0.0192,
+      "inflation_ratio": 5.64,
+      "inflation_ratio_ci95": [
+        4.227,
+        7.609
+      ],
+      "n": 200
+    }
+  },
+  "completed": true
+}

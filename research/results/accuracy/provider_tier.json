@@ -1,0 +1,74 @@
+{
+  "top5": [
+    "gitlab",
+    "wikimedia",
+    "google",
+    "amazon",
+    "heroku"
+  ],
+  "tests": {
+    "synthetic/claude": {
+      "n_top5": 36,
+      "n_tail": 164,
+      "mean_top5": 0.1319,
+      "mean_tail": 0.1446,
+      "mannwhitney_p": 0.493
+    },
+    "synthetic/llama": {
+      "n_top5": 36,
+      "n_tail": 164,
+      "mean_top5": 0.1556,
+      "mean_tail": 0.161,
+      "mannwhitney_p": 0.667
+    },
+    "synthetic/qwen": {
+      "n_top5": 36,
+      "n_tail": 164,
+      "mean_top5": 0.2972,
+      "mean_tail": 0.2872,
+      "mannwhitney_p": 0.689
+    },
+    "real/claude": {
+      "n_top5": 33,
+      "n_tail": 17,
+      "mean_top5": 0.2212,
+      "mean_tail": 0.1729,
+      "mannwhitney_p": 0.162
+    },
+    "real/llama": {
+      "n_top5": 33,
+      "n_tail": 17,
+      "mean_top5": 0.3182,
+      "mean_tail": 0.2471,
+      "mannwhitney_p": 0.274
+    },
+    "real/qwen": {
+      "n_top5": 33,
+      "n_tail": 17,
+      "mean_top5": 0.4197,
+      "mean_tail": 0.3618,
+      "mannwhitney_p": 0.336
+    },
+    "pooled/claude": {
+      "n_top5": 69,
+      "n_tail": 181,
+      "mean_top5": 0.1746,
+      "mean_tail": 0.1473,
+      "mannwhitney_p": 0.187
+    },
+    "pooled/llama": {
+      "n_top5": 69,
+      "n_tail": 181,
+      "mean_top5": 0.2333,
+      "mean_tail": 0.1691,
+      "mannwhitney_p": 0.0138
+    },
+    "pooled/qwen": {
+      "n_top5": 69,
+      "n_tail": 181,
+      "mean_top5": 0.3558,
+      "mean_tail": 0.2942,
+      "mannwhitney_p": 0.0434
+    }
+  }
+}

@@ -1,0 +1,17 @@
+2022-12-16T00:00:00Z INFO gitlab-ci-runner.1234: Failed to connect to GitLab CI/CD API: Connection timed out (timeout=10s) trace_id=req-abc0
+2022-12-16T00:00:01Z WARN circleci-build-status: Failed to fetch build status: HTTP/1.1 503 Service Unavailable (retry=2) trace_id=req-abc0
+2022-12-16T00:00:02Z ERROR gitlab-ci-runner.1234: Failed to execute pipeline: HTTP/1.1 500 Internal Server Error (trace_id=req-abc0)
+2022-12-16T00:00:03Z CRITICAL circleci-build-status: Build status failed after 3 retries: HTTP/1.1 500 Internal Server Error (trace_id=req-abc0)
+2022-12-16T00:00:05Z INFO gitlab-ci-runner.1234: Queue depth increased by 1: 10/10 trace_id=req-abc0
+2022-12-16T00:00:10Z WARN circleci-build-status: Build log failed to download: HTTP/1.1 500 Internal Server Error (trace_id=req-abc0)
+2022-12-16T00:00:12Z INFO gitlab-ci-runner.1234: Pipeline execution timed out: 120s trace_id=req-abc0
+2022-12-16T00:00:15Z ERROR gitlab-ci-runner.1234: Failed to retrieve pipeline details: HTTP/1.1 500 Internal Server Error (trace_id=req-abc0)
+2022-12-16T00:00:20Z CRITICAL circleci-build-status: Build status failed after 4 retries: HTTP/1.1 500 Internal Server Error (trace_id=req-abc0)
+2022-12-16T00:00:25Z INFO gitlab-ci-runner.1234: Connection reset by peer: 10.1.2.3:8080 trace_id=req-abc0
+2022-12-16T00:00:30Z WARN circleci-build-status: Failed to fetch build artifacts: HTTP/1.1 500 Internal Server Error (trace_id=req-abc0)
+2022-12-16T00:00:35Z ERROR gitlab-ci-runner.1234: Failed to execute pipeline: HTTP/1.1 500 Internal Server Error (trace_id=req-abc1)
+2022-12-16T00:00:40Z CRITICAL circleci-build-status: Build status failed after 5 retries: HTTP/1.1 500 Internal Server Error (trace_id=req-abc1)
+2022-12-16T00:00:45Z INFO gitlab-ci-runner.1234: Pipeline execution timed out: 150s trace_id=req-abc1
+2022-12-16T00:00:50Z WARN circleci-build-status: Failed to fetch build history: HTTP/1.1 500 Internal Server Error (trace_id=req-abc1)
+2022-12-16T00:00:55Z ERROR gitlab-ci-runner.1234: Failed to retrieve pipeline details: HTTP/1.1 500 Internal Server Error (trace_id=req-abc1)
+2022-12-16T00:01:00Z CRITICAL circleci-build-status: Build status failed after 6 retries: HTTP/1.1 500 Internal Server Error (trace_id=req-abc1)

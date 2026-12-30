@@ -1,0 +1,34 @@
+{
+  "about": "Known flaws of the 250 records, found by reading them in December 2026, after the final scoring. No record was changed or removed because of them. tools/corpus_checks.py finds the repeated outages and repeats the main result without the flawed records.",
+  "same_source_different_events": [["incident_016", "incident_110"], ["incident_242", "incident_243"]],
+  "same_outage_different_source": [["incident_013", "incident_193"], ["incident_029", "incident_063"], ["incident_033", "incident_194"], ["incident_046", "incident_150"]],
+  "cause_names_no_cause": [
+    "incident_083", "incident_086", "incident_094", "incident_096", "incident_103", "incident_107", "incident_108", "incident_112",
+    "incident_118", "incident_120", "incident_123", "incident_133", "incident_134", "incident_146", "incident_150", "incident_161",
+    "incident_163", "incident_167", "incident_175", "incident_178", "incident_182", "incident_185", "incident_186"
+  ],
+  "cause_stops_inside_a_sentence": [
+    "incident_062", "incident_064", "incident_075", "incident_080", "incident_105", "incident_115", "incident_120", "incident_121",
+    "incident_125", "incident_144", "incident_149", "incident_152", "incident_154", "incident_157", "incident_175", "incident_179",
+    "incident_189", "incident_190"
+  ],
+  "not_a_software_outage": ["incident_106", "incident_148", "incident_152", "incident_179", "incident_182"],
+  "organization_wrong": {"incident_049": "metadata.json says Microsoft; the source is a Google Cloud status page"},
+  "impossible_dates": {
+    "incident_006": "logs_leaky.txt has 12 lines dated 2022-02-29",
+    "incident_115": "logs.txt has 8 lines dated 2018-02-29"
+  },
+  "leaky_logs": {
+    "written_with_the_first_500_characters": [
+      "incident_001", "incident_051", "incident_096", "incident_102", "incident_117", "incident_118", "incident_145", "incident_150",
+      "incident_152", "incident_157", "incident_236", "incident_237", "incident_238", "incident_239"
+    ],
+    "written_to_complete_the_pairs": ["incident_236", "incident_237", "incident_238", "incident_239"]
+  },
+  "real_excerpts": {
+    "incident_002": "a colon was added after 'Icinga reports' in the last line",
+    "incident_003": "the third line carries the time of the chat line above it (18:47:40); the source has 18:48:52",
+    "incident_012": "a false 'AM' after the time and the wiki's link markup were removed, and 12 timeline lines were left out, among them three on the planned work that comes close to stating the cause",
+    "incident_221": "the source is a Reddit post that scripts cannot read, so its six lines were not compared"
+  }
+}

@@ -1,0 +1,17 @@
+1997-07-04T00:00:00Z INFO [systemd] service-1: failed to acquire resource, retrying in 2 seconds trace_id=req-1b9c
+1997-07-04T00:00:02Z INFO [systemd] service-1: failed to acquire resource, retrying in 4 seconds trace_id=req-1b9c
+1997-07-04T00:00:04Z INFO [systemd] service-1: failed to acquire resource, retrying in 8 seconds trace_id=req-1b9c
+1997-07-04T00:00:05Z ERROR [systemd] service-1: resource acquisition timed out, error code 121 status= failed trace_id=req-1b9c
+1997-07-04T00:00:06Z INFO [systemd] service-1: request pending, queue depth 10 trace_id=req-1b9c
+1997-07-04T00:00:08Z INFO [systemd] service-1: request timeout, HTTP status code 504 trace_id=req-1b9c
+1997-07-04T00:00:10Z INFO [systemd] service-1: retrying resource acquisition in 16 seconds trace_id=req-1b9c
+1997-07-04T00:00:15Z ERROR [systemd] service-1: resource acquisition failed, error code 121 status= failed trace_id=req-1b9c
+1997-07-04T00:00:20Z WARN [systemd] service-1: service not responding, latency 500ms trace_id=req-1b9c
+1997-07-04T00:00:25Z INFO [systemd] service-1: retrying resource acquisition in 32 seconds trace_id=req-1b9c
+1997-07-04T00:00:30Z CRITICAL [systemd] service-1: critical error, alert fired trace_id=req-1b9c
+1997-07-04T00:00:35Z INFO [systemd] service-1: request still pending, queue depth 15 trace_id=req-1b9c
+1997-07-04T00:00:40Z INFO [systemd] service-1: resource acquisition failed, error code 121 status= failed trace_id=req-1b9c
+1997-07-04T00:00:45Z ERROR [systemd] service-1: resource release failed, HTTP status code 503 trace_id=req-1b9c
+1997-07-04T00:00:50Z INFO [systemd] service-1: request timeout, latency 1000ms trace_id=req-1b9c
+1997-07-04T00:00:55Z INFO [systemd] service-1: service not responding, HTTP status code 500 trace_id=req-1b9c
+1997-07-04T00:01:00Z CRITICAL [systemd] service-1: critical error, alert fired trace_id=req-1b9c

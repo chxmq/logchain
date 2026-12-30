@@ -1,0 +1,17 @@
+2024-01-15T00:00:05Z [ERROR] db-service: Error connecting to database (trace_id=req-a585) 503 Service Unavailable
+2024-01-15T00:00:10Z [WARN] load-balancer: Backend instance 1234 is idle (trace_id=req-a585) 503 Service Unavailable
+2024-01-15T00:00:15Z [INFO] monitoring-service: Backend instance 1234 is in warning state (trace_id=req-a585) 503 Service Unavailable
+2024-01-15T00:00:20Z [ERROR] application-service: Request timed out for req-12345 (trace_id=req-a585) 504 Gateway Timeout
+2024-01-15T00:00:25Z [CRITICAL] monitoring-service: Backend instance 1234 is down (trace_id=req-a585) 503 Service Unavailable
+2024-01-15T00:00:30Z [INFO] service-discovery: Service discovery failed for instance 1234 (trace_id=req-a585) 503 Service Unavailable
+2024-01-15T00:00:35Z [ERROR] application-service: Error handling request req-12345 (trace_id=req-a586) 500 Internal Server Error
+2024-01-15T00:00:40Z [WARN] load-balancer: Backend instance 1234 is still in error state (trace_id=req-a586) 503 Service Unavailable
+2024-01-15T00:00:45Z [INFO] monitoring-service: Backend instance 1234 is in recovery state (trace_id=req-a586) 503 Service Unavailable
+2024-01-15T00:01:00Z [CRITICAL] alert-service: Alert fired for backend instance 1234 (trace_id=req-a586) 503 Service Unavailable
+2024-01-15T00:01:05Z [ERROR] application-service: Request timed out for req-12346 (trace_id=req-a586) 504 Gateway Timeout
+2024-01-15T00:01:10Z [INFO] service-discovery: Service discovery failed for instance 1234 again (trace_id=req-a586) 503 Service Unavailable
+2024-01-15T00:01:15Z [CRITICAL] monitoring-service: Backend instance 1234 is still down (trace_id=req-a586) 503 Service Unavailable
+2024-01-15T00:01:20Z [ERROR] application-service: Error handling request req-12347 (trace_id=req-a587) 500 Internal Server Error
+2024-01-15T00:01:25Z [WARN] load-balancer: Backend instance 1234 is still in error state (trace_id=req-a587) 503 Service Unavailable
+2024-01-15T00:01:30Z [INFO] monitoring-service: Backend instance 1234 is in recovery state (trace_id=req-a587) 503 Service Unavailable
+2024-01-15T00:01:35Z [CRITICAL] alert-service: Alert fired for backend instance 1234 again (trace_id=req-a587) 503 Service Unavailable

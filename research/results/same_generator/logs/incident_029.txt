@@ -1,0 +1,20 @@
+2012-08-01T09:30:00Z [INFO] order-execution-service: Starting trade execution for order_id=12345 trace_id=req-40a2a9
+2012-08-01T09:30:04Z [WARN] order-execution-service: Unexpected large order volume detected, potential error in trade logic trace_id=req-40a2a9
+2012-08-01T09:30:07Z [ERROR] market-data-service: Failed to update market data for symbol=XYZ, timeout error trace_id=req-40a2a9
+2012-08-01T09:30:09Z [CRITICAL] order-execution-service: Order execution failed with error_code=500 for order_id=12345, retrying trace_id=req-40a2a9
+2012-08-01T09:30:14Z [INFO] trade-monitoring-service: Detected anomalous trading activity, initiating review trace_id=req-697894
+2012-08-01T09:30:19Z [ERROR] order-execution-service: Order execution failed again with error_code=500 for order_id=67890, retrying trace_id=req-adb261
+2012-08-01T09:30:21Z [WARN] market-data-service: High latency in market data updates, current_latency=3000ms trace_id=req-0ca02d
+2012-08-01T09:30:24Z [CRITICAL] trade-monitoring-service: Anomalous trading activity continues, shutting down non-essential services trace_id=req-697894
+2012-08-01T09:30:29Z [ERROR] order-execution-service: Order execution failed repeatedly with error_code=500 for order_id=12345 trace_id=req-40a2a9
+2012-08-01T09:30:31Z [ERROR] order-execution-service: Order execution failed repeatedly with error_code=500 for order_id=67890 trace_id=req-adb261
+2012-08-01T09:30:34Z [WARN] market-data-service: Market data update failed with HTTP status_code=503, service unavailable trace_id=req-0ca02d
+2012-08-01T09:30:39Z [CRITICAL] health-check-service: Health check failed for order-execution-service, marking as unhealthy trace_id=req-931ddb
+2012-08-01T09:30:44Z [ERROR] order-execution-service: Order execution failed repeatedly with error_code=500 for order_id=11223 trace_id=req-45e501
+2012-08-01T09:30:49Z [ERROR] order-execution-service: Order execution failed repeatedly with error_code=500 for order_id=44556 trace_id=req-45e501
+2012-08-01T09:30:54Z [WARN] trade-monitoring-service: Anomalous trading activity exceeds threshold, initiating emergency shutdown trace_id=req-697894
+2012-08-01T09:30:59Z [CRITICAL] order-execution-service: Emergency shutdown initiated, halting all trade executions trace_id=req-0eefdb
+2012-08-01T09:31:04Z [CRITICAL] health-check-service: Health check failed for trade-monitoring-service, marking as unhealthy trace_id=req-931ddb
+2012-08-01T09:31:09Z [ERROR] order-execution-service: Order execution failed with error_code=500 for order_id=77889 trace_id=req-c76d32
+2012-08-01T09:31:14Z [ERROR] order-execution-service: Order execution failed with error_code=500 for order_id=22334 trace_id=req-c76d32
+2012-08-01T09:31:19Z [CRITICAL] trade-monitoring-service: Emergency shutdown successful, system in safe mode trace_id=req-697894

@@ -1,0 +1,22 @@
+2023-10-10T12:00:00Z [INFO] payment-gateway: Starting transaction for user_id=12345 trace_id=req-25e686
+2023-10-10T12:00:05Z [WARN] payment-processor: Failed to connect to database, retrying... trace_id=req-25e686
+2023-10-10T12:00:10Z [ERROR] payment-processor: Database connection timeout after 5 retries trace_id=req-25e686
+2023-10-10T12:00:15Z [CRITICAL] payment-gateway: Transaction failed with error code 503 trace_id=req-25e686
+2023-10-10T12:00:20Z [INFO] payment-gateway: Starting transaction for user_id=67890 trace_id=req-52cae4
+2023-10-10T12:00:25Z [WARN] payment-processor: Failed to connect to database, retrying... trace_id=req-52cae4
+2023-10-10T12:00:30Z [ERROR] payment-processor: Database connection timeout after 5 retries trace_id=req-52cae4
+2023-10-10T12:00:35Z [CRITICAL] payment-gateway: Transaction failed with error code 503 trace_id=req-52cae4
+2023-10-10T12:00:40Z [INFO] payment-orchestrator: Health-check failed for payment-processor, marking as unhealthy trace_id=req-a4de32
+2023-10-10T12:00:45Z [INFO] payment-gateway: Starting transaction for user_id=13579 trace_id=req-2a7a09
+2023-10-10T12:00:50Z [ERROR] payment-orchestrator: No healthy instances of payment-processor available trace_id=req-2a7a09
+2023-10-10T12:00:55Z [CRITICAL] payment-gateway: Transaction failed with error code 500 trace_id=req-2a7a09
+2023-10-10T12:01:00Z [INFO] payment-orchestrator: Health-check failed for payment-processor, marking as unhealthy trace_id=req-a4de32
+2023-10-10T12:01:05Z [WARN] payment-processor: Failed to connect to database, retrying... trace_id=req-5d865a
+2023-10-10T12:01:10Z [ERROR] payment-processor: Database connection timeout after 5 retries trace_id=req-5d865a
+2023-10-10T12:01:15Z [CRITICAL] payment-gateway: Transaction failed with error code 503 trace_id=req-5d865a
+2023-10-10T12:01:20Z [INFO] payment-orchestrator: Health-check failed for payment-processor, marking as unhealthy trace_id=req-a4de32
+2023-10-10T12:01:25Z [ERROR] payment-orchestrator: No healthy instances of payment-processor available trace_id=req-535ed5
+2023-10-10T12:01:30Z [CRITICAL] payment-gateway: Transaction failed with error code 500 trace_id=req-535ed5
+2023-10-10T12:01:35Z [INFO] payment-orchestrator: Health-check failed for payment-processor, marking as unhealthy trace_id=req-a4de32
+2023-10-10T12:01:40Z [ERROR] payment-processor: Failed to process transaction, idempotency key conflict detected trace_id=req-537968
+2023-10-10T12:01:45Z [CRITICAL] payment-gateway: Transaction failed with error code 409 trace_id=req-537968

@@ -1,0 +1,17 @@
+2023-08-23T15:30:00Z [WARN] db-service: Increased query latency detected, average response time is 1200ms trace_id=req-a1cab8
+2023-08-23T15:30:30Z [WARN] db-service: Query timeout, retrying... trace_id=req-a08504
+2023-08-23T15:31:00Z [ERROR] db-service: Query failed after 3 retries, error code: 1205 trace_id=req-a1cab8
+2023-08-23T15:31:10Z [ERROR] db-service: Query failed after 3 retries, error code: 1205 trace_id=req-a08504
+2023-08-23T15:31:30Z [CRITICAL] db-service: Database connection pool exhausted, no available connections trace_id=req-bec116
+2023-08-23T15:31:45Z [ERROR] app-service: Database connection error, retrying... trace_id=req-bec116
+2023-08-23T15:32:00Z [CRITICAL] app-service: Database connection error, retrying... trace_id=req-360587
+2023-08-23T15:32:15Z [ERROR] app-service: Database connection error, retrying... trace_id=req-bec116
+2023-08-23T15:32:30Z [ERROR] app-service: Database connection error, retrying... trace_id=req-360587
+2023-08-23T15:33:00Z [CRITICAL] app-service: Failed to connect to database after 5 retries, giving up trace_id=req-bec116
+2023-08-23T15:33:15Z [CRITICAL] app-service: Failed to connect to database after 5 retries, giving up trace_id=req-360587
+2023-08-23T15:33:30Z [ERROR] web-service: Backend service error, HTTP status code: 503 trace_id=req-165698
+2023-08-23T15:34:00Z [ERROR] web-service: Backend service error, HTTP status code: 503 trace_id=req-66c0df
+2023-08-23T15:34:30Z [CRITICAL] web-service: High number of 503 errors, triggering health-check failure trace_id=req-165698
+2023-08-23T15:35:00Z [CRITICAL] web-service: High number of 503 errors, triggering health-check failure trace_id=req-66c0df
+2023-08-23T15:35:30Z [ERROR] monitoring-service: Alert fired: Database connection pool exhausted trace_id=req-facaff
+2023-08-23T15:36:00Z [ERROR] monitoring-service: Alert fired: High number of 503 errors in web-service trace_id=req-67ce21

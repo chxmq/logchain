@@ -1,0 +1,2 @@
+{"id": "incident_207", "error": "batch 1 (line 1): LLM parse failed (ReadTimeout: ); batch 2 (line 17): LLM parse failed (ReadTimeout: ); batch 3 (line 33): LLM parse failed (ReadTimeout: )", "elapsed_s": 1806.7, "date": "2026-11-29T06:17:12"}
+{"id": "incident_225", "error": "batch 1 (line 1): LLM parse failed (ReadTimeout: ); batch 3 (line 36): LLM parse failed (ReadTimeout: )", "elapsed_s": 1873.1, "date": "2026-11-29T07:01:26"}

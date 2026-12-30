@@ -1,0 +1,21 @@
+2023-10-05T14:00:00Z [WARN] api-gateway: Request timeout for /channels/12345/messages trace_id=req-6d4df2
+2023-10-05T14:00:01Z [ERROR] message-service: Failed to fetch user 67890 details: HTTP 503 Service Unavailable trace_id=req-6d4df2
+2023-10-05T14:00:02Z [CRITICAL] api-gateway: Exceeded retry limit for /channels/12345/messages, last error: HTTP 503 trace_id=req-6d4df2
+2023-10-05T14:00:03Z [INFO] load-balancer: High request queue depth detected (98%) on node lb-node-01 trace_id=req-69db9c
+2023-10-05T14:00:04Z [ERROR] database-proxy: Connection pool exhausted, failed to acquire connection for query "SELECT * FROM messages WHERE channel_id = 12345" trace_id=req-7d3593
+2023-10-05T14:00:05Z [WARN] message-service: Latency spike detected (9.8s) in processing request for /channels/12345/messages trace_id=req-6d4df2
+2023-10-05T14:00:06Z [ERROR] api-gateway: Request timeout for /users/67890/profile trace_id=req-09e2ae
+2023-10-05T14:00:07Z [CRITICAL] message-service: Failed to fetch user 67890 details: HTTP 503 Service Unavailable trace_id=req-09e2ae
+2023-10-05T14:00:08Z [INFO] health-checker: Health check failed for service message-service, response time exceeded threshold trace_id=req-901a8e
+2023-10-05T14:00:09Z [ERROR] database-proxy: Connection timeout while connecting to database instance db-01 trace_id=req-7d3593
+2023-10-05T14:00:10Z [WARN] load-balancer: Node lb-node-02 marked as unhealthy due to multiple failed health checks trace_id=req-69db9c
+2023-10-05T14:00:11Z [CRITICAL] api-gateway: Exceeded retry limit for /users/67890/profile, last error: HTTP 503 trace_id=req-09e2ae
+2023-10-05T14:00:12Z [ERROR] message-service: Failed to send notification to user 67890: Connection refused trace_id=req-77184f
+2023-10-05T14:00:13Z [CRITICAL] health-checker: Service message-service marked as critical, all instances reporting failures trace_id=req-901a8e
+2023-10-05T14:00:14Z [ERROR] api-gateway: Request timeout for /channels/12345/messages trace_id=req-a706ca
+2023-10-05T14:00:15Z [CRITICAL] message-service: Failed to fetch user 67890 details: HTTP 503 Service Unavailable trace_id=req-a706ca
+2023-10-05T14:00:16Z [ERROR] load-balancer: No healthy nodes available for request /channels/12345/messages trace_id=req-69db9c
+2023-10-05T14:00:17Z [CRITICAL] api-gateway: Exceeded retry limit for /channels/12345/messages, last error: No healthy nodes available trace_id=req-a706ca
+2023-10-05T14:00:18Z [ERROR] database-proxy: Failed to execute query "SELECT * FROM messages WHERE channel_id = 12345": Connection reset by peer trace_id=req-7d3593
+2023-10-05T14:00:19Z [INFO] health-checker: Health check failed for service database-proxy, connection attempt timed out trace_id=req-901a8e
+2023-10-05T14:00:20Z [CRITICAL] message-service: Failed to send notification to user 67890: Connection refused trace_id=req-77184f

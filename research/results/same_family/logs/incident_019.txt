@@ -1,0 +1,27 @@
+Here are 15-25 log lines showing observable symptoms of the incident:
+
+1. 2021-01-04T15:00:05Z [INFO] ec2-api: Request to retrieve instance metadata failed trace_id=req-8eba
+2. 2021-01-04T15:00:06Z [WARN] s3-api: 503 Service Unavailable while retrieving object metadata trace_id=req-8eba
+3. 2021-01-04T15:00:07Z [ERROR] elb-api: 504 Gateway Timeout while forwarding request trace_id=req-8eba
+4. 2021-01-04T15:00:10Z [INFO] ec2-api: Request to start EC2 instance failed trace_id=req-8eba
+5. 2021-01-04T15:00:11Z [CRITICAL] rds-api: 502 Bad Gateway while connecting to database trace_id=req-8eba
+6. 2021-01-04T15:00:12Z [WARN] load-balancer: 503 Service Unavailable while processing incoming request trace_id=req-8eba
+7. 2021-01-04T15:00:13Z [ERROR] application-server: 504 Gateway Timeout while serving request trace_id=req-8eba
+8. 2021-01-04T15:00:15Z [INFO] application-server: Request to retrieve user data failed trace_id=req-8eba
+9. 2021-01-04T15:00:16Z [CRITICAL] authentication-service: 502 Bad Gateway while authenticating user trace_id=req-8eba
+10. 2021-01-04T15:00:17Z [INFO] authentication-service: Request to verify user credentials failed trace_id=req-8eba
+11. 2021-01-04T15:00:18Z [ERROR] application-server: 504 Gateway Timeout while serving request trace_id=req-8cba
+12. 2021-01-04T15:00:20Z [INFO] load-balancer: Request to distribute incoming request failed trace_id=req-8cba
+13. 2021-01-04T15:00:21Z [CRITICAL] elb-api: 502 Bad Gateway while forwarding request trace_id=req-8cba
+14. 2021-01-04T15:00:22Z [INFO] ec2-api: Request to start EC2 instance failed trace_id=req-8cba
+15. 2021-01-04T15:00:23Z [ERROR] rds-api: 504 Gateway Timeout while connecting to database trace_id=req-8cba
+16. 2021-01-04T15:00:25Z [WARN] s3-api: 503 Service Unavailable while retrieving object metadata trace_id=req-8cba
+17. 2021-01-04T15:00:26Z [INFO] elb-api: Request to forward incoming request failed trace_id=req-8cba
+18. 2021-01-04T15:00:27Z [CRITICAL] load-balancer: 502 Bad Gateway while processing incoming request trace_id=req-8cba
+19. 2021-01-04T15:00:30Z [ERROR] application-server: 504 Gateway Timeout while serving request trace_id=req-8cba
+20. 2021-01-04T15:00:31Z [INFO] authentication-service: Request to verify user credentials failed trace_id=req-8cba
+21. 2021-01-04T15:00:32Z [CRITICAL] authentication-service: 502 Bad Gateway while authenticating user trace_id=req-8cba
+22. 2021-01-04T15:00:33Z [INFO] ec2-api: Request to start EC2 instance failed trace_id=req-8dab
+23. 2021-01-04T15:00:34Z [ERROR] rds-api: 504 Gateway Timeout while connecting to database trace_id=req-8dab
+24. 2021-01-04T15:00:35Z [WARN] s3-api: 503 Service Unavailable while retrieving object metadata trace_id=req-8dab
+25. 2021-01-04T15:00:36Z [INFO] load-balancer: Request to distribute incoming request failed trace_id=req-8dab

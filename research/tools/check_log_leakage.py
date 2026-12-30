@@ -52,6 +52,9 @@ BANNED_PHRASES = (
 HIGH_THRESHOLD = 0.70
 MEDIUM_THRESHOLD = 0.40
 
+# The benchmark is 250 incidents; fewer means one went missing.
+EXPECTED_INCIDENTS = 250
+
 
 def content_words(text: str) -> set:
     """Lower-cased words of 4+ letters, minus stopwords."""
@@ -123,24 +126,37 @@ def validate_candidate(
     return (not reasons, reasons)
 
 
-def audit() -> list:
-    rows = []
+def audit() -> tuple:
+    """Return (rows, missing): one row per readable incident, and a line for
+    each incident folder that lacks one of its two files."""
+    rows, missing = [], []
     for folder in sorted(INCIDENT_DIR.glob("incident_*")):
         gt_file = folder / "ground_truth.json"
         logs_file = folder / "logs.txt"
-        if not gt_file.exists() or not logs_file.exists():
+        absent = [f.name for f in (gt_file, logs_file) if not f.exists()]
+        if absent:
+            missing.append(f"{folder.name}: missing {', '.join(absent)}")
             continue
         gt = json.loads(gt_file.read_text())
         logs = logs_file.read_text()
-        ratio = leakage_ratio(gt.get("root_cause", ""), logs)
+        root_cause = gt.get("root_cause", "")
+        ratio = leakage_ratio(root_cause, logs)
+        real = bool(gt.get("logs_available", False))
+        # Synthetic logs must still pass the exact gate regenerate_symptom_logs.py
+        # accepted them through.  Real logs are ground truth: they only need content.
+        if real:
+            failures = [] if logs.strip() else ["logs.txt is empty"]
+        else:
+            failures = validate_candidate(root_cause, logs, require_correlation=True)[1]
         rows.append({
             "id": folder.name,
-            "logs_available": bool(gt.get("logs_available", False)),
+            "logs_available": real,
             "leakage_ratio": round(ratio, 3),
             "tier": tier(ratio),
             "banned_phrases": banned_phrase_hits(logs),
+            "gate_failures": failures,
         })
-    return rows
+    return rows, missing
 
 
 def main():
@@ -148,7 +164,7 @@ def main():
     parser.add_argument("--json", type=Path, help="Write full report to this JSON file")
     args = parser.parse_args()
 
-    rows = audit()
+    rows, missing = audit()
     if not rows:
         print(f"No incidents found under {INCIDENT_DIR}")
         sys.exit(1)
@@ -175,11 +191,18 @@ def main():
         args.json.write_text(json.dumps(rows, indent=2))
         print(f"Report written to {args.json}")
 
-    # Non-zero exit when SYNTHETIC logs are high-leakage, so this can run as
-    # a CI gate after regeneration.  Real logs are exempt: they are ground
-    # truth and must never be rewritten to satisfy the metric.
-    synthetic_high = [r for r in rows if r["tier"] == "high" and not r["logs_available"]]
-    sys.exit(0 if not synthetic_high else 2)
+    # Non-zero exit on any violation, so this can run as a CI gate.  Real
+    # logs are exempt from the content rules: they are ground truth and must
+    # never be rewritten to satisfy the metric.
+    problems = list(missing)
+    if len(rows) + len(missing) != EXPECTED_INCIDENTS:
+        problems.append(f"found {len(rows) + len(missing)} incident folders, expected {EXPECTED_INCIDENTS}")
+    problems += [f"{r['id']}: {'; '.join(r['gate_failures'])}" for r in rows if r["gate_failures"]]
+    if problems:
+        print(f"\nGATE FAILED ({len(problems)} problem(s)):")
+        for problem in problems:
+            print(f"  {problem}")
+    sys.exit(2 if problems else 0)
 
 
 if __name__ == "__main__":

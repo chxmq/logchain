@@ -1,0 +1,18 @@
+2023-10-10T12:00:00Z [INFO] ldap-service: User authentication request received username=john.doe trace_id=req-2c2d48
+2023-10-10T12:00:01Z [WARN] ldap-service: User john.doe failed to authenticate on attempt 1 trace_id=req-2c2d48
+2023-10-10T12:00:02Z [ERROR] ldap-service: User john.doe failed to authenticate on attempt 2 trace_id=req-2c2d48
+2023-10-10T12:00:03Z [CRITICAL] ldap-service: User john.doe authentication failed after 3 attempts, account locked trace_id=req-2c2d48
+2023-10-10T12:00:05Z [INFO] web-application: User login failed due to account lockout for user=john.doe trace_id=req-7c89f6
+2023-10-10T12:00:10Z [WARN] web-application: Detected unusual login attempt from IP 192.168.1.100 trace_id=req-257dee
+2023-10-10T12:00:15Z [ERROR] web-application: Failed to fetch user details for user=jane.doe due to timeout trace_id=req-024c75
+2023-10-10T12:00:20Z [WARN] database-service: Slow query detected: SELECT * FROM users WHERE username = 'jane.doe' (execution time: 15s) trace_id=req-024c75
+2023-10-10T12:00:25Z [CRITICAL] database-service: Connection pool exhausted, max connections reached trace_id=req-a1e1a2
+2023-10-10T12:00:30Z [ERROR] web-application: Failed to connect to database-service, retrying... (attempt 1) trace_id=req-a1e1a2
+2023-10-10T12:00:35Z [ERROR] web-application: Failed to connect to database-service, retrying... (attempt 2) trace_id=req-a1e1a2
+2023-10-10T12:00:40Z [CRITICAL] web-application: Connection to database-service failed after 3 attempts trace_id=req-a1e1a2
+2023-10-10T12:00:45Z [INFO] monitoring-service: Alert fired: High database latency detected trace_id=req-83d509
+2023-10-10T12:00:50Z [WARN] ldap-service: Multiple failed authentication attempts detected from IP 192.168.1.100 trace_id=req-544c62
+2023-10-10T12:00:55Z [ERROR] web-application: Failed to process request due to unavailable database-service trace_id=req-dddaf5
+2023-10-10T12:01:00Z [CRITICAL] web-application: Service unavailable, returning HTTP 503 trace_id=req-dddaf5
+2023-10-10T12:01:05Z [INFO] monitoring-service: Alert fired: Service unavailable detected trace_id=req-258483
+2023-10-10T12:01:10Z [WARN] web-application: Detected anomalous traffic spike from IP 192.168.1.100 trace_id=req-686881

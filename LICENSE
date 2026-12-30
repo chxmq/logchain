@@ -23,9 +23,15 @@ SOFTWARE.
 
 ---
 
-NOTE ON DATA: This MIT license covers the source code in this repository
-(app/, research/experiments/, research/tools/). The incident benchmark under
-research/data/real_incidents/ is licensed separately — see
-research/data/real_incidents/LICENSE (CC BY-SA 4.0, with per-incident
-provenance). Third-party datasets referenced by the experiments (RCAEval,
-LogHub) retain their upstream licenses and are not redistributed here.
+NOTE ON DATA: This MIT license covers all source code in this repository. The
+incident benchmark under research/data/real_incidents/ is licensed separately —
+see research/data/real_incidents/LICENSE (CC BY-SA 4.0, with per-incident
+provenance). The stored outputs under research/results/, the rating sheets under
+research/experiments/human_evaluation/ and the figures under docs/ hold or show
+its logs and texts and carry the same license. Third-party datasets used by the
+experiments (RCAEval, LogHub, SLS-Bench, CloudAnoBench) keep their upstream
+licenses and are not redistributed here, with two exceptions:
+research/results/parser/parse_pairs_*.jsonl hold raw lines of LogHub (notice:
+research/results/parser/LICENSE-loghub.txt), and
+research/results/outside_datasets/outside_datasets.json holds 44 scenario
+descriptions of CloudAnoBench (CC BY 4.0).

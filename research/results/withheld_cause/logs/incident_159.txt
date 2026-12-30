@@ -1,0 +1,20 @@
+2016-08-11T19:34:23Z [ERROR] frontend: HTTP request failed with 503 Service Unavailable trace_id=req-d869f2
+2016-08-11T19:34:24Z [WARNING] load-balancer: High queue depth detected: 500 requests pending trace_id=req-8db478
+2016-08-11T19:34:30Z [ERROR] api-gateway: Timeout on upstream service, status_code=504 trace_id=req-d869f2
+2016-08-11T19:34:35Z [CRITICAL] database: Connection pool exhausted, max connections reached trace_id=req-7b6861
+2016-08-11T19:34:36Z [ERROR] frontend: HTTP request failed with 503 Service Unavailable trace_id=req-cdc6c0
+2016-08-11T19:34:37Z [WARNING] load-balancer: High queue depth detected: 600 requests pending trace_id=req-8db478
+2016-08-11T19:34:45Z [ERROR] api-gateway: Timeout on upstream service, status_code=504 trace_id=req-cdc6c0
+2016-08-11T19:34:50Z [CRITICAL] database: Connection pool exhausted, max connections reached trace_id=req-7b6861
+2016-08-11T19:34:55Z [ERROR] frontend: HTTP request failed with 503 Service Unavailable trace_id=req-30749d
+2016-08-11T19:34:57Z [WARNING] load-balancer: High queue depth detected: 700 requests pending trace_id=req-8db478
+2016-08-11T19:35:00Z [ERROR] api-gateway: Timeout on upstream service, status_code=504 trace_id=req-30749d
+2016-08-11T19:35:05Z [CRITICAL] database: Connection pool exhausted, max connections reached trace_id=req-7b6861
+2016-08-11T19:40:00Z [ERROR] frontend: HTTP request failed with 503 Service Unavailable trace_id=req-d01376
+2016-08-11T19:40:02Z [WARNING] load-balancer: High queue depth detected: 500 requests pending trace_id=req-6b9559
+2016-08-11T19:40:10Z [ERROR] api-gateway: Timeout on upstream service, status_code=504 trace_id=req-d01376
+2016-08-11T19:40:15Z [CRITICAL] database: Connection pool exhausted, max connections reached trace_id=req-13bd05
+2016-08-11T19:45:00Z [INFO] health-checker: Detected 503 status code from api-gateway trace_id=req-26f94b
+2016-08-11T19:45:05Z [WARNING] frontend: Latency spike detected: request took 15 seconds to complete trace_id=req-c718c2
+2016-08-11T19:45:10Z [ERROR] api-gateway: Timeout on upstream service, status_code=504 trace_id=req-c718c2
+2016-08-11T19:45:15Z [CRITICAL] database: Connection pool exhausted, max connections reached trace_id=req-f6081d

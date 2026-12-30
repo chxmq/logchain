@@ -1,0 +1,17 @@
+2014-05-08T00:00:00Z [INFO] backup-service: Starting backup process for database-01 trace_id=req-bcaf32
+2014-05-08T00:00:05Z [WARN] backup-service: Increased latency detected in database-01 queries trace_id=req-bcaf32
+2014-05-08T00:00:10Z [ERROR] backup-service: Failed to fetch backup for database-01, retrying... trace_id=req-bcaf32
+2014-05-08T00:00:20Z [ERROR] backup-service: Second attempt to fetch backup for database-01 failed, retrying... trace_id=req-bcaf32
+2014-05-08T00:00:35Z [CRITICAL] backup-service: Unable to complete backup for database-01 after multiple retries trace_id=req-bcaf32
+2014-05-08T00:00:40Z [INFO] database-monitor: Detected unusual access patterns from IP 192.168.1.10 trace_id=req-f9cd6f
+2014-05-08T00:00:45Z [WARN] database-monitor: Elevated query volume from IP 192.168.1.10, potential security threat trace_id=req-f9cd6f
+2014-05-08T00:01:00Z [ERROR] api-gateway: Unauthorized access attempt detected from IP 192.168.1.10 trace_id=req-8d87a4
+2014-05-08T00:01:05Z [CRITICAL] api-gateway: Multiple unauthorized access attempts from IP 192.168.1.10, blocking IP trace_id=req-8d87a4
+2014-05-08T00:01:10Z [INFO] auth-service: Authentication failure for user 'unknown', invalid credentials trace_id=req-dd9496
+2014-05-08T00:01:15Z [ERROR] auth-service: Repeated authentication failures, suspending account 'unknown' temporarily trace_id=req-dd9496
+2014-05-08T00:01:20Z [WARN] backup-service: Database-01 backup queue depth increasing, current size: 50 trace_id=req-bcaf32
+2014-05-08T00:01:25Z [ERROR] backup-service: Third attempt to fetch backup for database-01 failed, retrying... trace_id=req-bcaf32
+2014-05-08T00:01:35Z [CRITICAL] backup-service: Unable to complete backup for database-01 after multiple retries, halting process trace_id=req-bcaf32
+2014-05-08T00:01:40Z [INFO] security-alerts: Alert triggered: Multiple unauthorized access attempts detected trace_id=req-7d4375
+2014-05-08T00:01:45Z [ERROR] security-alerts: Failed to notify security team, retrying... trace_id=req-7d4375
+2014-05-08T00:01:55Z [CRITICAL] security-alerts: Unable to notify security team, manual intervention required trace_id=req-7d4375

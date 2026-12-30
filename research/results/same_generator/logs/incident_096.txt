@@ -1,0 +1,19 @@
+2022-12-16T23:45:00Z [INFO] auth-service: User session established session_id=usr-1234 trace_id=req-03d46a  
+2022-12-16T23:45:15Z [WARN] sso-gateway: Excessive login attempts detected user=usr-1234 trace_id=req-03d46a  
+2022-12-16T23:45:30Z [ERROR] sso-gateway: Failed to validate second-factor authentication user=usr-1234 trace_id=req-03d46a  
+2022-12-16T23:46:00Z [INFO] api-gateway: Unauthorized access attempt detected ip=192.168.1.100 trace_id=req-52dcf0  
+2022-12-16T23:46:15Z [ERROR] api-gateway: High latency in request processing duration=5000ms trace_id=req-52dcf0  
+2022-12-16T23:47:00Z [CRITICAL] job-executor: Timeout while fetching user credentials user=usr-1234 trace_id=req-03d46a  
+2022-12-16T23:48:00Z [WARN] job-executor: Queue depth exceeded threshold current=200 max=150 trace_id=req-828d49  
+2022-12-16T23:48:30Z [ERROR] job-executor: Failed to authenticate user session_id=usr-1234 trace_id=req-828d49  
+2022-12-16T23:49:00Z [INFO] auth-service: Session marked as suspicious session_id=usr-1234 trace_id=req-828d49  
+2022-12-16T23:50:00Z [CRITICAL] sso-gateway: Invalid session detected session_id=usr-1234 trace_id=req-03d46a  
+2022-12-16T23:51:00Z [ERROR] api-gateway: HTTP 503 Service Unavailable status_code=503 trace_id=req-52dcf0  
+2022-12-16T23:52:00Z [WARN] event-logger: Failed to log event type=login_attempt trace_id=req-52dcf0  
+2022-12-16T23:53:00Z [CRITICAL] job-executor: Authentication failure rate exceeded threshold failures=10 threshold=5 trace_id=req-03d46a  
+2022-12-16T23:54:00Z [ERROR] auth-service: Failed to send security alert user=usr-1234 trace_id=req-828d49  
+2022-12-16T23:55:00Z [INFO] sso-gateway: User session terminated session_id=usr-1234 trace_id=req-03d46a  
+2022-12-16T23:56:00Z [WARN] job-executor: Job queue overflow detected current=300 max=200 trace_id=req-828d49  
+2022-12-16T23:57:00Z [CRITICAL] api-gateway: Network anomaly detected source_ip=192.168.1.100 trace_id=req-52dcf0  
+2022-12-16T23:58:00Z [ERROR] event-logger: Log submission failed error=timeout trace_id=req-52dcf0  
+2022-12-16T23:59:00Z [INFO] auth-service: Session activity monitored session_id=usr-1234 trace_id=req-828d49

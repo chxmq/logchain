@@ -1,0 +1,20 @@
+2023-10-15T12:00:00Z [INFO] db-connector: User connection request received user_id=12345 trace_id=req-b9adcd
+2023-10-15T12:00:01Z [WARN] db-connector: Connection pool is at 80% capacity trace_id=req-b9adcd
+2023-10-15T12:00:05Z [ERROR] db-connector: Connection timeout for user_id=12345 trace_id=req-b9adcd
+2023-10-15T12:00:06Z [INFO] db-connector: User connection request received user_id=67890 trace_id=req-d59903
+2023-10-15T12:00:07Z [WARN] db-connector: Connection pool is at 85% capacity trace_id=req-d59903
+2023-10-15T12:00:10Z [ERROR] db-connector: Connection timeout for user_id=67890 trace_id=req-d59903
+2023-10-15T12:00:15Z [CRITICAL] db-connector: Connection pool exhausted, unable to handle new requests trace_id=req-46ddad
+2023-10-15T12:00:16Z [ERROR] db-connector: Connection failure for user_id=24680 trace_id=req-46ddad
+2023-10-15T12:00:20Z [INFO] db-connector: User connection request received user_id=13579 trace_id=req-64143f
+2023-10-15T12:00:21Z [WARN] db-connector: Connection pool is at 90% capacity trace_id=req-64143f
+2023-10-15T12:00:25Z [ERROR] db-connector: Connection timeout for user_id=13579 trace_id=req-64143f
+2023-10-15T12:00:30Z [CRITICAL] db-connector: Connection pool overflow, connections are being rejected trace_id=req-784b28
+2023-10-15T12:00:31Z [ERROR] db-connector: Connection failure for user_id=86420 trace_id=req-784b28
+2023-10-15T12:00:35Z [INFO] db-connector: User connection request received user_id=97531 trace_id=req-b556f3
+2023-10-15T12:00:36Z [WARN] db-connector: Connection pool is at 95% capacity trace_id=req-b556f3
+2023-10-15T12:00:40Z [ERROR] db-connector: Connection timeout for user_id=97531 trace_id=req-b556f3
+2023-10-15T12:00:45Z [CRITICAL] db-connector: Database connection failed, retrying... trace_id=req-b9adcd
+2023-10-15T12:00:50Z [CRITICAL] db-connector: Database connection failed, retrying... trace_id=req-d59903
+2023-10-15T12:00:55Z [CRITICAL] db-connector: Database connection failed, retrying... trace_id=req-46ddad
+2023-10-15T12:01:00Z [CRITICAL] db-connector: Database connection failed, retrying... trace_id=req-64143f

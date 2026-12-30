@@ -1,0 +1,27 @@
+Here are 15-25 log lines showing observable symptoms of the incident:
+
+1. 2020-04-10T00:01:00Z [ERROR] api-service: Failed to retrieve data from remote service trace_id=api-1234
+2. 2020-04-10T00:01:10Z [WARN] query-service: High queue depth (1000) for query 4567 trace_id=api-1234
+3. 2020-04-10T00:01:20Z [INFO] api-service: Request 1234 timed out (3000ms) trace_id=api-1234
+4. 2020-04-10T00:01:30Z [ERROR] storage-service: Unexpected error (500) on write operation trace_id=api-1234
+5. 2020-04-10T00:02:00Z [CRITICAL] api-service: Service unavailable (503) for 10 consecutive retries trace_id=api-1234
+6. 2020-04-10T00:02:10Z [INFO] query-service: Query 4567 failed with error code 1234 trace_id=api-1234
+7. 2020-04-10T00:02:20Z [ERROR] api-service: Failed to establish connection to remote service trace_id=api-1234
+8. 2020-04-10T00:02:30Z [WARN] storage-service: High latency (500ms) on write operation trace_id=api-1234
+9. 2020-04-10T00:03:00Z [INFO] api-service: Request 1234 retried (5/5) with error code 500 trace_id=api-1234
+10. 2020-04-10T00:03:10Z [ERROR] query-service: Unexpected error (500) on query execution trace_id=api-1234
+11. 2020-04-10T00:03:20Z [CRITICAL] api-service: Service is not responding (503) for 20 consecutive retries trace_id=api-1234
+12. 2020-04-10T00:03:30Z [INFO] storage-service: Write operation failed with error code 500 trace_id=api-1234
+13. 2020-04-10T00:04:00Z [ERROR] api-service: Connection refused to remote service trace_id=api-1234
+14. 2020-04-10T00:04:10Z [WARN] query-service: High latency (1000ms) on query execution trace_id=api-1234
+15. 2020-04-10T00:04:20Z [INFO] api-service: Request 1234 timed out (3000ms) again trace_id=api-1234
+16. 2020-04-10T00:04:30Z [ERROR] storage-service: Unexpected error (500) on read operation trace_id=api-1234
+17. 2020-04-10T00:05:00Z [CRITICAL] api-service: Service is not responding (503) for 30 consecutive retries trace_id=api-1234
+18. 2020-04-10T00:05:10Z [INFO] query-service: Query 4567 failed with error code 1234 again trace_id=api-1234
+19. 2020-04-10T00:05:20Z [ERROR] api-service: Failed to retrieve data from remote service again trace_id=api-1234
+20. 2020-04-10T00:05:30Z [WARN] storage-service: High latency (500ms) on read operation trace_id=api-1234
+21. 2020-04-10T00:06:00Z [INFO] api-service: Request 1234 retried (6/6) with error code 500 trace_id=api-1234
+22. 2020-04-10T00:06:10Z [ERROR] query-service: Unexpected error (500) on query execution again trace_id=api-1234
+23. 2020-04-10T00:06:20Z [CRITICAL] api-service: Service is not responding (503) for 40 consecutive retries trace_id=api-1234
+24. 2020-04-10T00:06:30Z [INFO] storage-service: Write operation failed with error code 500 again trace_id=api-1234
+25. 2020-04-10T00:07:00Z [ERROR] api-service: Connection refused to remote service again trace_id=api-1234

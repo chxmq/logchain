@@ -1,0 +1,16 @@
+2023-10-15T12:30:00Z [INFO] s3-cleanup-job: Starting batch job to scan and free unused blocks trace_id=req-b21878
+2023-10-15T12:31:05Z [WARN] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused1, retrying... attempt=1 trace_id=req-b21878
+2023-10-15T12:32:10Z [WARN] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused2, retrying... attempt=1 trace_id=req-4ad6a9
+2023-10-15T12:33:20Z [ERROR] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused1, retrying... attempt=2 trace_id=req-b21878
+2023-10-15T12:34:30Z [ERROR] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused2, retrying... attempt=2 trace_id=req-4ad6a9
+2023-10-15T12:35:45Z [ERROR] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused1, retrying... attempt=3 trace_id=req-b21878
+2023-10-15T12:37:00Z [ERROR] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused2, retrying... attempt=3 trace_id=req-4ad6a9
+2023-10-15T12:38:15Z [CRITICAL] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused1, all retries exhausted trace_id=req-b21878
+2023-10-15T12:39:30Z [CRITICAL] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused2, all retries exhausted trace_id=req-4ad6a9
+2023-10-15T12:40:00Z [WARN] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused3, retrying... attempt=1 trace_id=req-81fe82
+2023-10-15T12:41:10Z [ERROR] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused3, retrying... attempt=2 trace_id=req-81fe82
+2023-10-15T12:42:20Z [CRITICAL] s3-cleanup-job: Failed to free block s3://tarsnap-bucket/blocks/unused3, all retries exhausted trace_id=req-81fe82
+2023-10-15T12:43:00Z [ERROR] tarsnap-web: Disk space low, unable to write logs for request trace_id=req-55c932
+2023-10-15T12:44:00Z [CRITICAL] tarsnap-web: Failed to handle request due to full filesystem trace_id=req-55c932
+2023-10-15T12:45:00Z [ERROR] tarsnap-api: Health check failed: cannot write to disk trace_id=req-a4c0b2
+2023-10-15T12:46:00Z [CRITICAL] tarsnap-monitor: Alert: Tarsnap service is down, filesystem full trace_id=req-ee78cd

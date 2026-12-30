@@ -1,0 +1,21 @@
+2014-07-01T00:00:00Z [INFO] user-service: Handling request to fetch user data for user_id=123 trace_id=req-e83aa4
+2014-07-01T00:00:01Z [WARN] database: Query execution time exceeded 500ms for query_id=q-456 trace_id=req-e83aa4
+2014-07-01T00:00:02Z [INFO] user-service: Handling request to fetch user data for user_id=456 trace_id=req-3db4ea
+2014-07-01T00:00:03Z [WARN] database: Query execution time exceeded 500ms for query_id=q-789 trace_id=req-3db4ea
+2014-07-01T00:00:04Z [ERROR] user-service: Failed to fetch user data for user_id=123 due to timeout trace_id=req-e83aa4
+2014-07-01T00:00:05Z [CRITICAL] user-service: Request failed with HTTP 500 for user_id=123 trace_id=req-e83aa4
+2014-07-01T00:00:06Z [ERROR] database: Query failed with timeout for query_id=q-789 trace_id=req-3db4ea
+2014-07-01T00:00:07Z [CRITICAL] user-service: Request failed with HTTP 500 for user_id=456 trace_id=req-3db4ea
+2014-07-01T00:00:08Z [INFO] content-service: Handling request to fetch content for content_id=987 trace_id=req-3cf565
+2014-07-01T00:00:09Z [WARN] database: Query execution time exceeded 500ms for query_id=q-abc trace_id=req-3cf565
+2014-07-01T00:00:10Z [ERROR] content-service: Failed to fetch content for content_id=987 due to timeout trace_id=req-3cf565
+2014-07-01T00:00:11Z [CRITICAL] content-service: Request failed with HTTP 500 for content_id=987 trace_id=req-3cf565
+2014-07-01T00:00:12Z [WARN] load-balancer: High request queue depth detected, current depth=120
+2014-07-01T00:00:13Z [INFO] user-service: Handling request to fetch user data for user_id=789 trace_id=req-38b96f
+2014-07-01T00:00:14Z [ERROR] database: Query failed with timeout for query_id=q-def trace_id=req-38b96f
+2014-07-01T00:00:15Z [CRITICAL] user-service: Request failed with HTTP 500 for user_id=789 trace_id=req-38b96f
+2014-07-01T00:00:16Z [ERROR] health-check: Database health check failed, connection timed out
+2014-07-01T00:00:17Z [ALERT] monitoring: Alert triggered - Database response time is above critical threshold
+2014-07-01T00:00:18Z [WARN] content-service: Handling request to fetch content for content_id=654 trace_id=req-e88755
+2014-07-01T00:00:19Z [ERROR] content-service: Failed to fetch content for content_id=654 due to timeout trace_id=req-e88755
+2014-07-01T00:00:20Z [CRITICAL] content-service: Request failed with HTTP 500 for content_id=654 trace_id=req-e88755

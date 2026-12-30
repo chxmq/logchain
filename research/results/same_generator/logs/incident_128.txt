@@ -1,0 +1,18 @@
+2023-10-05T12:00:00Z [INFO] web-app: User authentication failed for user_id=123456, retrying... trace_id=req-19574c  
+2023-10-05T12:00:05Z [WARN] web-app: Third retry failed for user_id=123456, marking account for review trace_id=req-19574c  
+2023-10-05T12:00:10Z [ERROR] database-service: Failed to fetch data for query_id=987654, error_code=401 trace_id=req-b09a4f  
+2023-10-05T12:00:15Z [ERROR] database-service: Failed to fetch data for query_id=987653, error_code=401 trace_id=req-b09a4f  
+2023-10-05T12:00:20Z [CRITICAL] database-service: Multiple authentication failures detected, initiating alert procedure trace_id=req-b09a4f  
+2023-10-05T12:00:25Z [INFO] repository-service: Clone request for repo_id=456789 failed with error_code=403 trace_id=req-8fd146  
+2023-10-05T12:00:30Z [WARN] repository-service: Clone request for repo_id=456788 failed with error_code=403, retrying... trace_id=req-8fd146  
+2023-10-05T12:00:35Z [ERROR] repository-service: Third retry failed for repo_id=456788, marking repository for review trace_id=req-8fd146  
+2023-10-05T12:00:40Z [CRITICAL] customer-api: Failed to retrieve customer data for customer_id=98765, error_code=500 trace_id=req-0e7735  
+2023-10-05T12:00:45Z [ERROR] customer-api: Failed to retrieve customer data for customer_id=98764, error_code=500 trace_id=req-0e7735  
+2023-10-05T12:00:50Z [ERROR] customer-api: Failed to retrieve customer data for customer_id=98763, error_code=500 trace_id=req-0e7735  
+2023-10-05T12:00:55Z [CRITICAL] customer-api: High number of failed data retrieval requests, triggering health-check failure alert trace_id=req-0e7735  
+2023-10-05T12:01:00Z [INFO] web-app: User authentication failed for user_id=654321, retrying... trace_id=req-7ab6c0  
+2023-10-05T12:01:05Z [WARN] web-app: Third retry failed for user_id=654321, marking account for review trace_id=req-7ab6c0  
+2023-10-05T12:01:10Z [ERROR] database-service: Failed to fetch data for query_id=987652, error_code=401 trace_id=req-7ab6c0  
+2023-10-05T12:01:15Z [ERROR] repository-service: Clone request for repo_id=456790 failed with error_code=403 trace_id=req-7ab6c0  
+2023-10-05T12:01:20Z [CRITICAL] customer-api: Failed to retrieve customer data for customer_id=98762, error_code=500 trace_id=req-7ab6c0  
+2023-10-05T12:01:25Z [ERROR] customer-api: Failed to retrieve customer data for customer_id=98761, error_code=500 trace_id=req-7ab6c0

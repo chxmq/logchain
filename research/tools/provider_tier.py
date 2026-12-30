@@ -8,10 +8,11 @@ two-thirds of the real-log stratum, which scores higher because its telemetry
 is more explicit, so the comparison is made within each stratum (pooled
 numbers are reported too, to show the confound).
 
-Usage:  python research/tools/provider_tier.py -> results/provider_tier.json
+Usage:  python research/tools/provider_tier.py -> results/accuracy/provider_tier.json
 """
 
 import json
+import os
 from collections import Counter
 from pathlib import Path
 
@@ -19,7 +20,8 @@ from scipy.stats import mannwhitneyu
 
 RESEARCH = Path(__file__).resolve().parents[1]
 INCIDENTS = RESEARCH / "data" / "real_incidents"
-JUDGED = RESEARCH / "results" / "frozen_predictions_250" / "judgments.jsonl"
+RESULTS = Path(os.environ.get("RESULTS_DIR", RESEARCH / "results"))   # RESULTS_DIR moves the results folder
+JUDGED = RESULTS / "accuracy" / "judgments.jsonl"
 
 
 def main():
@@ -32,7 +34,7 @@ def main():
     report = {"top5": top5, "tests": {}}
     for label, keep in (("synthetic", lambda i: not real[i]), ("real", lambda i: real[i]),
                         ("pooled", lambda i: True)):
-        for judge in ("gpt", "groq", "qwen"):
+        for judge in ("claude", "llama", "qwen"):
             ids = [i for i in scores if keep(i) and scores[i].get(judge) is not None]
             a = [scores[i][judge] for i in ids if org[i] in top5]
             b = [scores[i][judge] for i in ids if org[i] not in top5]
@@ -40,7 +42,7 @@ def main():
                 "n_top5": len(a), "n_tail": len(b),
                 "mean_top5": round(sum(a) / len(a), 4), "mean_tail": round(sum(b) / len(b), 4),
                 "mannwhitney_p": float(f"{mannwhitneyu(a, b).pvalue:.3g}")}
-    out = RESEARCH / "results" / "provider_tier.json"
+    out = RESULTS / "accuracy" / "provider_tier.json"
     out.write_text(json.dumps(report, indent=2))
     for k, v in report["tests"].items():
         print(f"{k:<16} top5 {v['mean_top5']:.3f} (n={v['n_top5']}) vs tail {v['mean_tail']:.3f} "

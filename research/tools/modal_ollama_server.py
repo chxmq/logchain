@@ -2,7 +2,7 @@
 Serverless Ollama on Modal (https://modal.com) for LogChain research runs.
 
 Exposes a standard Ollama HTTP API backed by a 24 GB GPU, so every existing
-script (regenerate_symptom_logs.py, experiments 07/08) works unchanged by
+script (regenerate_symptom_logs.py, the experiments) works unchanged by
 pointing OLLAMA_HOST at the Modal URL.  Models are cached in a Modal Volume,
 so they download once, not per container start.
 

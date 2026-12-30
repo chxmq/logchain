@@ -18,24 +18,25 @@ PROJECT_ROOT = Path(__file__).parent.parent
 EXPERIMENTS_DIR = PROJECT_ROOT / "research" / "experiments"
 
 # Required models
+# Experiment numbers are those of research/run_all.py and the experiment folders.
 REQUIRED_MODELS = {
-    "llama3.2:3b": [1, 3, 6, 8, 9],
-    "qwen3:32b": [4, 7],
-    "nomic-embed-text": [5, 8],
+    "llama3.2:3b": [1, 6, 7, 8, 9, 12],
+    "qwen3:32b": [8, 9],
+    "qwen2.5-coder:32b": [5, 6],  # writes logs; GEN_HOST may serve it elsewhere
+    "nomic-embed-text": [4, 9],
 }
 
 # Required data directories
 REQUIRED_DATA = {
-    "real_incidents": [4, 5, 7, 8],
-    "loghub": [6],
+    "real_incidents": [1, 2, 3, 4, 6, 7, 8, 9],
+    "loghub": [12],
 }
 
 # Required Python packages
 REQUIRED_PACKAGES = {
-    "ollama": [1, 3, 4, 5, 6, 7, 8, 9],
-    "chromadb": [5, 8, 9],
-    "openai": [7],  # Optional
-    "groq": [7],    # Optional
+    "ollama": [1, 4, 6, 7, 8, 9, 12],
+    "chromadb": [4, 9, 12],
+    "anthropic": [3, 7, 8, 9],  # Optional
 }
 
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11435")
@@ -63,7 +64,7 @@ def check_ollama():
         return False, ["ollama package"]
     except Exception as e:
         print(f"  ✗ Ollama not accessible: {e}")
-        print("    Start Ollama: ollama serve")
+        print(f"    Looked at {OLLAMA_HOST}. Start Ollama (ollama serve) and set OLLAMA_HOST=http://localhost:11434")
         return False, ["ollama service"]
 
 
@@ -126,14 +127,14 @@ def check_packages():
             __import__(package)
             print(f"  ✓ {package} (needed for experiments: {exp_nums})")
         except ImportError:
-            optional = package in ["openai", "groq"]
+            optional = package in ["anthropic"]
             status = "⚠" if optional else "✗"
             print(f"  {status} {package} NOT INSTALLED (needed for experiments: {exp_nums})")
             if not optional:
                 print(f"    Install: pip install {package}")
                 missing.append(package)
             else:
-                print(f"    Optional - install if running experiment 7 with {package.upper()} judge")
+                print(f"    Optional - install to use the {package} judge or reader")
     
     return len(missing) == 0, missing
 
@@ -178,7 +179,7 @@ def check_backend_dependencies():
     try:
         sys.path.insert(0, str(backend_path))
         from app.graph_generator import GraphGenerator
-        print("  ✓ Backend dependencies available (needed for experiment 2)")
+        print("  ✓ Backend dependencies available (needed by the pipeline experiments)")
         return True, []
     except ImportError as e:
         print(f"  ✗ Backend dependencies not available: {e}")
@@ -203,6 +204,8 @@ def check_experiment_prereqs(requirements: list[str]) -> tuple[bool, list[str]]:
         ok, miss = check_backend_dependencies()
         if not ok:
             missing.extend(miss)
+    if "rcaeval zips" in requirements and not list((PROJECT_ROOT / "research" / "data" / "rcaeval").glob("RE*.zip")):
+        missing.append("rcaeval zips")
     if "real_incidents data" in requirements or "loghub data" in requirements:
         ok, miss = check_data_directories()
         if not ok:
@@ -214,17 +217,17 @@ def check_api_keys():
     """Check optional API keys."""
     print("\nChecking optional API keys...")
     
-    if "OPENAI_API_KEY" in os.environ:
-        print("  ✓ OPENAI_API_KEY set (for GPT judge in experiment 7)")
+    if "ANTHROPIC_API_KEY" in os.environ:
+        print("  ✓ ANTHROPIC_API_KEY set (for the Claude judge)")
     else:
-        print("  ⚠ OPENAI_API_KEY not set (optional, for GPT judge in experiment 7)")
-        print("    To set: export OPENAI_API_KEY='key1,key2,key3' (supports multiple for rotation)")
+        print("  ⚠ ANTHROPIC_API_KEY not set (optional, for the Claude judge)")
+        print("    To set: export ANTHROPIC_API_KEY='key'")
     
-    if "GROQ_API_KEY" in os.environ:
-        print("  ✓ GROQ_API_KEY set (for Llama-70B judge in experiment 7)")
+    if "LLAMA_HOST" in os.environ:
+        print("  ✓ LLAMA_HOST set (the Ollama server of the Llama-70B judge)")
     else:
-        print("  ⚠ GROQ_API_KEY not set (optional, for Llama-70B judge in experiment 7)")
-        print("    To set: export GROQ_API_KEY='key1,key2,key3' (supports multiple for rotation)")
+        print("  ⚠ LLAMA_HOST not set (optional, for the Llama-70B judge; OLLAMA_HOST is used instead)")
+        print("    To set: export LLAMA_HOST=<url of an Ollama server with llama3.3:70b>")
 
 
 def main():

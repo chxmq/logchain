@@ -1,0 +1,17 @@
+2022-04-05T07:38:00Z [INFO] jira-service-health: Service is online, but request latency is 2.5s above threshold (avg: 1.2s, max: 3.1s) trace_id=req-1dd6
+2022-04-05T07:38:02Z [WARN] jira-search: Search query timeout exceeded (60s), request timed out (2.5s) trace_id=req-1dd6
+2022-04-05T07:38:03Z [ERROR] jira-indexer: Indexing failed due to queue depth exceeded (5000) trace_id=req-1dd6
+2022-04-05T07:38:05Z [CRITICAL] jira-indexer: Indexing failed due to queue depth exceeded (5000), retrying (attempt 2) trace_id=req-1dd6
+2022-04-05T07:38:08Z [INFO] jira-search: Search query returned 500 internal server error trace_id=req-1dd6
+2022-04-05T07:38:10Z [WARN] jira-service-health: Service is still online, but request latency is 2.5s above threshold (avg: 1.2s, max: 3.1s) trace_id=req-1dd6
+2022-04-05T07:38:12Z [ERROR] jira-indexer: Indexing failed due to queue depth exceeded (5000), retrying (attempt 3) trace_id=req-1dd6
+2022-04-05T07:38:15Z [CRITICAL] jira-service-health: Service is still online, but request latency is 2.5s above threshold (avg: 1.2s, max: 3.1s), alerting (threshold exceeded) trace_id=req-1dd6
+2022-04-05T07:38:18Z [INFO] jira-search: Search query returned 500 internal server error, retrying (attempt 2) trace_id=req-1dd6
+2022-04-05T07:38:20Z [ERROR] jira-indexer: Indexing failed due to queue depth exceeded (5000), retrying (attempt 4) trace_id=req-1dd6
+2022-04-05T07:38:23Z [CRITICAL] jira-service-health: Service is still online, but request latency is 2.5s above threshold (avg: 1.2s, max: 3.1s), alerting (threshold exceeded), escalating alert trace_id=req-1dd6
+2022-04-05T07:38:25Z [INFO] jira-search: Search query returned 500 internal server error, retrying (attempt 3) trace_id=req-1dd6
+2022-04-05T07:38:30Z [ERROR] jira-indexer: Indexing failed due to queue depth exceeded (5000), retrying (attempt 5) trace_id=req-1dd6
+2022-04-05T07:38:32Z [CRITICAL] jira-service-health: Service is still online, but request latency is 2.5s above threshold (avg: 1.2s, max: 3.1s), alerting (threshold exceeded), escalating alert trace_id=req-1dd6
+2022-04-05T07:38:35Z [INFO] jira-search: Search query returned 500 internal server error trace_id=req-1dd6
+2022-04-05T07:38:40Z [ERROR] jira-indexer: Indexing failed due to queue depth exceeded (5000), retrying (attempt 6) trace_id=req-1dd6
+2022-04-05T07:38:42Z [CRITICAL] jira-service-health: Service is still online, but request latency is 2.5s above threshold (avg: 1.2s, max: 3.1s), alerting (threshold exceeded), escalating alert trace_id=req-1dd6

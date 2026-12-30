@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-24T03:35:52.487133",
+  "generated": "2026-12-29T07:51:12.270646",
   "n_sampled": 50,
   "seed": 42,
   "generator": "qwen2.5-coder:32b",
@@ -10,19 +10,19 @@
   },
   "with_symptom_sentences": 12,
   "by_judge": {
-    "gpt": {
+    "claude": {
       "n": 50,
-      "gated_mean": 0.248,
-      "withheld_mean": 0.166,
-      "mean_delta_gated_minus_withheld": 0.082,
-      "wilcoxon_p": 2.28e-05,
+      "gated_mean": 0.141,
+      "withheld_mean": 0.0944,
+      "mean_delta_gated_minus_withheld": 0.0466,
+      "wilcoxon_p": 8.82e-05,
       "header_only": {
         "n": 38,
-        "mean_delta": 0.0789
+        "mean_delta": 0.0455
       },
       "with_symptoms": {
         "n": 12,
-        "mean_delta": 0.0917
+        "mean_delta": 0.05
       }
     },
     "llama": {
@@ -30,7 +30,7 @@
       "gated_mean": 0.196,
       "withheld_mean": 0.088,
       "mean_delta_gated_minus_withheld": 0.108,
-      "wilcoxon_p": 5.73e-06,
+      "wilcoxon_p": 5.39e-06,
       "header_only": {
         "n": 38,
         "mean_delta": 0.1079
@@ -45,7 +45,7 @@
       "gated_mean": 0.29,
       "withheld_mean": 0.16,
       "mean_delta_gated_minus_withheld": 0.13,
-      "wilcoxon_p": 3.78e-05,
+      "wilcoxon_p": 1.7e-05,
       "header_only": {
         "n": 38,
         "mean_delta": 0.1197

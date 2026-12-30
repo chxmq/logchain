@@ -1,0 +1,17 @@
+2023-10-15T12:00:00Z [WARN] notification-service: Increased latency detected: 1500ms trace_id=req-3cf726
+2023-10-15T12:00:30Z [ERROR] notification-service: Failed to send notification to user_123: timeout trace_id=req-3cf726
+2023-10-15T12:01:00Z [WARN] notification-service: Retry attempt 1 failed for user_123: timeout trace_id=req-3cf726
+2023-10-15T12:01:30Z [ERROR] notification-service: Retry attempt 2 failed for user_123: timeout trace_id=req-3cf726
+2023-10-15T12:02:00Z [CRITICAL] notification-service: Failed to send notification to user_123 after 3 retries: timeout trace_id=req-3cf726
+2023-10-15T12:02:15Z [WARN] notification-service: Increased queue depth detected: 250 messages trace_id=req-1f473f
+2023-10-15T12:03:00Z [ERROR] notification-service: Failed to send notification to user_456: timeout trace_id=req-1f473f
+2023-10-15T12:03:30Z [ERROR] notification-service: Retry attempt 1 failed for user_456: timeout trace_id=req-1f473f
+2023-10-15T12:04:00Z [ERROR] notification-service: Retry attempt 2 failed for user_456: timeout trace_id=req-1f473f
+2023-10-15T12:04:30Z [CRITICAL] notification-service: Failed to send notification to user_456 after 3 retries: timeout trace_id=req-1f473f
+2023-10-15T12:05:00Z [ERROR] health-check-service: Health check failed for region-1: high latency trace_id=req-3d20f5
+2023-10-15T12:05:30Z [ERROR] health-check-service: Health check failed for region-2: high latency trace_id=req-3d20f5
+2023-10-15T12:06:00Z [ERROR] alerting-service: Alert triggered: High network latency detected in region-1 and region-2 trace_id=req-cb75a8
+2023-10-15T12:06:30Z [ERROR] notification-service: Failed to send notification to user_789: timeout trace_id=req-a7fac8
+2023-10-15T12:07:00Z [ERROR] notification-service: Retry attempt 1 failed for user_789: timeout trace_id=req-a7fac8
+2023-10-15T12:07:30Z [ERROR] notification-service: Retry attempt 2 failed for user_789: timeout trace_id=req-a7fac8
+2023-10-15T12:08:00Z [CRITICAL] notification-service: Failed to send notification to user_789 after 3 retries: timeout trace_id=req-a7fac8

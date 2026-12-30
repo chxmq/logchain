@@ -1,0 +1,16 @@
+2012-08-01T09:30:00Z [WARN] order-manager: Timeout while processing request trace_id=req-b4ace8
+2012-08-01T09:30:05Z [ERROR] trade-executor: HTTP 503 from exchange API during order placement trace_id=req-b4ace8
+2012-08-01T09:30:10Z [CRITICAL] risk-assessment: Failed to receive confirmation of order execution within expected timeframe trace_id=req-b4ace8
+2012-08-01T09:30:15Z [ERROR] trade-executor: Connection refused from exchange API while retrying order placement trace_id=req-650d49
+2012-08-01T09:30:20Z [WARN] market-data-feeder: Latency in data feed increased to 4 seconds trace_id=req-2bfd9c
+2012-08-01T09:30:25Z [INFO] order-manager: Retrying request due to previous timeout trace_id=req-b4ace8
+2012-08-01T09:30:30Z [ERROR] trade-executor: Exchange API returned HTTP 500 on third attempt trace_id=req-b4ace8
+2012-08-01T09:30:35Z [CRITICAL] risk-assessment: Multiple failed order execution confirmations detected trace_id=req-a5ede3
+2012-08-01T09:30:40Z [WARN] market-data-feeder: Data feed latency further increased to 5 seconds trace_id=req-2bfd9c
+2012-08-01T09:30:45Z [ERROR] trade-executor: HTTP 503 from exchange API while processing request trace_id=req-4133ea
+2012-08-01T09:30:50Z [CRITICAL] risk-assessment: System unable to verify order status, initiating manual override process trace_id=req-a5ede3
+2012-08-01T09:30:55Z [ERROR] trade-executor: Failed to connect to exchange API after several retries trace_id=req-650d49
+2012-08-01T09:31:00Z [CRITICAL] risk-assessment: Manual override process failed, system in unknown state trace_id=req-a5ede3
+2012-08-01T09:31:05Z [ERROR] trade-executor: HTTP 503 from exchange API on order cancellation attempt trace_id=req-b4ace8
+2012-08-01T09:31:10Z [CRITICAL] risk-assessment: Detected significant deviation in portfolio valuation, alerting compliance team trace_id=req-a5ede3
+2012-08-01T09:31:15Z [WARN] market-data-feeder: Data feed latency reached 6 seconds, possible service degradation trace_id=req-2bfd9c

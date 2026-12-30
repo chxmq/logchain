@@ -1,149 +1,638 @@
 {
-  "judge": "gpt-4o-mini (T=0)",
+  "judge": "claude-haiku-5-5",
   "boot_n": 10000,
   "seed": 42,
   "readers": {
-    "pipeline (original, two sessions)": {
-      "n": 197,
-      "leaky_mean": 0.6041,
-      "gated_mean": 0.2244,
-      "inflation_ratio": 2.692,
+    "pipeline": {
+      "n": 200,
+      "leaky_mean": 0.5186,
+      "gated_mean": 0.1401,
+      "inflation_ratio": 3.702,
+      "inflation_difference": 0.3785,
       "ci95_percentile": [
-        2.449,
-        2.956
+        3.354,
+        4.085
+      ],
+      "ci95_difference_percentile": [
+        0.3441,
+        0.4119
       ],
       "ci95_bca": [
-        2.442,
-        2.949
-      ]
-    },
-    "pipeline (single session)": {
-      "n": 197,
-      "leaky_mean": 0.6081,
-      "gated_mean": 0.2223,
-      "inflation_ratio": 2.735,
-      "ci95_percentile": [
-        2.489,
-        3.01
+        3.345,
+        4.071
       ],
-      "ci95_bca": [
-        2.484,
-        3.002
+      "ci95_difference_bca": [
+        0.3438,
+        0.4116
       ]
     },
     "random line": {
-      "n": 197,
-      "leaky_mean": 0.2574,
-      "gated_mean": 0.1492,
-      "inflation_ratio": 1.724,
+      "n": 200,
+      "leaky_mean": 0.1157,
+      "gated_mean": 0.0236,
+      "inflation_ratio": 4.911,
+      "inflation_difference": 0.0921,
       "ci95_percentile": [
-        1.515,
-        1.953
+        3.801,
+        6.361
+      ],
+      "ci95_difference_percentile": [
+        0.0698,
+        0.1163
       ],
       "ci95_bca": [
-        1.522,
-        1.961
+        3.831,
+        6.409
+      ],
+      "ci95_difference_bca": [
+        0.0716,
+        0.119
       ]
     },
     "top-content line": {
-      "n": 197,
-      "leaky_mean": 0.3025,
-      "gated_mean": 0.167,
-      "inflation_ratio": 1.812,
+      "n": 200,
+      "leaky_mean": 0.2379,
+      "gated_mean": 0.0748,
+      "inflation_ratio": 3.18,
+      "inflation_difference": 0.1631,
       "ci95_percentile": [
-        1.673,
-        1.959
+        2.801,
+        3.606
+      ],
+      "ci95_difference_percentile": [
+        0.1415,
+        0.1853
       ],
       "ci95_bca": [
-        1.675,
-        1.963
+        2.798,
+        3.601
+      ],
+      "ci95_difference_bca": [
+        0.1422,
+        0.1861
       ]
     },
     "highest-severity line": {
-      "n": 197,
-      "leaky_mean": 0.3406,
-      "gated_mean": 0.1563,
-      "inflation_ratio": 2.179,
+      "n": 200,
+      "leaky_mean": 0.1657,
+      "gated_mean": 0.0264,
+      "inflation_ratio": 6.278,
+      "inflation_difference": 0.1393,
       "ci95_percentile": [
-        1.972,
-        2.405
+        5.098,
+        7.801
+      ],
+      "ci95_difference_percentile": [
+        0.1177,
+        0.1613
       ],
       "ci95_bca": [
-        1.981,
-        2.414
+        5.092,
+        7.785
+      ],
+      "ci95_difference_bca": [
+        0.1196,
+        0.1637
       ]
     },
-    "GPT-4o-mini zero-shot": {
-      "n": 197,
-      "leaky_mean": 0.6838,
-      "gated_mean": 0.2289,
-      "inflation_ratio": 2.987,
+    "Claude zero-shot": {
+      "n": 200,
+      "leaky_mean": 0.5766,
+      "gated_mean": 0.1452,
+      "inflation_ratio": 3.97,
+      "inflation_difference": 0.4314,
       "ci95_percentile": [
-        2.695,
-        3.328
+        3.5,
+        4.532
+      ],
+      "ci95_difference_percentile": [
+        0.3925,
+        0.4699
       ],
       "ci95_bca": [
-        2.689,
-        3.316
+        3.484,
+        4.508
+      ],
+      "ci95_difference_bca": [
+        0.3921,
+        0.4692
       ]
     },
     "Llama-3.3-70B zero-shot": {
-      "n": 197,
-      "leaky_mean": 0.6848,
-      "gated_mean": 0.2259,
-      "inflation_ratio": 3.031,
+      "n": 200,
+      "leaky_mean": 0.5783,
+      "gated_mean": 0.1603,
+      "inflation_ratio": 3.607,
+      "inflation_difference": 0.418,
       "ci95_percentile": [
-        2.72,
-        3.397
+        3.234,
+        4.045
+      ],
+      "ci95_difference_percentile": [
+        0.3803,
+        0.455
       ],
       "ci95_bca": [
-        2.719,
-        3.397
+        3.228,
+        4.039
+      ],
+      "ci95_difference_bca": [
+        0.3801,
+        0.4548
       ]
     }
   },
   "pipeline_by_judge": {
-    "gpt": {
-      "n": 197,
-      "leaky_mean": 0.6061,
-      "gated_mean": 0.2249,
-      "inflation_ratio": 2.695,
+    "claude": {
+      "n": 200,
+      "leaky_mean": 0.5186,
+      "gated_mean": 0.1401,
+      "inflation_ratio": 3.702,
+      "inflation_difference": 0.3785,
       "ci95_percentile": [
-        2.449,
-        2.962
+        3.354,
+        4.085
+      ],
+      "ci95_difference_percentile": [
+        0.3441,
+        0.4119
       ],
       "ci95_bca": [
-        2.438,
-        2.953
+        3.345,
+        4.071
+      ],
+      "ci95_difference_bca": [
+        0.3438,
+        0.4116
       ]
     },
     "llama": {
-      "n": 197,
-      "leaky_mean": 0.6124,
-      "gated_mean": 0.1563,
-      "inflation_ratio": 3.917,
+      "n": 200,
+      "leaky_mean": 0.6299,
+      "gated_mean": 0.1585,
+      "inflation_ratio": 3.974,
+      "inflation_difference": 0.4714,
       "ci95_percentile": [
-        3.396,
-        4.552
+        3.442,
+        4.649
+      ],
+      "ci95_difference_percentile": [
+        0.4316,
+        0.5094
       ],
       "ci95_bca": [
-        3.374,
-        4.529
+        3.41,
+        4.604
+      ],
+      "ci95_difference_bca": [
+        0.4305,
+        0.5087
       ]
     },
     "qwen": {
-      "n": 197,
-      "leaky_mean": 0.6802,
-      "gated_mean": 0.2678,
-      "inflation_ratio": 2.54,
+      "n": 200,
+      "leaky_mean": 0.7102,
+      "gated_mean": 0.2845,
+      "inflation_ratio": 2.496,
+      "inflation_difference": 0.4257,
       "ci95_percentile": [
-        2.257,
-        2.874
+        2.256,
+        2.776
+      ],
+      "ci95_difference_percentile": [
+        0.3867,
+        0.4637
       ],
       "ci95_bca": [
-        2.248,
-        2.865
+        2.256,
+        2.776
+      ],
+      "ci95_difference_bca": [
+        0.3867,
+        0.4637
       ]
+    }
+  },
+  "readers_by_judge": {
+    "claude": {
+      "pipeline": {
+        "n": 200,
+        "leaky_mean": 0.5186,
+        "gated_mean": 0.1401,
+        "inflation_ratio": 3.702,
+        "inflation_difference": 0.3785,
+        "ci95_percentile": [
+          3.354,
+          4.085
+        ],
+        "ci95_difference_percentile": [
+          0.3441,
+          0.4119
+        ],
+        "ci95_bca": [
+          3.345,
+          4.071
+        ],
+        "ci95_difference_bca": [
+          0.3438,
+          0.4116
+        ]
+      },
+      "random line": {
+        "n": 200,
+        "leaky_mean": 0.1157,
+        "gated_mean": 0.0236,
+        "inflation_ratio": 4.911,
+        "inflation_difference": 0.0921,
+        "ci95_percentile": [
+          3.801,
+          6.361
+        ],
+        "ci95_difference_percentile": [
+          0.0698,
+          0.1163
+        ],
+        "ci95_bca": [
+          3.831,
+          6.409
+        ],
+        "ci95_difference_bca": [
+          0.0716,
+          0.119
+        ]
+      },
+      "top-content line": {
+        "n": 200,
+        "leaky_mean": 0.2379,
+        "gated_mean": 0.0748,
+        "inflation_ratio": 3.18,
+        "inflation_difference": 0.1631,
+        "ci95_percentile": [
+          2.801,
+          3.606
+        ],
+        "ci95_difference_percentile": [
+          0.1415,
+          0.1853
+        ],
+        "ci95_bca": [
+          2.798,
+          3.601
+        ],
+        "ci95_difference_bca": [
+          0.1422,
+          0.1861
+        ]
+      },
+      "highest-severity line": {
+        "n": 200,
+        "leaky_mean": 0.1657,
+        "gated_mean": 0.0264,
+        "inflation_ratio": 6.278,
+        "inflation_difference": 0.1393,
+        "ci95_percentile": [
+          5.098,
+          7.801
+        ],
+        "ci95_difference_percentile": [
+          0.1177,
+          0.1613
+        ],
+        "ci95_bca": [
+          5.092,
+          7.785
+        ],
+        "ci95_difference_bca": [
+          0.1196,
+          0.1637
+        ]
+      },
+      "Claude zero-shot": {
+        "n": 200,
+        "leaky_mean": 0.5766,
+        "gated_mean": 0.1452,
+        "inflation_ratio": 3.97,
+        "inflation_difference": 0.4314,
+        "ci95_percentile": [
+          3.5,
+          4.532
+        ],
+        "ci95_difference_percentile": [
+          0.3925,
+          0.4699
+        ],
+        "ci95_bca": [
+          3.484,
+          4.508
+        ],
+        "ci95_difference_bca": [
+          0.3921,
+          0.4692
+        ]
+      },
+      "Llama-3.3-70B zero-shot": {
+        "n": 200,
+        "leaky_mean": 0.5783,
+        "gated_mean": 0.1603,
+        "inflation_ratio": 3.607,
+        "inflation_difference": 0.418,
+        "ci95_percentile": [
+          3.234,
+          4.045
+        ],
+        "ci95_difference_percentile": [
+          0.3803,
+          0.455
+        ],
+        "ci95_bca": [
+          3.228,
+          4.039
+        ],
+        "ci95_difference_bca": [
+          0.3801,
+          0.4548
+        ]
+      }
+    },
+    "llama": {
+      "pipeline": {
+        "n": 200,
+        "leaky_mean": 0.6299,
+        "gated_mean": 0.1585,
+        "inflation_ratio": 3.974,
+        "inflation_difference": 0.4714,
+        "ci95_percentile": [
+          3.442,
+          4.649
+        ],
+        "ci95_difference_percentile": [
+          0.4316,
+          0.5094
+        ],
+        "ci95_bca": [
+          3.41,
+          4.604
+        ],
+        "ci95_difference_bca": [
+          0.4305,
+          0.5087
+        ]
+      },
+      "random line": {
+        "n": 200,
+        "leaky_mean": 0.2285,
+        "gated_mean": 0.0625,
+        "inflation_ratio": 3.656,
+        "inflation_difference": 0.166,
+        "ci95_percentile": [
+          2.972,
+          4.541
+        ],
+        "ci95_difference_percentile": [
+          0.1325,
+          0.201
+        ],
+        "ci95_bca": [
+          2.972,
+          4.545
+        ],
+        "ci95_difference_bca": [
+          0.1335,
+          0.2025
+        ]
+      },
+      "top-content line": {
+        "n": 200,
+        "leaky_mean": 0.3645,
+        "gated_mean": 0.1215,
+        "inflation_ratio": 3.0,
+        "inflation_difference": 0.243,
+        "ci95_percentile": [
+          2.631,
+          3.451
+        ],
+        "ci95_difference_percentile": [
+          0.214,
+          0.2715
+        ],
+        "ci95_bca": [
+          2.623,
+          3.443
+        ],
+        "ci95_difference_bca": [
+          0.2145,
+          0.272
+        ]
+      },
+      "highest-severity line": {
+        "n": 200,
+        "leaky_mean": 0.3495,
+        "gated_mean": 0.0695,
+        "inflation_ratio": 5.029,
+        "inflation_difference": 0.28,
+        "ci95_percentile": [
+          4.265,
+          6.017
+        ],
+        "ci95_difference_percentile": [
+          0.2455,
+          0.314
+        ],
+        "ci95_bca": [
+          4.261,
+          6.008
+        ],
+        "ci95_difference_bca": [
+          0.2465,
+          0.315
+        ]
+      },
+      "Claude zero-shot": {
+        "n": 200,
+        "leaky_mean": 0.6873,
+        "gated_mean": 0.187,
+        "inflation_ratio": 3.675,
+        "inflation_difference": 0.5003,
+        "ci95_percentile": [
+          3.13,
+          4.407
+        ],
+        "ci95_difference_percentile": [
+          0.454,
+          0.5453
+        ],
+        "ci95_bca": [
+          3.113,
+          4.369
+        ],
+        "ci95_difference_bca": [
+          0.4531,
+          0.5445
+        ]
+      },
+      "Llama-3.3-70B zero-shot": {
+        "n": 200,
+        "leaky_mean": 0.6825,
+        "gated_mean": 0.1835,
+        "inflation_ratio": 3.719,
+        "inflation_difference": 0.499,
+        "ci95_percentile": [
+          3.199,
+          4.41
+        ],
+        "ci95_difference_percentile": [
+          0.455,
+          0.5415
+        ],
+        "ci95_bca": [
+          3.185,
+          4.39
+        ],
+        "ci95_difference_bca": [
+          0.4535,
+          0.54
+        ]
+      }
+    },
+    "qwen": {
+      "pipeline": {
+        "n": 200,
+        "leaky_mean": 0.7102,
+        "gated_mean": 0.2845,
+        "inflation_ratio": 2.496,
+        "inflation_difference": 0.4257,
+        "ci95_percentile": [
+          2.256,
+          2.776
+        ],
+        "ci95_difference_percentile": [
+          0.3867,
+          0.4637
+        ],
+        "ci95_bca": [
+          2.256,
+          2.776
+        ],
+        "ci95_difference_bca": [
+          0.3867,
+          0.4637
+        ]
+      },
+      "random line": {
+        "n": 200,
+        "leaky_mean": 0.3375,
+        "gated_mean": 0.1918,
+        "inflation_ratio": 1.76,
+        "inflation_difference": 0.1458,
+        "ci95_percentile": [
+          1.531,
+          2.03
+        ],
+        "ci95_difference_percentile": [
+          0.1092,
+          0.1833
+        ],
+        "ci95_bca": [
+          1.527,
+          2.028
+        ],
+        "ci95_difference_bca": [
+          0.1092,
+          0.1833
+        ]
+      },
+      "top-content line": {
+        "n": 200,
+        "leaky_mean": 0.461,
+        "gated_mean": 0.2048,
+        "inflation_ratio": 2.252,
+        "inflation_difference": 0.2562,
+        "ci95_percentile": [
+          2.011,
+          2.536
+        ],
+        "ci95_difference_percentile": [
+          0.2255,
+          0.286
+        ],
+        "ci95_bca": [
+          2.007,
+          2.53
+        ],
+        "ci95_difference_bca": [
+          0.2255,
+          0.2858
+        ]
+      },
+      "highest-severity line": {
+        "n": 200,
+        "leaky_mean": 0.4408,
+        "gated_mean": 0.2108,
+        "inflation_ratio": 2.091,
+        "inflation_difference": 0.23,
+        "ci95_percentile": [
+          1.867,
+          2.366
+        ],
+        "ci95_difference_percentile": [
+          0.1968,
+          0.2642
+        ],
+        "ci95_bca": [
+          1.864,
+          2.359
+        ],
+        "ci95_difference_bca": [
+          0.197,
+          0.2643
+        ]
+      },
+      "Claude zero-shot": {
+        "n": 200,
+        "leaky_mean": 0.7893,
+        "gated_mean": 0.3233,
+        "inflation_ratio": 2.442,
+        "inflation_difference": 0.466,
+        "ci95_percentile": [
+          2.19,
+          2.742
+        ],
+        "ci95_difference_percentile": [
+          0.4228,
+          0.5093
+        ],
+        "ci95_bca": [
+          2.189,
+          2.738
+        ],
+        "ci95_difference_bca": [
+          0.423,
+          0.5097
+        ]
+      },
+      "Llama-3.3-70B zero-shot": {
+        "n": 200,
+        "leaky_mean": 0.7597,
+        "gated_mean": 0.324,
+        "inflation_ratio": 2.345,
+        "inflation_difference": 0.4357,
+        "ci95_percentile": [
+          2.104,
+          2.624
+        ],
+        "ci95_difference_percentile": [
+          0.389,
+          0.482
+        ],
+        "ci95_bca": [
+          2.101,
+          2.619
+        ],
+        "ci95_difference_bca": [
+          0.3885,
+          0.4813
+        ]
+      }
     }
   }
 }

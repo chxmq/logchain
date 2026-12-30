@@ -1,0 +1,346 @@
+{
+  "incidents": 50,
+  "pages_read": 49,
+  "lines_compared": 1407,
+  "lines_found": 1372,
+  "by_incident": {
+    "incident_002": {
+      "lines": 8,
+      "found": 7,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2019-05-07_opcache?action=raw",
+      "not_found": [
+        "14:44: Icinga reports: RECOVERY - PHP7 rendering on mw1256 is OK: HTTP OK: HTTP/1.1 200 OK - 75405 bytes in 1.031 second response time"
+      ]
+    },
+    "incident_003": {
+      "lines": 5,
+      "found": 4,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2019-09-23_s3_primary_db_master_crash?action=raw",
+      "not_found": [
+        "18:47:40 <+icinga-wm> PROBLEM - MariaDB Slave IO: s3 on db2105 is CRITICAL: CRITICAL slave_io_state Slave_IO_Running: No, Errno: 2003, Errmsg: error reconnecting to master repl@db1075.eqiad.wmnet:3306 - retry-time: 60 maximum-retries: 86400 message: Cant connect to MySQL server on db1075.eqiad.wmnet (110 Connection timed out)"
+      ]
+    },
+    "incident_011": {
+      "lines": 21,
+      "found": 21,
+      "read_from": "https://web.archive.org/web/2025id_/https://engineeringat.axis.com/kernel-debugging/",
+      "not_found": []
+    },
+    "incident_012": {
+      "lines": 33,
+      "found": 0,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2023-01-10_eqsin_network_outage?action=raw",
+      "not_found": [
+        "16:37 <+icinga-wm> PROBLEM - BGP status on cr3-eqsin is CRITICAL: BGP CRITICAL - AS1299/IPv6: Active - Telia, AS1299/IPv4: Active - Telia",
+        "16:44 <+icinga-wm> PROBLEM - BGP status on cr2-eqsin is CRITICAL: BGP CRITICAL - No response from remote host 103.102.166.130",
+        "16:45 <+icinga-wm> PROBLEM - Host bast5002 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:45 <+icinga-wm> PROBLEM - Host doh5001 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:45 <+icinga-wm> PROBLEM - Host prometheus5001 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host ncredir5001 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host netflow5002 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host cr2-eqsin #page is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host durum5002 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host cr3-eqsin #page is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host ncredir5002 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host durum5001 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host install5001 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:46 <+icinga-wm> PROBLEM - Host doh5002 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:47 <+icinga-wm> PROBLEM - Host upload-lb.eqsin.wikimedia.org is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:47 <+icinga-wm> PROBLEM - Host text-lb.eqsin.wikimedia.org is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:49 <+icinga-wm> PROBLEM - Host cr2-eqsin IPv6 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:50 <+icinga-wm> PROBLEM - Host mr1-eqsin IPv6 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:50 <+icinga-wm> PROBLEM - Host cr3-eqsin IPv6 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:50 <+icinga-wm> PROBLEM - Host ripe-atlas-eqsin IPv6 is DOWN: PING CRITICAL - Packet loss = 100%",
+        "16:55 <+icinga-wm> RECOVERY - Host netflow5002 is UP: PING OK - Packet loss = 0%, RTA = 247.25 ms",
+        "16:55 <+icinga-wm> RECOVERY - Host durum5002 is UP: PING OK - Packet loss = 0%, RTA = 238.90 ms",
+        "16:55 <+icinga-wm> RECOVERY - Host doh5001 is UP: PING OK - Packet loss = 0%, RTA = 244.81 ms",
+        "16:55 <+icinga-wm> RECOVERY - Host install5001 is UP: PING OK - Packet loss = 0%, RTA = 232.47 ms",
+        "16:55 <+icinga-wm> RECOVERY - Host ncredir5001 is UP: PING OK - Packet loss = 0%, RTA = 233.62 ms",
+        "16:55 <+icinga-wm> RECOVERY - Host prometheus5001 is UP: PING OK - Packet loss = 0%, RTA = 250.70 ms",
+        "16:55 <+icinga-wm> RECOVERY - Host cr2-eqsin #page is UP: PING OK - Packet loss = 0%, RTA = 225.39 ms",
+        "16:55 <+icinga-wm> RECOVERY - Host text-lb.eqsin.wikimedia.org is UP: PING OK - Packet loss = 0%, RTA = 231.29 ms",
+        "16:56 <+icinga-wm> RECOVERY - Host cr3-eqsin IPv6 is UP: PING OK - Packet loss = 0%, RTA = 243.03 ms",
+        "16:56 <+icinga-wm> RECOVERY - Host bast5002 is UP: PING OK - Packet loss = 0%, RTA = 254.35 ms",
+        "16:56 <+icinga-wm> RECOVERY - Host upload-lb.eqsin.wikimedia.org is UP: PING OK - Packet loss = 0%, RTA = 237.02 ms",
+        "16:57 <+icinga-wm> RECOVERY - OSPF status on cr1-codfw is OK: OSPFv2: 6/6 UP : OSPFv3: 6/6 UP",
+        "17:00 <+icinga-wm> PROBLEM - Check unit status of netbox_ganeti_eqsin_sync on netbox1002 is CRITICAL"
+      ]
+    },
+    "incident_201": {
+      "lines": 23,
+      "found": 23,
+      "read_from": "https://web.archive.org/web/2023id_/https://medium.com/techmindtickle/intermittent-delays-in-kubernetes-e9de8239e2fa",
+      "not_found": []
+    },
+    "incident_202": {
+      "lines": 11,
+      "found": 11,
+      "read_from": "https://deploy.live/blog/when-gke-ran-out-of-ip-addresses/",
+      "not_found": []
+    },
+    "incident_203": {
+      "lines": 23,
+      "found": 23,
+      "read_from": "https://keepingitclassless.net/2018/12/december-4-nre-labs-outage-post-mortem/",
+      "not_found": []
+    },
+    "incident_204": {
+      "lines": 17,
+      "found": 17,
+      "read_from": "https://srvaroa.github.io/kubernetes/migration/latency/dns/java/aws/microservices/2019/10/22/kubernetes-added-a-0-to-my-latency.html",
+      "not_found": []
+    },
+    "incident_205": {
+      "lines": 25,
+      "found": 25,
+      "read_from": "https://www.tibobeijen.nl/2019/02/01/learning-from-kubernetes-cluster-failure/",
+      "not_found": []
+    },
+    "incident_206": {
+      "lines": 75,
+      "found": 75,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2020-06-11_sessionstore+kubernetes?action=raw",
+      "not_found": []
+    },
+    "incident_207": {
+      "lines": 46,
+      "found": 46,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2023-01-14_asw-b2-codfw_failure?action=raw",
+      "not_found": []
+    },
+    "incident_208": {
+      "lines": 46,
+      "found": 46,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/20140714-Etherpad?action=raw",
+      "not_found": []
+    },
+    "incident_209": {
+      "lines": 21,
+      "found": 21,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2018-10-01_DeleteLocalPasswords?action=raw",
+      "not_found": []
+    },
+    "incident_210": {
+      "lines": 11,
+      "found": 11,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2024-02-28_etcd-mirror?action=raw",
+      "not_found": []
+    },
+    "incident_211": {
+      "lines": 17,
+      "found": 17,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2021-04-27_Commons_wiki_primary_db?action=raw",
+      "not_found": []
+    },
+    "incident_212": {
+      "lines": 6,
+      "found": 6,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/20150806-poolcounter?action=raw",
+      "not_found": []
+    },
+    "incident_213": {
+      "lines": 8,
+      "found": 8,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2021-04-06_partial_rack_codfw?action=raw",
+      "not_found": []
+    },
+    "incident_214": {
+      "lines": 7,
+      "found": 7,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/20160214-labsdb1002?action=raw",
+      "not_found": []
+    },
+    "incident_215": {
+      "lines": 7,
+      "found": 7,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2020-05-05_wdqs-deploy?action=raw",
+      "not_found": []
+    },
+    "incident_216": {
+      "lines": 17,
+      "found": 17,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2024-09-28_cr2-eqsin_down?action=raw",
+      "not_found": []
+    },
+    "incident_217": {
+      "lines": 5,
+      "found": 5,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2022-04-26_cr2-eqord_down?action=raw",
+      "not_found": []
+    },
+    "incident_218": {
+      "lines": 4,
+      "found": 4,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/20151214-Math-and-Mathoid?action=raw",
+      "not_found": []
+    },
+    "incident_219": {
+      "lines": 4,
+      "found": 4,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2017-03-23_wikibase?action=raw",
+      "not_found": []
+    },
+    "incident_220": {
+      "lines": 35,
+      "found": 35,
+      "read_from": "https://wikitech.wikimedia.org/wiki/Incidents/2018-07-28_eventlogging?action=raw",
+      "not_found": []
+    },
+    "incident_221": {
+      "lines": 6,
+      "found": null,
+      "read_from": null,
+      "not_found": []
+    },
+    "incident_222": {
+      "lines": 34,
+      "found": 34,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/22",
+      "not_found": []
+    },
+    "incident_223": {
+      "lines": 13,
+      "found": 13,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/414",
+      "not_found": []
+    },
+    "incident_224": {
+      "lines": 6,
+      "found": 6,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/518",
+      "not_found": []
+    },
+    "incident_225": {
+      "lines": 84,
+      "found": 84,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/594",
+      "not_found": []
+    },
+    "incident_226": {
+      "lines": 83,
+      "found": 83,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/637",
+      "not_found": []
+    },
+    "incident_227": {
+      "lines": 82,
+      "found": 82,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/684",
+      "not_found": []
+    },
+    "incident_228": {
+      "lines": 3,
+      "found": 3,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/1037",
+      "not_found": []
+    },
+    "incident_229": {
+      "lines": 87,
+      "found": 87,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/1174",
+      "not_found": []
+    },
+    "incident_230": {
+      "lines": 35,
+      "found": 35,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/2366",
+      "not_found": []
+    },
+    "incident_231": {
+      "lines": 50,
+      "found": 50,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/2457",
+      "not_found": []
+    },
+    "incident_232": {
+      "lines": 28,
+      "found": 28,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/2475",
+      "not_found": []
+    },
+    "incident_233": {
+      "lines": 90,
+      "found": 90,
+      "read_from": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/3434",
+      "not_found": []
+    },
+    "incident_234": {
+      "lines": 76,
+      "found": 76,
+      "read_from": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/4116",
+      "not_found": []
+    },
+    "incident_235": {
+      "lines": 86,
+      "found": 86,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/5881",
+      "not_found": []
+    },
+    "incident_240": {
+      "lines": 45,
+      "found": 45,
+      "read_from": "https://gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues/8395",
+      "not_found": []
+    },
+    "incident_241": {
+      "lines": 16,
+      "found": 16,
+      "read_from": "https://www.honeycomb.io/blog/investigating-kafka-tiered-storage",
+      "not_found": []
+    },
+    "incident_242": {
+      "lines": 5,
+      "found": 5,
+      "read_from": "https://blog.cloudflare.com/searching-for-the-cause-of-hung-tasks-in-the-linux-kernel/",
+      "not_found": []
+    },
+    "incident_243": {
+      "lines": 10,
+      "found": 10,
+      "read_from": "https://blog.cloudflare.com/searching-for-the-cause-of-hung-tasks-in-the-linux-kernel/",
+      "not_found": []
+    },
+    "incident_244": {
+      "lines": 7,
+      "found": 7,
+      "read_from": "https://pckt.blog/b/jcalabro/april-2026-outage-post-mortem-219ebg2",
+      "not_found": []
+    },
+    "incident_245": {
+      "lines": 3,
+      "found": 3,
+      "read_from": "https://community.hachyderm.io/blog/2022/12/13/global-outage-504-timeouts/",
+      "not_found": []
+    },
+    "incident_246": {
+      "lines": 17,
+      "found": 17,
+      "read_from": "https://community.hachyderm.io/blog/2022/12/03/leaving-the-basement/",
+      "not_found": []
+    },
+    "incident_247": {
+      "lines": 11,
+      "found": 11,
+      "read_from": "https://web.archive.org/web/2025id_/https://medium.com/pinterest-engineering/finding-zombies-in-our-systems-a-real-world-story-of-cpu-bottlenecks-ea4722e552eb",
+      "not_found": []
+    },
+    "incident_248": {
+      "lines": 6,
+      "found": 6,
+      "read_from": "https://slack.engineering/were-all-just-looking-for-connection/",
+      "not_found": []
+    },
+    "incident_249": {
+      "lines": 21,
+      "found": 21,
+      "read_from": "https://ayende.com/blog/194785-B/postmortem-partial-ravendb-cloud-outage",
+      "not_found": []
+    },
+    "incident_250": {
+      "lines": 34,
+      "found": 34,
+      "read_from": "https://blog.cloudflare.com/the-story-of-one-latency-spike/",
+      "not_found": []
+    }
+  }
+}

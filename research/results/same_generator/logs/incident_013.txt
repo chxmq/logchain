@@ -1,0 +1,21 @@
+2017-01-31T23:00:00Z [WARN] gitlab-rails: Slow database queries detected query_time=120ms trace_id=req-39dde8
+2017-01-31T23:00:05Z [WARN] gitlab-sidekiq: Job queue depth exceeded threshold queue=repository_update depth=150 trace_id=req-2d3695
+2017-01-31T23:00:15Z [ERROR] gitlab-rails: Failed to update repository repository_id=1234 error="Timeout" trace_id=req-39dde8
+2017-01-31T23:00:25Z [CRITICAL] gitlab-rails: Database connection lost error="FATAL:  could not open file \"base/16384/1259\": No such file or directory" trace_id=req-a9af50
+2017-01-31T23:00:30Z [ERROR] gitlab-rails: Failed to fetch user data user_id=456 error="FATAL:  terminating connection due to administrator command" trace_id=req-3d2a0f
+2017-01-31T23:00:35Z [CRITICAL] gitlab-rails: Application error 500 error="ActiveRecord::StatementInvalid" trace_id=req-39dde8
+2017-01-31T23:00:40Z [ERROR] gitlab-sidekiq: Job failed job=repository_update error="ActiveRecord::StatementInvalid" trace_id=req-2d3695
+2017-01-31T23:00:45Z [WARN] gitlab-rails: High response times detected response_time=180ms trace_id=req-f03ad3
+2017-01-31T23:00:55Z [CRITICAL] gitlab-rails: Database connection error error="could not connect to server: Connection refused" trace_id=req-a9af50
+2017-01-31T23:01:00Z [ERROR] gitlab-rails: Failed to save issue issue_id=789 error="ActiveRecord::ConnectionNotEstablished" trace_id=req-3d2a0f
+2017-01-31T23:01:05Z [WARN] gitlab-sidekiq: High retry rate detected job=repository_update retries=3 trace_id=req-2d3695
+2017-01-31T23:01:10Z [ERROR] gitlab-rails: Failed to authenticate user user_id=123 error="ActiveRecord::ConnectionNotEstablished" trace_id=req-f03ad3
+2017-01-31T23:01:15Z [CRITICAL] gitlab-rails: Application crash 500 error="ActiveRecord::NoDatabaseError" trace_id=req-39dde8
+2017-01-31T23:01:20Z [ERROR] gitlab-sidekiq: Job failed job=issue_comment error="ActiveRecord::NoDatabaseError" trace_id=req-410149
+2017-01-31T23:01:25Z [CRITICAL] gitlab-rails: Database recovery failed error="pg_restore: [archiver (db)] could not read from input: end of file" trace_id=req-a9af50
+2017-01-31T23:01:30Z [ERROR] gitlab-rails: Failed to fetch project data project_id=432 error="ActiveRecord::NoDatabaseError" trace_id=req-f03ad3
+2017-01-31T23:01:35Z [WARN] gitlab-rails: High latency detected latency=250ms trace_id=req-2ce8cf
+2017-01-31T23:01:40Z [ERROR] gitlab-sidekiq: Job failed job=merge_request_update error="ActiveRecord::NoDatabaseError" trace_id=req-410149
+2017-01-31T23:01:45Z [CRITICAL] gitlab-rails: Application timeout error="ActiveRecord::ConnectionTimeoutError" trace_id=req-39dde8
+2017-01-31T23:01:50Z [ERROR] gitlab-rails: Failed to update user profile user_id=789 error="ActiveRecord::ConnectionNotEstablished" trace_id=req-2ce8cf
+2017-01-31T23:01:55Z [CRITICAL] gitlab-rails: Health check failed error="ActiveRecord::NoDatabaseError" trace_id=req-ca4b29

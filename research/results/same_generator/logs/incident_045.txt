@@ -1,0 +1,16 @@
+2018-08-23T00:00:00Z [WARN] web-server: Database query timeout for user authentication request trace_id=req-3d091c
+2018-08-23T00:00:05Z [ERROR] database: Connection pool reached maximum size of 50 trace_id=req-8ada90
+2018-08-23T00:01:10Z [CRITICAL] web-server: Failed to fetch build data, retrying... trace_id=req-3d091c
+2018-08-23T00:01:15Z [ERROR] database: Slow query detected: SELECT * FROM builds WHERE user_id = 12345 trace_id=req-689c09
+2018-08-23T00:01:20Z [INFO] web-server: Health check failed for database service trace_id=req-762838
+2018-08-23T00:02:00Z [WARN] web-server: Increased request latency to 5.2 seconds trace_id=req-7b6b08
+2018-08-23T00:02:05Z [ERROR] database: Failed to acquire connection within 30 seconds trace_id=req-6d6533
+2018-08-23T00:03:10Z [CRITICAL] web-server: Request failed with HTTP 503: Service Unavailable trace_id=req-7b6b08
+2018-08-23T00:03:15Z [ERROR] database: Connection reset by peer trace_id=req-222a45
+2018-08-23T00:04:00Z [WARN] web-server: Database connection retries exceeded trace_id=req-3d091c
+2018-08-23T00:04:05Z [ERROR] database: Lock wait timeout exceeded; try restarting transaction trace_id=req-2768af
+2018-08-23T00:04:10Z [CRITICAL] web-server: Application server shutting down due to critical database errors trace_id=req-b0e1ec
+2018-08-23T00:05:00Z [ERROR] web-server: HTTP 500 Internal Server Error for request trace_id=req-81d46c
+2018-08-23T00:05:05Z [INFO] monitoring: Alert fired for high database error rate trace_id=req-3d8fc9
+2018-08-23T00:06:00Z [ERROR] database: Too many connections trace_id=req-55e15a
+2018-08-23T00:06:05Z [CRITICAL] web-server: Database query failed, no retries left trace_id=req-81d46c

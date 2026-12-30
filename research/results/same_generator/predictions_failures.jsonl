@@ -1,0 +1,1 @@
+{"id": "incident_111", "error": "batch 1 (line 1): LLM parse failed (ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download)", "elapsed_s": 7.3, "date": "2026-11-30T10:36:56"}

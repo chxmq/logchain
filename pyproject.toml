@@ -9,7 +9,7 @@ description = "Chain-based root cause analysis with FastAPI backend and React fr
 requires-python = ">=3.11,<3.14"
 # What the web service needs at run time, and nothing else.  The container
 # image installs exactly this set, hash-pinned, from
-# app/backend/requirements.txt (generated: see "Dependencies" in the README).
+# app/backend/requirements.txt (generated: see "Tests" in the README).
 dependencies = [
   "fastapi==0.162.2",
   "uvicorn==0.54.0",
@@ -31,10 +31,15 @@ dev = [
   "ruff>=0.6",
 ]
 # The experiments import the Chroma-backed store from app/backend/app/database.py.
-# The service itself does not use it.
+# The service itself does not use it.  The Claude judge and reader use the
+# anthropic package.  SciPy re-derives the numbers
+# from research/results/; SciPy 1.18.0 needs Python 3.12 or later.
 research = [
   "chromadb==1.3.7",
   "requests>=2.33",
+  "scipy==1.18.0; python_version >= '3.12'",
+  "scipy>=1.17,<1.18; python_version < '3.12'",
+  "anthropic==2.14.0",
 ]
 
 [tool.uv]
@@ -60,7 +65,7 @@ filterwarnings = [
 [tool.ruff]
 line-length = 130
 target-version = "py311"
-extend-exclude = ["research", "archive"]
+extend-exclude = ["research"]
 
 [tool.ruff.lint]
 # pyflakes, pycodestyle, bugbear, async pitfalls, and the bandit security rules.

@@ -1,0 +1,24 @@
+2023-10-10T14:00:00Z [INFO] api-gateway: Received request to fetch project details project_id=12345 trace_id=req-68ba73
+2023-10-10T14:00:02Z [WARN] db-proxy: Query execution time exceeded expected threshold query_id=12345 trace_id=req-68ba73
+2023-10-10T14:00:03Z [ERROR] db-proxy: Failed to fetch ordered results from database query_id=12345 trace_id=req-68ba73
+2023-10-10T14:00:03Z [CRITICAL] api-gateway: Returning HTTP 500 for request trace_id=req-68ba73
+2023-10-10T14:00:05Z [INFO] api-gateway: Received request to fetch project details project_id=67890 trace_id=req-15c948
+2023-10-10T14:00:07Z [WARN] db-proxy: Query execution time exceeded expected threshold query_id=67890 trace_id=req-15c948
+2023-10-10T14:00:08Z [ERROR] db-proxy: Failed to fetch ordered results from database query_id=67890 trace_id=req-15c948
+2023-10-10T14:00:08Z [CRITICAL] api-gateway: Returning HTTP 500 for request trace_id=req-15c948
+2023-10-10T14:00:10Z [INFO] db-monitor: Detected anomaly in query execution times host=primary-db trace_id=req-632a8a
+2023-10-10T14:00:15Z [WARN] db-monitor: Replication lag detected between primary and replica-db1 host=replica-db1 trace_id=req-632a8a
+2023-10-10T14:00:20Z [ERROR] db-monitor: Inconsistency found between primary and replica-db2 host=replica-db2 trace_id=req-632a8a
+2023-10-10T14:00:25Z [CRITICAL] alert-manager: Alert fired for database inconsistency alert_id=alert-7i8j
+2023-10-10T14:00:30Z [INFO] api-gateway: Received request to fetch project details project_id=11223 trace_id=req-31ea36
+2023-10-10T14:00:32Z [WARN] db-proxy: Query execution time exceeded expected threshold query_id=11223 trace_id=req-31ea36
+2023-10-10T14:00:33Z [ERROR] db-proxy: Failed to fetch ordered results from database query_id=11223 trace_id=req-31ea36
+2023-10-10T14:00:33Z [CRITICAL] api-gateway: Returning HTTP 500 for request trace_id=req-31ea36
+2023-10-10T14:00:35Z [INFO] db-monitor: Detected anomaly in query execution times host=primary-db trace_id=req-aadea9
+2023-10-10T14:00:40Z [WARN] db-monitor: Replication lag detected between primary and replica-db3 host=replica-db3 trace_id=req-aadea9
+2023-10-10T14:00:45Z [ERROR] db-monitor: Inconsistency found between primary and replica-db4 host=replica-db4 trace_id=req-aadea9
+2023-10-10T14:00:50Z [CRITICAL] alert-manager: Alert fired for database inconsistency alert_id=alert-3o4p
+2023-10-10T14:00:55Z [INFO] api-gateway: Received request to fetch project details project_id=44556 trace_id=req-a47832
+2023-10-10T14:00:57Z [WARN] db-proxy: Query execution time exceeded expected threshold query_id=44556 trace_id=req-a47832
+2023-10-10T14:00:58Z [ERROR] db-proxy: Failed to fetch ordered results from database query_id=44556 trace_id=req-a47832
+2023-10-10T14:00:58Z [CRITICAL] api-gateway: Returning HTTP 500 for request trace_id=req-a47832

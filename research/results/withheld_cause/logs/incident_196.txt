@@ -1,0 +1,21 @@
+2023-10-05T14:23:01Z [INFO] nginx: client 192.168.1.100 "GET /api/v2/files/search HTTP/1.1" 408 Request Timeout trace_id=req-ed1626
+2023-10-05T14:23:02Z [WARN] api-gateway: request timed out, retrying trace_id=req-ed1626
+2023-10-05T14:23:10Z [ERROR] search-service: failed to connect to database, error=timeout trace_id=req-ed1626
+2023-10-05T14:23:15Z [WARN] api-gateway: request timed out, retrying trace_id=req-ed1626
+2023-10-05T14:23:30Z [ERROR] search-service: failed to connect to database, error=timeout trace_id=req-ed1626
+2023-10-05T14:23:35Z [CRITICAL] api-gateway: request timed out after 3 retries trace_id=req-ed1626
+2023-10-05T14:23:40Z [INFO] nginx: client 192.168.1.101 "GET /api/v2/files/search HTTP/1.1" 408 Request Timeout trace_id=req-1cbddb
+2023-10-05T14:23:41Z [WARN] api-gateway: request timed out, retrying trace_id=req-1cbddb
+2023-10-05T14:23:50Z [ERROR] search-service: failed to connect to database, error=timeout trace_id=req-1cbddb
+2023-10-05T14:24:00Z [WARN] api-gateway: request timed out, retrying trace_id=req-1cbddb
+2023-10-05T14:24:10Z [ERROR] search-service: failed to connect to database, error=timeout trace_id=req-1cbddb
+2023-10-05T14:24:15Z [CRITICAL] api-gateway: request timed out after 3 retries trace_id=req-1cbddb
+2023-10-05T14:24:30Z [INFO] nginx: client 192.168.1.102 "GET /api/v2/files/search HTTP/1.1" 408 Request Timeout trace_id=req-f6d235
+2023-10-05T14:24:31Z [WARN] api-gateway: request timed out, retrying trace_id=req-f6d235
+2023-10-05T14:24:40Z [ERROR] search-service: failed to connect to database, error=timeout trace_id=req-f6d235
+2023-10-05T14:24:50Z [WARN] api-gateway: request timed out, retrying trace_id=req-f6d235
+2023-10-05T14:25:00Z [ERROR] search-service: failed to connect to database, error=timeout trace_id=req-f6d235
+2023-10-05T14:25:05Z [CRITICAL] api-gateway: request timed out after 3 retries trace_id=req-f6d235
+2023-10-05T14:25:20Z [INFO] nginx: client 192.168.1.103 "GET /api/v2/files/search HTTP/1.1" 408 Request Timeout trace_id=req-c3705f
+2023-10-05T14:25:21Z [WARN] api-gateway: request timed out, retrying trace_id=req-c3705f
+2023-10-05T14:25:30Z [ERROR] search-service: failed to connect to database, error=timeout trace_id=req-c3705f

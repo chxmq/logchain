@@ -1,0 +1,22 @@
+2023-10-15T12:00:00Z [WARN] postgresql: High transaction queue depth detected queue_depth=500 trace_id=req-3f5f96
+2023-10-15T12:01:00Z [ERROR] postgresql: Connection timeout exceeded timeout=30s trace_id=req-3f5f96
+2023-10-15T12:02:00Z [CRITICAL] postgresql: Database read failure for table users error_code=500 trace_id=req-3f5f96
+2023-10-15T12:03:00Z [ERROR] application: Failed to fetch user data status_code=500 trace_id=req-3f5f96
+2023-10-15T12:04:00Z [WARN] postgresql: High transaction queue depth detected queue_depth=600 trace_id=req-6ef6b1
+2023-10-15T12:05:00Z [ERROR] postgresql: Connection timeout exceeded timeout=30s trace_id=req-6ef6b1
+2023-10-15T12:06:00Z [CRITICAL] postgresql: Database read failure for table projects error_code=500 trace_id=req-6ef6b1
+2023-10-15T12:07:00Z [ERROR] application: Failed to fetch project data status_code=500 trace_id=req-6ef6b1
+2023-10-15T12:08:00Z [WARN] postgresql: High transaction queue depth detected queue_depth=700 trace_id=req-258773
+2023-10-15T12:09:00Z [ERROR] postgresql: Connection timeout exceeded timeout=30s trace_id=req-258773
+2023-10-15T12:10:00Z [CRITICAL] postgresql: Database read failure for table issues error_code=500 trace_id=req-258773
+2023-10-15T12:11:00Z [ERROR] application: Failed to fetch issue data status_code=500 trace_id=req-258773
+2023-10-15T12:12:00Z [INFO] backup-service: Starting backup process for database trace_id=req-030159
+2023-10-15T12:13:00Z [ERROR] backup-service: Failed to complete backup error_code=101 trace_id=req-030159
+2023-10-15T12:14:00Z [CRITICAL] backup-service: No recent backups available last_backup_time=2023-10-14T12:00:00Z trace_id=req-030159
+2023-10-15T12:15:00Z [ERROR] application: Application health check failed status_code=503 trace_id=req-85e263
+2023-10-15T12:16:00Z [ERROR] postgresql: Database write failure for table commits error_code=500 trace_id=req-21fa77
+2023-10-15T12:17:00Z [CRITICAL] postgresql: Database read failure for table commits error_code=500 trace_id=req-593c45
+2023-10-15T12:18:00Z [ERROR] application: Failed to write commit data status_code=500 trace_id=req-21fa77
+2023-10-15T12:19:00Z [ERROR] application: Failed to read commit data status_code=500 trace_id=req-593c45
+2023-10-15T12:20:00Z [CRITICAL] postgresql: High transaction queue depth detected queue_depth=800 trace_id=req-dffb74
+2023-10-15T12:21:00Z [ERROR] postgresql: Connection timeout exceeded timeout=30s trace_id=req-dffb74

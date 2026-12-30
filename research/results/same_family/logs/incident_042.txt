@@ -1,0 +1,12 @@
+2023-01-01T00:05:00Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 1/4 is pending 2023-01-01T00:05:00Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 2/4 is pending
+2023-01-01T00:05:10Z [WARN] gke-nodepool-123: nodepool gke-nodepool-123 pod 1/4 is stuck waiting for container initialization 2023-01-01T00:05:15Z [WARN] gke-nodepool-123: nodepool gke-nodepool-123 pod 2/4 is stuck waiting for container initialization
+2023-01-01T00:05:20Z [ERROR] gke-nodepool-123: nodepool gke-nodepool-123 pod 1/4 failed to start container 2023-01-01T00:05:25Z [ERROR] gke-nodepool-123: nodepool gke-nodepool-123 pod 2/4 failed to start container
+2023-01-01T00:05:30Z [CRITICAL] gke-nodepool-123: gke-nodepool-123 pod 1/4 is terminating 2023-01-01T00:05:35Z [CRITICAL] gke-nodepool-123: gke-nodepool-123 pod 2/4 is terminating
+2023-01-01T00:05:40Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 1/4 deleted 2023-01-01T00:05:45Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 2/4 deleted
+2023-01-01T00:06:00Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 3/4 is pending 2023-01-01T00:06:05Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 4/4 is pending
+2023-01-01T00:06:15Z [ERROR] gke-nodepool-123: nodepool gke-nodepool-123 pod 3/4 failed to start container 2023-01-01T00:06:20Z [ERROR] gke-nodepool-123: nodepool gke-nodepool-123 pod 4/4 failed to start container
+2023-01-01T00:06:30Z [CRITICAL] gke-nodepool-123: gke-nodepool-123 pod 3/4 is terminating 2023-01-01T00:06:35Z [CRITICAL] gke-nodepool-123: gke-nodepool-123 pod 4/4 is terminating
+2023-01-01T00:07:00Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 3/4 deleted 2023-01-01T00:07:05Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 4/4 deleted
+2023-01-01T00:07:15Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 5/4 is pending 2023-01-01T00:07:20Z [INFO] gke-nodepool-123: gke-nodepool-123 pod 6/4 is pending
+2023-01-01T00:07:30Z [ERROR] gke-nodepool-123: nodepool gke-nodepool-123 pod 5/4 failed to start container
+2023-01-01T00:07:35Z [ERROR] gke-nodepool-123: nodepool gke-nodepool-123 pod 6/4 failed to start container

@@ -1,0 +1,21 @@
+2023-10-10T12:00:00Z [INFO] cilium-agent: Initializing Cilium with new configuration version=1.12.0 trace_id=req-0d26d8
+2023-10-10T12:01:00Z [WARN] cilium-agent: No network policy rules found, defaulting to deny-all trace_id=req-0d26d8
+2023-10-10T12:02:00Z [ERROR] cilium-operator: Failed to apply network rules: context deadline exceeded trace_id=req-0d26d8
+2023-10-10T12:03:00Z [CRITICAL] cilium-agent: Unable to establish network connectivity with peers: all endpoints unreachable trace_id=req-0d26d8
+2023-10-10T12:04:00Z [ERROR] kubelet: Container failed to start: network plugin failed to set up pod sandbox "default/example-pod": network is unreachable trace_id=req-0d26d8
+2023-10-10T12:05:00Z [WARN] cilium-operator: Retrying network rule application in 10 seconds trace_id=req-f9f3a1
+2023-10-10T12:06:00Z [ERROR] cilium-agent: Health check failed for endpoint 1234: connection refused trace_id=req-f9f3a1
+2023-10-10T12:07:00Z [CRITICAL] cilium-agent: Endpoint 1234 timed out waiting for network policy: no rules found trace_id=req-f9f3a1
+2023-10-10T12:08:00Z [ERROR] cilium-operator: Failed to apply network rules: context deadline exceeded trace_id=req-f9f3a1
+2023-10-10T12:09:00Z [WARN] cilium-agent: High queue depth detected on node1: 12345 packets trace_id=req-f66bf5
+2023-10-10T12:10:00Z [ERROR] kubelet: Container failed to start: network plugin failed to set up pod sandbox "default/example-pod": network is unreachable trace_id=req-f66bf5
+2023-10-10T12:11:00Z [CRITICAL] cilium-agent: Unable to establish network connectivity with peers: all endpoints unreachable trace_id=req-f66bf5
+2023-10-10T12:12:00Z [ERROR] cilium-operator: Retrying network rule application in 10 seconds trace_id=req-f66bf5
+2023-10-10T12:13:00Z [WARN] cilium-agent: Latency spike detected: 5000ms for endpoint 1234 trace_id=req-fcd338
+2023-10-10T12:14:00Z [ERROR] cilium-agent: Health check failed for endpoint 1234: connection refused trace_id=req-fcd338
+2023-10-10T12:15:00Z [CRITICAL] cilium-agent: Endpoint 1234 timed out waiting for network policy: no rules found trace_id=req-fcd338
+2023-10-10T12:16:00Z [ERROR] cilium-operator: Failed to apply network rules: context deadline exceeded trace_id=req-fcd338
+2023-10-10T12:17:00Z [WARN] cilium-agent: High queue depth detected on node2: 12345 packets trace_id=req-fcd338
+2023-10-10T12:18:00Z [ERROR] kubelet: Container failed to start: network plugin failed to set up pod sandbox "default/example-pod": network is unreachable trace_id=req-fcd338
+2023-10-10T12:19:00Z [CRITICAL] cilium-agent: Unable to establish network connectivity with peers: all endpoints unreachable trace_id=req-fcd338
+2023-10-10T12:20:00Z [ERROR] cilium-operator: Retrying network rule application in 10 seconds trace_id=req-fcd338

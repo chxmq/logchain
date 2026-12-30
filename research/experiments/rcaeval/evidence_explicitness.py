@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Evidence explicitness (E) for the 361 log-bearing RCAEval cases.
+Evidence explicitness (E) for the 360 log-bearing RCAEval cases.
 
 The central claim is that measured RCA accuracy tracks how
 explicitly the telemetry states the root cause (E).  On the synthetic
@@ -19,8 +19,8 @@ relation to accuracy:
           higher rate after injection than before ("writes its cause into its
           own logs").
 
-Windows, ERROR inference, and service matching are the ones experiment 10
-(run_experiment.py) uses.  Reads logs.csv straight from the Zenodo zips, so
+Windows, ERROR inference, and service matching are the ones
+run_experiment.py uses.  Reads logs.csv straight from the Zenodo zips, so
 the ~36 GB extraction is not needed.
 
 Caveat: E_svc and the mention-attribution ranking both
@@ -46,13 +46,7 @@ from pathlib import Path
 from scipy.stats import kruskal, mannwhitneyu, spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_experiment import CONFIG, DATA_DIR, OUT_DIR, infer_level, parse_fault_dir, service_hit
-
-csv.field_size_limit(sys.maxsize)
-
-FAULT_CLASS = {"f1": "code", "f2": "code", "f3": "code", "f4": "code", "f5": "code",
-               "loss": "packet loss", "socket": "socket/delay", "delay": "socket/delay",
-               "cpu": "cpu/mem/disk", "mem": "cpu/mem/disk", "disk": "cpu/mem/disk"}
+from run_experiment import CONFIG, DATA_DIR, FAULT_CLASS, OUT_DIR, infer_level, parse_fault_dir, service_hit
 
 
 def case_evidence(fh, inject_ts: int, gt: str) -> dict:
@@ -133,18 +127,23 @@ def summarize(rows: list, out_path: Path):
     resource = [r["E_svc"] for r in by_class["cpu/mem/disk"]]
     tests = {
         "kruskal_E_svc_across_classes_p": kruskal(*[[r["E_svc"] for r in rs] for rs in by_class.values()]).pvalue,
-        "mannwhitney_E_svc_code_vs_resource_p": mannwhitneyu(code, resource, alternative="greater").pvalue,
+        "mannwhitney_E_svc_code_vs_resource_p": mannwhitneyu(code, resource, alternative="two-sided").pvalue,
         "spearman_E_svc_vs_graph_avg5": dict(zip(("rho", "p"), spearmanr(
             [r["E_svc"] for r in rows], [r["graph_avg5"] for r in rows]))),
         "spearman_E_svc_vs_mention_avg5": dict(zip(("rho", "p"), spearmanr(
             [r["E_svc"] for r in rows], [r["mention_avg5"] for r in rows]))),
     }
+    # a description, not a test: the same correlations inside each system (Online Boutique, Sock Shop, Train Ticket)
+    of_system = lambda s: [r for r in rows if r["case"].split("/")[0].endswith("-" + s)]
+    within = {s: {"n": len(of_system(s)), **{v: round(float(spearmanr([r["E_svc"] for r in of_system(s)], [r[f"{v}_avg5"] for r in of_system(s)])[0]), 4)
+                                             for v in ("graph", "mention")}} for s in ("OB", "SS", "TT")}
     report = {"description": __doc__.strip().splitlines()[0], "n": len(rows),
               "window_seconds": CONFIG["window_seconds"], "by_class": summary,
               "fault_order_by_accuracy_matches_E": [c for c, _ in sorted(summary.items(), key=lambda kv: -kv[1]["E_svc_mean"])]
               == [c for c, _ in sorted(summary.items(), key=lambda kv: -kv[1]["graph_avg5"])],
               "tests": {k: (float(f"{v:.3g}") if isinstance(v, float) else
                             {kk: float(f"{float(vv):.3g}") for kk, vv in v.items()}) for k, v in tests.items()},
+              "spearman_within_system": within,
               "cases": rows}
     out_path.write_text(json.dumps(report, indent=2))
     print(json.dumps({k: v for k, v in report.items() if k != "cases"}, indent=2))

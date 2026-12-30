@@ -1,0 +1,40 @@
+{
+  "folds": 4,
+  "seed": 42,
+  "n": 250,
+  "changed_neighbour": 54,
+  "ranking_check": {
+    "loo_top1_matches_recorded": 250,
+    "n": 250,
+    "median_abs_distance_error": 0.0991
+  },
+  "by_judge": {
+    "claude": {
+      "n": 250,
+      "rag_minus_pipe_loo": -0.03876,
+      "p_loo": 6.62e-16,
+      "rag_minus_pipe_4fold": -0.03512,
+      "p_4fold": 1.33e-13,
+      "changed_n": 54,
+      "regeneration_drift_loo_local_minus_recorded": 0.004259
+    },
+    "llama": {
+      "n": 250,
+      "rag_minus_pipe_loo": -0.0452,
+      "p_loo": 1.4e-07,
+      "rag_minus_pipe_4fold": -0.0392,
+      "p_4fold": 4.78e-06,
+      "changed_n": 54,
+      "regeneration_drift_loo_local_minus_recorded": -0.005556
+    },
+    "qwen": {
+      "n": 250,
+      "rag_minus_pipe_loo": -0.0242,
+      "p_loo": 0.0123,
+      "rag_minus_pipe_4fold": -0.0178,
+      "p_4fold": 0.0657,
+      "changed_n": 54,
+      "regeneration_drift_loo_local_minus_recorded": -0.014815
+    }
+  }
+}

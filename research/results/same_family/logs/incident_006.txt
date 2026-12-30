@@ -1,0 +1,15 @@
+2012-02-29T00:00:00Z [INFO] azure-pipelines: Pipeline failed with status code 500; trace_id=req-0123
+2012-02-29T00:01:00Z [INFO] azure-pipelines: Error 500 occurred on task 'azure-pipelines-task-1'; trace_id=req-0123
+2012-02-29T00:02:00Z [INFO] azure-pipelines: Queue depth increased to 10; trace_id=req-0123
+2012-02-29T00:03:00Z [WARN] azure-pipelines: Retries exceeded for task 'azure-pipelines-task-1'; trace_id=req-0123
+2012-02-29T00:04:00Z [ERROR] azure-pipelines: Service 'azure-pipelines' is down; trace_id=req-0123
+2012-02-29T00:05:00Z [INFO] azure-monitoring: Alert fired for 'azure-pipelines' service; trace_id=req-0123
+2012-02-29T00:06:00Z [CRITICAL] azure-monitoring: Global Azure services unavailable; trace_id=req-0123
+2012-02-29T00:30:00Z [INFO] azure-networking: Incoming traffic blocked due to 'azure-pipelines' service failure; trace_id=req-0123
+2012-02-29T00:45:00Z [INFO] azure-database: Database connection timeouts occurred; trace_id=req-0123
+2012-02-29T01:00:00Z [INFO] azure-engineering: Engineering team alerted to service failure; trace_id=req-0123
+2012-02-29T01:15:00Z [INFO] azure-networking: Network latency increased to 500ms; trace_id=req-0123
+2012-02-29T01:30:00Z [INFO] azure-monitoring: Service 'azure-pipelines' restored; trace_id=req-0123
+2012-02-29T01:45:00Z [INFO] azure-engineering: Restoration of 'azure-pipelines' service completed; trace_id=req-0123
+2012-02-29T02:00:00Z [INFO] azure-networking: Network latency decreased to 100ms; trace_id=req-0123
+2012-02-29T02:30:00Z [INFO] azure-monitoring: Alert fired for 'azure-pipelines' service (resolved); trace_id=req-0123

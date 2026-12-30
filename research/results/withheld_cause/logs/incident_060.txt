@@ -1,0 +1,19 @@
+2021-10-04T15:00:00Z [WARN] messaging-service: Message delivery timeout exceeded trace_id=req-d2e7d8
+2021-10-04T15:00:01Z [ERROR] storage-engine: Failed to write message to database, error_code=1012 trace_id=req-d2e7d8
+2021-10-04T15:00:03Z [INFO] load-balancer: Increased retry attempts for service messaging-service trace_id=req-d2e7d8
+2021-10-04T15:00:05Z [CRITICAL] health-checker: Messaging-service is down, failing health checks trace_id=req-083d40
+2021-10-04T15:00:07Z [ERROR] messaging-service: Unable to connect to storage-engine, error_code=2001 trace_id=req-bced56
+2021-10-04T15:00:08Z [WARN] notification-service: Failed to send delivery receipt for message_id=987654321 trace_id=req-bced56
+2021-10-04T15:00:10Z [ERROR] storage-engine: Connection pool exhausted, max_connections_reached trace_id=req-bced56
+2021-10-04T15:00:11Z [CRITICAL] monitoring-alerts: High queue depth detected in messaging-service, queue_size=987 trace_id=req-b11486
+2021-10-04T15:00:13Z [ERROR] api-gateway: HTTP 503 Service Unavailable from messaging-service trace_id=req-d2e7d8
+2021-10-04T15:00:15Z [WARN] load-balancer: Redirecting traffic to backup messaging-service instances trace_id=req-4f7b84
+2021-10-04T15:00:17Z [ERROR] storage-engine: Failed to read message from database, error_code=1013 trace_id=req-18dbf4
+2021-10-04T15:00:19Z [CRITICAL] health-checker: Storage-engine is down, failing health checks trace_id=req-64f639
+2021-10-04T15:00:21Z [ERROR] messaging-service: Failed to fetch message from storage-engine, error_code=2002 trace_id=req-18dbf4
+2021-10-04T15:00:23Z [CRITICAL] monitoring-alerts: High latency detected in api-gateway, response_time=3000ms trace_id=req-6092b9
+2021-10-04T15:00:25Z [ERROR] notification-service: Failed to send delivery receipt for message_id=987654321 trace_id=req-18dbf4
+2021-10-04T15:00:27Z [CRITICAL] monitoring-alerts: High queue depth detected in storage-engine, queue_size=876 trace_id=req-675f4a
+2021-10-04T15:00:29Z [ERROR] api-gateway: HTTP 503 Service Unavailable from messaging-service trace_id=req-bced56
+2021-10-04T15:00:31Z [CRITICAL] monitoring-alerts: High latency detected in storage-engine, response_time=5000ms trace_id=req-8d7291
+2021-10-04T15:00:33Z [ERROR] messaging-service: Failed to connect to notification-service, error_code=3001 trace_id=req-d2e7d8

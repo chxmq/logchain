@@ -1,0 +1,21 @@
+2022-10-14T06:30:00Z [WARN] write-api-frontend: Increased request queue depth detected queue_depth=1200 trace_id=req-3dbbaa
+2022-10-14T06:31:00Z [ERROR] write-api-frontend: Request timed out request_id=rq-f37804 trace_id=req-3dbbaa
+2022-10-14T06:31:05Z [CRITICAL] write-api-frontend: Deadlock detected in RPC library trace_id=req-3dbbaa
+2022-10-14T06:31:10Z [WARN] write-api-frontend: Elevated error rates observed error_rate=0.15 trace_id=req-3dbbaa
+2022-10-14T06:31:15Z [ERROR] write-api-frontend: Failed to process request due to deadlock request_id=rq-85a93c trace_id=req-3dbbaa
+2022-10-14T06:31:20Z [INFO] logging-service: Increased log volume detected volume=5000 logs/s trace_id=req-efb9cd
+2022-10-14T06:31:25Z [WARN] logging-service: Latency spike in log processing latency=2000ms trace_id=req-efb9cd
+2022-10-14T06:31:30Z [ERROR] logging-service: Failed to write logs to backend error_code=500 trace_id=req-efb9cd
+2022-10-14T06:31:35Z [CRITICAL] write-api-frontend: System resource exhaustion detected trace_id=req-3dbbaa
+2022-10-14T06:31:40Z [WARN] write-api-frontend: Retrying request request_id=rq-f37804 attempt=2 trace_id=req-3dbbaa
+2022-10-14T06:31:45Z [ERROR] logging-service: Health check failed for backend service service=bigquery-storage trace_id=req-efb9cd
+2022-10-14T06:31:50Z [INFO] write-api-frontend: Request processed successfully request_id=rq-629588 trace_id=req-2d5d93
+2022-10-14T06:31:55Z [WARN] write-api-frontend: Elevated error rates observed error_rate=0.20 trace_id=req-2d5d93
+2022-10-14T06:32:00Z [ERROR] write-api-frontend: Failed to process request due to deadlock request_id=rq-90efd7 trace_id=req-2d5d93
+2022-10-14T06:32:05Z [CRITICAL] write-api-frontend: System resource exhaustion detected trace_id=req-2d5d93
+2022-10-14T06:32:10Z [WARN] logging-service: Latency spike in log processing latency=3000ms trace_id=req-f343f9
+2022-10-14T06:32:15Z [ERROR] logging-service: Failed to write logs to backend error_code=500 trace_id=req-f343f9
+2022-10-14T06:32:20Z [CRITICAL] write-api-frontend: Deadlock detected in RPC library trace_id=req-2d5d93
+2022-10-14T06:32:25Z [ERROR] write-api-frontend: Request timed out request_id=rq-39ed78 trace_id=req-2d5d93
+2022-10-14T06:32:30Z [CRITICAL] write-api-frontend: System resource exhaustion detected trace_id=req-2d5d93
+2022-10-14T06:32:35Z [ERROR] logging-service: Health check failed for backend service service=bigquery-storage trace_id=req-f343f9

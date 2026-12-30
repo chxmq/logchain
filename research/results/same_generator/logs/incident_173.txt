@@ -1,0 +1,21 @@
+2023-10-05T14:30:00Z [WARN] load-balancer: High request queue depth detected queue_depth=1200 trace_id=req-1417a2
+2023-10-05T14:30:15Z [ERROR] web-server: Request timeout exceeded request_id=rq-6bcbda trace_id=req-1417a2
+2023-10-05T14:30:30Z [CRITICAL] load-balancer: Load balancer health check failed status_code=503 trace_id=req-1417a2
+2023-10-05T14:30:45Z [ERROR] web-server: High latency response detected response_time=3000ms trace_id=req-f4e39f
+2023-10-05T14:31:00Z [WARN] database: Connection pool exhausted connections=200 trace_id=req-f4e39f
+2023-10-05T14:31:15Z [INFO] api-gateway: Retry attempt 1 for request request_id=rq-f85187 trace_id=req-f4e39f
+2023-10-05T14:31:30Z [ERROR] api-gateway: Retry attempt 2 for request request_id=rq-f85187 trace_id=req-f4e39f
+2023-10-05T14:31:45Z [CRITICAL] load-balancer: Load balancer health check failed status_code=503 trace_id=req-f4e39f
+2023-10-05T14:32:00Z [ERROR] web-server: Request timeout exceeded request_id=rq-aeb0ca trace_id=req-3d5411
+2023-10-05T14:32:15Z [WARN] database: Slow query detected query_time=4000ms trace_id=req-3d5411
+2023-10-05T14:32:30Z [ERROR] api-gateway: Request failed status_code=504 trace_id=req-3d5411
+2023-10-05T14:32:45Z [CRITICAL] load-balancer: Load balancer health check failed status_code=503 trace_id=req-3d5411
+2023-10-05T14:33:00Z [ERROR] web-server: Request timeout exceeded request_id=rq-eb5bee trace_id=req-1f554e
+2023-10-05T14:33:15Z [WARN] database: Connection pool exhausted connections=200 trace_id=req-1f554e
+2023-10-05T14:33:30Z [ERROR] api-gateway: Retry attempt 1 for request request_id=rq-eb5bee trace_id=req-1f554e
+2023-10-05T14:33:45Z [ERROR] api-gateway: Retry attempt 2 for request request_id=rq-eb5bee trace_id=req-1f554e
+2023-10-05T14:34:00Z [CRITICAL] load-balancer: Load balancer health check failed status_code=503 trace_id=req-1f554e
+2023-10-05T14:34:15Z [CRITICAL] monitoring: DDoS detected incoming_requests=10000 threshold=5000 trace_id=req-1f554e
+2023-10-05T14:34:30Z [ERROR] web-server: Request timeout exceeded request_id=rq-aeb0ca trace_id=req-1f554e
+2023-10-05T14:34:45Z [WARN] database: Connection pool exhausted connections=200 trace_id=req-1f554e
+2023-10-05T14:35:00Z [CRITICAL] load-balancer: Load balancer health check failed status_code=503 trace_id=req-1f554e

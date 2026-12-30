@@ -1,0 +1,23 @@
+{
+  "judge": "claude",
+  "n": 200,
+  "boot_n": 10000,
+  "seed": 42,
+  "mean_first_run": 0.1445,
+  "mean_second_run": 0.1413,
+  "mean_difference": -0.0032,
+  "mean_difference_ci95": [
+    -0.0092,
+    0.0027
+  ],
+  "mean_abs_difference": 0.0247,
+  "mean_abs_difference_ci95": [
+    0.0201,
+    0.0296
+  ],
+  "identical_texts": 79,
+  "mean_abs_difference_identical": 0.0146,
+  "mean_abs_difference_different": 0.0313,
+  "spearman": 0.845,
+  "source": "results/accuracy/{predictions,predictions_repeat}.jsonl, repeat_judged_claude.jsonl"
+}

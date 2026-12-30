@@ -1,0 +1,22 @@
+2023-10-10T14:00:00Z [INFO] filestore-api: Received request for project-id=proj-1234 trace_id=req-21e820
+2023-10-10T14:00:01Z [WARN] filestore-api: API request queue depth exceeded threshold: 500 trace_id=req-21e820
+2023-10-10T14:00:02Z [ERROR] filestore-api: Request failed with error code 429: Too Many Requests trace_id=req-21e820
+2023-10-10T14:00:03Z [INFO] filestore-api: Received request for project-id=proj-5678 trace_id=req-76f3ed
+2023-10-10T14:00:04Z [ERROR] filestore-api: Request failed with error code 429: Too Many Requests trace_id=req-76f3ed
+2023-10-10T14:00:05Z [WARN] filestore-api: API request queue depth exceeded threshold: 600 trace_id=req-76f3ed
+2023-10-10T14:00:06Z [CRITICAL] filestore-api: Global throttling applied, API requests timed out trace_id=req-21e820
+2023-10-10T14:00:07Z [CRITICAL] filestore-api: Global throttling applied, API requests timed out trace_id=req-76f3ed
+2023-10-10T14:00:08Z [WARN] filestore-api: Health-check failed for instance fs-12345: timeout trace_id=req-d6daff
+2023-10-10T14:00:09Z [ERROR] filestore-api: Request failed with error code 503: Service Unavailable trace_id=req-3e3db2
+2023-10-10T14:00:10Z [ERROR] filestore-api: Request failed with error code 503: Service Unavailable trace_id=req-3e3db2
+2023-10-10T14:00:11Z [WARN] filestore-api: API request queue depth exceeded threshold: 700 trace_id=req-3e3db2
+2023-10-10T14:00:12Z [CRITICAL] filestore-api: Global throttling applied, API requests timed out trace_id=req-3e3db2
+2023-10-10T14:00:13Z [ERROR] filestore-api: Request failed with error code 429: Too Many Requests trace_id=req-01adc0
+2023-10-10T14:00:14Z [WARN] filestore-api: API request queue depth exceeded threshold: 800 trace_id=req-01adc0
+2023-10-10T14:00:15Z [CRITICAL] filestore-api: Global throttling applied, API requests timed out trace_id=req-01adc0
+2023-10-10T14:00:16Z [CRITICAL] filestore-api: Health-check failed for instance fs-67890: timeout trace_id=req-c04778
+2023-10-10T14:00:17Z [ERROR] filestore-api: Request failed with error code 503: Service Unavailable trace_id=req-7e4735
+2023-10-10T14:00:18Z [WARN] filestore-api: API request queue depth exceeded threshold: 900 trace_id=req-7e4735
+2023-10-10T14:00:19Z [CRITICAL] filestore-api: Global throttling applied, API requests timed out trace_id=req-7e4735
+2023-10-10T14:00:20Z [ERROR] filestore-api: Request failed with error code 429: Too Many Requests trace_id=req-cdf320
+2023-10-10T14:00:21Z [CRITICAL] filestore-api: Global throttling applied, API requests timed out trace_id=req-cdf320

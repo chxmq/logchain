@@ -1,0 +1,17 @@
+2014-07-01T00:00:00Z [WARN] load-balancer: High request queue depth detected, current depth: 342 trace_id=req-7dd40d  
+2014-07-01T00:00:03Z [ERROR] web-server: Connection timeout to backend service, retrying... trace_id=req-7dd40d  
+2014-07-01T00:00:07Z [CRITICAL] database: Connection refused from 192.168.1.23 trace_id=req-f8168e  
+2014-07-01T00:00:10Z [ERROR] web-server: Backend service failed to respond within timeout, status code: 503 trace_id=req-7dd40d  
+2014-07-01T00:00:15Z [WARN] load-balancer: Health check failure for backend node 192.168.1.23 trace_id=req-133116  
+2014-07-01T00:00:20Z [ERROR] database: Connection timeout to master node, retrying... trace_id=req-f8168e  
+2014-07-01T00:00:25Z [CRITICAL] web-server: High latency detected in request processing, current latency: 8.5s trace_id=req-e7ed78  
+2014-07-01T00:00:30Z [ERROR] database: Failed to establish connection after retries trace_id=req-f8168e  
+2014-07-01T00:00:35Z [WARN] web-server: Increased error rate detected, current rate: 15% trace_id=req-5a3975  
+2014-07-01T00:00:40Z [ERROR] cache-service: Failed to retrieve data from backend store, status code: 500 trace_id=req-711752  
+2014-07-01T00:00:45Z [CRITICAL] web-server: Unable to serve request, internal server error trace_id=req-e7ed78  
+2014-07-01T00:00:50Z [ERROR] database: Connection failed from 192.168.1.24, retrying... trace_id=req-3b9db9  
+2014-07-01T00:00:55Z [WARN] load-balancer: Health check failure for backend node 192.168.1.24 trace_id=req-1ff2ab  
+2014-07-01T00:01:00Z [ERROR] cache-service: Failed to connect to database, retrying... trace_id=req-711752  
+2014-07-01T00:01:05Z [CRITICAL] web-server: High error rate detected, current rate: 30% trace_id=req-5a3975  
+2014-07-01T00:01:10Z [ERROR] database: Connection timeout to replica node, retrying... trace_id=req-3b9db9  
+2014-07-01T00:01:15Z [WARN] load-balancer: All backend nodes marked unhealthy, routing to backup servers trace_id=req-1ff2ab

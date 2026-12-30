@@ -1,0 +1,18 @@
+2023-10-05T14:23:15Z [WARN] api-gateway: request timeout trace_id=req-816de4  
+2023-10-05T14:23:20Z [ERROR] scheduler-service: failed to process task, retrying... attempt=1 trace_id=req-b36f14  
+2023-10-05T14:24:05Z [CRITICAL] alert-manager: health-check failed for service 'notification-engine' status_code=500 trace_id=req-7bdba3  
+2023-10-05T14:24:10Z [ERROR] api-gateway: request timeout trace_id=req-a5ba40  
+2023-10-05T14:24:25Z [WARN] notification-engine: queue depth exceeded threshold current_depth=120 max_depth=100 trace_id=req-c4e91d  
+2023-10-05T14:25:15Z [ERROR] scheduler-service: failed to process task, retrying... attempt=2 trace_id=req-b36f14  
+2023-10-05T14:26:00Z [CRITICAL] alert-manager: health-check failed for service 'notification-engine' status_code=500 trace_id=req-8dce15  
+2023-10-05T14:26:10Z [ERROR] api-gateway: request timeout trace_id=req-eaf7c3  
+2023-10-05T14:27:00Z [WARN] notification-engine: queue depth exceeded threshold current_depth=130 max_depth=100 trace_id=req-b6f87c  
+2023-10-05T14:27:30Z [ERROR] scheduler-service: failed to process task, retrying... attempt=3 trace_id=req-b36f14  
+2023-10-05T14:28:00Z [CRITICAL] alert-manager: health-check failed for service 'notification-engine' status_code=500 trace_id=req-ac219b  
+2023-10-05T14:28:35Z [ERROR] api-gateway: request timeout trace_id=req-0afcf4  
+2023-10-05T14:29:15Z [WARN] notification-engine: queue depth exceeded threshold current_depth=140 max_depth=100 trace_id=req-a32a2d  
+2023-10-05T14:30:00Z [CRITICAL] alert-manager: health-check failed for service 'notification-engine' status_code=500 trace_id=req-f0c46c  
+2023-10-05T14:31:00Z [ERROR] scheduler-service: task processing failed after retries max_attempts_reached trace_id=req-b36f14  
+2023-10-05T14:32:00Z [CRITICAL] alert-manager: health-check failed for service 'notification-engine' status_code=500 trace_id=req-178268  
+2023-10-05T14:33:15Z [ERROR] api-gateway: request timeout trace_id=req-08d69c  
+2023-10-05T14:34:00Z [CRITICAL] alert-manager: health-check failed for service 'notification-engine' status_code=500 trace_id=req-b23770

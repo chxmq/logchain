@@ -1,0 +1,19 @@
+2023-10-15T14:00:00Z [INFO] api-gateway: Request received for order placement user_id=1234 trace_id=req-089a44  
+2023-10-15T14:00:05Z [WARN] trading-engine: Order processing delay detected, current queue depth 50 orders trace_id=req-089a44  
+2023-10-15T14:00:10Z [ERROR] order-executor: Timeout while executing order id=6789, retrying... attempt=1 trace_id=req-089a44  
+2023-10-15T14:00:20Z [INFO] api-gateway: Request received for market data symbol=NIFTY trace_id=req-2792fc  
+2023-10-15T14:00:25Z [WARN] trading-engine: Order processing delay detected, current queue depth 60 orders trace_id=req-2792fc  
+2023-10-15T14:00:30Z [ERROR] order-executor: Timeout while executing order id=7890, retrying... attempt=1 trace_id=req-2792fc  
+2023-10-15T14:00:40Z [ERROR] order-executor: Timeout while executing order id=6789, retrying... attempt=2 trace_id=req-089a44  
+2023-10-15T14:00:45Z [CRITICAL] health-monitor: trading-engine is experiencing high latency, current response time 3.5s threshold=2s trace_id=req-49fa19  
+2023-10-15T14:00:50Z [ERROR] order-executor: Timeout while executing order id=7890, retrying... attempt=2 trace_id=req-2792fc  
+2023-10-15T14:00:55Z [WARN] api-gateway: Request received for order placement user_id=5678 trace_id=req-b39859  
+2023-10-15T14:01:00Z [ERROR] trading-engine: Failed to process request, error code 504 gateway timeout trace_id=req-b39859  
+2023-10-15T14:01:05Z [CRITICAL] health-monitor: api-gateway is experiencing high response times, current average 2.8s threshold=2s trace_id=req-c2f852  
+2023-10-15T14:01:10Z [ERROR] order-executor: Timeout while executing order id=6789, retrying... attempt=3 trace_id=req-089a44  
+2023-10-15T14:01:15Z [WARN] api-gateway: Request received for market data symbol=BANKNIFTY trace_id=req-31b510  
+2023-10-15T14:01:20Z [ERROR] trading-engine: Failed to process request, error code 504 gateway timeout trace_id=req-31b510  
+2023-10-15T14:01:25Z [CRITICAL] health-monitor: order-executor is experiencing high retry rates, current rate=5/min threshold=2/min trace_id=req-b0d04f  
+2023-10-15T14:01:30Z [ERROR] order-executor: Timeout while executing order id=7890, retrying... attempt=3 trace_id=req-2792fc  
+2023-10-15T14:01:35Z [CRITICAL] alert-manager: Trading system performance degraded, high latency and timeouts detected trace_id=req-9420ca  
+2023-10-15T14:01:40Z [ERROR] order-executor: Timeout while executing order id=6789, retrying... attempt=4 trace_id=req-089a44

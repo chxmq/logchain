@@ -1,0 +1,357 @@
+{
+  "pipeline": {
+    "claude": {
+      "n_scored": 250,
+      "mean": 0.1548,
+      "mean_ci95": [
+        0.1428,
+        0.1672
+      ],
+      "acc@0.7": 0.0,
+      "acc@0.7_ci95": [
+        0,
+        0
+      ],
+      "acc@0.5": 0.016,
+      "strata": {
+        "real_logs": {
+          "n": 50,
+          "mean": 0.2048
+        },
+        "synthetic_logs": {
+          "n": 200,
+          "mean": 0.1424
+        },
+        "real_vs_synth_mannwhitney_p": 0.0062169610334531136
+      },
+      "by_category": {
+        "CI-CD": {
+          "n": 4,
+          "mean": 0.2375
+        },
+        "Cloud": {
+          "n": 4,
+          "mean": 0.1425
+        },
+        "Configuration": {
+          "n": 9,
+          "mean": 0.2278
+        },
+        "Database": {
+          "n": 55,
+          "mean": 0.1518
+        },
+        "Infrastructure": {
+          "n": 80,
+          "mean": 0.1524
+        },
+        "Memory": {
+          "n": 9,
+          "mean": 0.15
+        },
+        "Network": {
+          "n": 28,
+          "mean": 0.1643
+        },
+        "Security": {
+          "n": 17,
+          "mean": 0.1412
+        },
+        "Software": {
+          "n": 44,
+          "mean": 0.142
+        }
+      },
+      "by_E_tier": {
+        "E<0.10": {
+          "n": 180,
+          "mean": 0.1347
+        },
+        "0.10<=E<0.20": {
+          "n": 40,
+          "mean": 0.1812
+        },
+        "0.20<=E<0.35": {
+          "n": 27,
+          "mean": 0.2341
+        },
+        "E>=0.35": {
+          "n": 3,
+          "mean": 0.3
+        }
+      }
+    },
+    "llama": {
+      "n_scored": 250,
+      "mean": 0.1868,
+      "mean_ci95": [
+        0.164,
+        0.2108
+      ],
+      "acc@0.7": 0.032,
+      "acc@0.7_ci95": [
+        0.012,
+        0.056
+      ],
+      "acc@0.5": 0.088,
+      "strata": {
+        "real_logs": {
+          "n": 50,
+          "mean": 0.294
+        },
+        "synthetic_logs": {
+          "n": 200,
+          "mean": 0.16
+        },
+        "real_vs_synth_mannwhitney_p": 3.85077599503435e-05
+      },
+      "by_category": {
+        "CI-CD": {
+          "n": 4,
+          "mean": 0.375
+        },
+        "Cloud": {
+          "n": 4,
+          "mean": 0.1
+        },
+        "Configuration": {
+          "n": 9,
+          "mean": 0.3111
+        },
+        "Database": {
+          "n": 55,
+          "mean": 0.1855
+        },
+        "Infrastructure": {
+          "n": 80,
+          "mean": 0.1675
+        },
+        "Memory": {
+          "n": 9,
+          "mean": 0.1556
+        },
+        "Network": {
+          "n": 28,
+          "mean": 0.2321
+        },
+        "Security": {
+          "n": 17,
+          "mean": 0.1824
+        },
+        "Software": {
+          "n": 44,
+          "mean": 0.1682
+        }
+      },
+      "by_E_tier": {
+        "E<0.10": {
+          "n": 180,
+          "mean": 0.1428
+        },
+        "0.10<=E<0.20": {
+          "n": 40,
+          "mean": 0.2525
+        },
+        "0.20<=E<0.35": {
+          "n": 27,
+          "mean": 0.3444
+        },
+        "E>=0.35": {
+          "n": 3,
+          "mean": 0.5333
+        }
+      }
+    },
+    "qwen": {
+      "n_scored": 250,
+      "mean": 0.3112,
+      "mean_ci95": [
+        0.2858,
+        0.337
+      ],
+      "acc@0.7": 0.06,
+      "acc@0.7_ci95": [
+        0.032,
+        0.092
+      ],
+      "acc@0.5": 0.232,
+      "strata": {
+        "real_logs": {
+          "n": 50,
+          "mean": 0.4
+        },
+        "synthetic_logs": {
+          "n": 200,
+          "mean": 0.289
+        },
+        "real_vs_synth_mannwhitney_p": 0.0011486834845160579
+      },
+      "by_category": {
+        "CI-CD": {
+          "n": 4,
+          "mean": 0.4875
+        },
+        "Cloud": {
+          "n": 4,
+          "mean": 0.275
+        },
+        "Configuration": {
+          "n": 9,
+          "mean": 0.4722
+        },
+        "Database": {
+          "n": 55,
+          "mean": 0.2845
+        },
+        "Infrastructure": {
+          "n": 80,
+          "mean": 0.3013
+        },
+        "Memory": {
+          "n": 9,
+          "mean": 0.3111
+        },
+        "Network": {
+          "n": 28,
+          "mean": 0.3964
+        },
+        "Security": {
+          "n": 17,
+          "mean": 0.2676
+        },
+        "Software": {
+          "n": 44,
+          "mean": 0.2795
+        }
+      },
+      "by_E_tier": {
+        "E<0.10": {
+          "n": 180,
+          "mean": 0.2744
+        },
+        "0.10<=E<0.20": {
+          "n": 40,
+          "mean": 0.3762
+        },
+        "0.20<=E<0.35": {
+          "n": 27,
+          "mean": 0.4278
+        },
+        "E>=0.35": {
+          "n": 3,
+          "mean": 0.6
+        }
+      }
+    },
+    "inter_judge": {
+      "claude-llama": {
+        "rho": 0.776,
+        "p": 1.4038090583172646e-51,
+        "n": 250
+      },
+      "claude-qwen": {
+        "rho": 0.795,
+        "p": 1.0808231154885552e-55,
+        "n": 250
+      },
+      "llama-qwen": {
+        "rho": 0.838,
+        "p": 3.360080630843482e-67,
+        "n": 250
+      }
+    }
+  },
+  "conditions": {
+    "claude": {
+      "rag_minus_pipeline": {
+        "n": 250,
+        "mean": -0.0388,
+        "ci95": [
+          -0.0501,
+          -0.0264
+        ],
+        "wilcoxon_p": 6.617457148743512e-16,
+        "oracle_gate_gain": 0.0141
+      },
+      "zero_minus_pipeline": {
+        "n": 250,
+        "mean": 0.0338,
+        "ci95": [
+          0.0166,
+          0.0524
+        ],
+        "wilcoxon_p": 0.030109364494050283
+      }
+    },
+    "llama": {
+      "rag_minus_pipeline": {
+        "n": 250,
+        "mean": -0.0452,
+        "ci95": [
+          -0.0624,
+          -0.0272
+        ],
+        "wilcoxon_p": 1.3996128238248218e-07,
+        "oracle_gate_gain": 0.022
+      },
+      "zero_minus_pipeline": {
+        "n": 250,
+        "mean": 0.0508,
+        "ci95": [
+          0.0296,
+          0.0728
+        ],
+        "wilcoxon_p": 3.5085798973197065e-05
+      }
+    },
+    "qwen": {
+      "rag_minus_pipeline": {
+        "n": 250,
+        "mean": -0.0242,
+        "ci95": [
+          -0.0456,
+          -0.0024
+        ],
+        "wilcoxon_p": 0.012260686351811392,
+        "oracle_gate_gain": 0.0508
+      },
+      "zero_minus_pipeline": {
+        "n": 250,
+        "mean": 0.0468,
+        "ci95": [
+          0.019,
+          0.0746
+        ],
+        "wilcoxon_p": 0.0009909440897084244
+      }
+    },
+    "pooled_per_incident": {
+      "rag_minus_pipeline": {
+        "n_incidents": 250,
+        "mean": -0.0361,
+        "ci95": [
+          -0.05,
+          -0.0213
+        ],
+        "wilcoxon_p": 6.0905284901002685e-09,
+        "incident_judge_pairs": 750,
+        "pairs_lowered": 347,
+        "pairs_raised": 132,
+        "per_incident_range": [
+          -0.33,
+          0.6
+        ],
+        "oracle_gate_gain": 0.025
+      },
+      "zero_minus_pipeline": {
+        "n_incidents": 250,
+        "mean": 0.0438,
+        "ci95": [
+          0.0265,
+          0.0616
+        ],
+        "wilcoxon_p": 4.082604965135159e-05
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "n": 200,
+  "token": "[redacted]",
+  "E_original_mean": 0.5704,
+  "E_masked_words_max": 0.0,
+  "E_masked_lines_max": 0.0,
+  "lines_original_mean": 13.54,
+  "words": {
+    "replacements_mean": 20.88,
+    "incidents_with_a_level_word_masked": 4,
+    "level_words_masked": 13
+  },
+  "lines": {
+    "removed_mean": 8.72,
+    "removed_median": 9.0,
+    "lines_left_mean": 4.82,
+    "incidents_with_fewer_than_5_lines": 105,
+    "incidents_with_no_line_left": 27
+  }
+}

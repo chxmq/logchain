@@ -1,0 +1,21 @@
+2022-07-14T23:15:00Z [INFO] power-monitor: Under-frequency detected on northern grid frequency=49.8Hz trace_id=req-59cf16
+2022-07-14T23:15:05Z [WARN] circuit-breaker: Breaker tripped due to under-frequency protection breaker_id=CB-123 trace_id=req-59cf16
+2022-07-14T23:15:10Z [INFO] power-monitor: Frequency drop continues frequency=49.5Hz trace_id=req-59cf16
+2022-07-14T23:15:15Z [ERROR] circuit-breaker: Breaker tripped again breaker_id=CB-456 trace_id=req-59cf16
+2022-07-14T23:15:20Z [CRITICAL] grid-manager: Grid instability detected, attempting to isolate region region=NEW trace_id=req-59cf16
+2022-07-14T23:15:25Z [ERROR] grid-manager: Isolation failed, no islanding mechanism available region=NEW trace_id=req-59cf16
+2022-07-14T23:15:30Z [WARN] power-monitor: Eastern grid frequency dropping frequency=49.7Hz trace_id=req-299399
+2022-07-14T23:15:35Z [WARN] power-monitor: Western grid frequency dropping frequency=49.6Hz trace_id=req-299399
+2022-07-14T23:15:40Z [ERROR] circuit-breaker: Breaker tripped breaker_id=CB-789 trace_id=req-299399
+2022-07-14T23:15:45Z [CRITICAL] grid-manager: Grid collapse detected, system shutdown initiated region=NEW trace_id=req-299399
+2022-07-14T23:15:50Z [ERROR] grid-manager: Shutdown failed, critical systems offline region=NEW trace_id=req-299399
+2022-07-14T23:15:55Z [INFO] power-monitor: Frequency monitoring halted, no data available trace_id=req-5d7295
+2022-07-14T23:16:00Z [CRITICAL] grid-manager: Emergency response initiated, communication with control centers lost trace_id=req-5d7295
+2022-07-14T23:16:05Z [WARN] circuit-breaker: Breaker tripped breaker_id=CB-101 trace_id=req-5d7295
+2022-07-14T23:16:10Z [ERROR] grid-manager: Isolation attempt failed, no islanding mechanism available region=NEW trace_id=req-5d7295
+2022-07-14T23:16:15Z [CRITICAL] grid-manager: System recovery impossible without manual intervention trace_id=req-5d7295
+2022-07-14T23:16:20Z [INFO] grid-manager: Manual intervention requested, awaiting response trace_id=req-5d7295
+2022-07-14T23:16:25Z [ERROR] power-monitor: Frequency monitoring failure, sensor offline trace_id=req-9a3b52
+2022-07-14T23:16:30Z [CRITICAL] grid-manager: System failure, critical systems down trace_id=req-9a3b52
+2022-07-14T23:16:35Z [INFO] grid-manager: Attempting manual override, awaiting confirmation trace_id=req-9a3b52
+2022-07-14T23:16:40Z [WARN] circuit-breaker: Breaker tripped breaker_id=CB-202 trace_id=req-9a3b52

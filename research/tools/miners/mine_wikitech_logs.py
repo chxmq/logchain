@@ -30,7 +30,7 @@ from pathlib import Path
 import requests
 
 API = "https://wikitech.wikimedia.org/w/api.php"
-UA = {"User-Agent": "LogChain-ResearchCollector/2.0 (+https://github.com/KTS-o7/graph-rca)"}
+UA = {"User-Agent": "LogChain-ResearchCollector/2.0 (+https://github.com/chxmq/logchain)"}
 OUT_JSONL = Path(__file__).parent.parent / "reports" / "wikitech_log_candidates.jsonl"
 OUT_MD = Path(__file__).parent.parent / "reports" / "wikitech_log_candidates_review.md"
 

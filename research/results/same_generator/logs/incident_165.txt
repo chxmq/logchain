@@ -1,0 +1,21 @@
+2023-10-01T12:00:00Z [INFO] auth-service: User session started for user_id=12345 trace_id=req-7beeae
+2023-10-01T12:01:15Z [WARN] wallet-service: Unusual transaction amount detected: $65,000 for user_id=12345 trace_id=req-7beeae
+2023-10-01T12:02:00Z [INFO] transaction-service: Transaction initiated: tx_id=tx-abc123 trace_id=req-7beeae
+2023-10-01T12:03:30Z [ERROR] blockchain-service: Transaction failed: Error 403 - Forbidden trace_id=req-7beeae
+2023-10-01T12:04:00Z [INFO] retry-service: Retrying transaction tx_id=tx-abc123 attempt=1 trace_id=req-7beeae
+2023-10-01T12:05:00Z [CRITICAL] blockchain-service: Transaction succeeded: tx_id=tx-abc123 trace_id=req-7beeae
+2023-10-01T12:06:00Z [INFO] auth-service: User session ended for user_id=12345 trace_id=req-7beeae
+2023-10-01T12:30:00Z [INFO] auth-service: User session started for user_id=12345 trace_id=req-270d0a
+2023-10-01T12:31:15Z [WARN] wallet-service: Unusual transaction amount detected: $65,000 for user_id=12345 trace_id=req-270d0a
+2023-10-01T12:32:00Z [INFO] transaction-service: Transaction initiated: tx_id=tx-def456 trace_id=req-270d0a
+2023-10-01T12:33:30Z [CRITICAL] blockchain-service: Transaction succeeded: tx_id=tx-def456 trace_id=req-270d0a
+2023-10-01T12:34:00Z [INFO] auth-service: User session ended for user_id=12345 trace_id=req-270d0a
+2023-10-01T13:00:00Z [INFO] auth-service: User session started for user_id=12345 trace_id=req-b0cbb1
+2023-10-01T13:01:15Z [WARN] wallet-service: Unusual transaction amount detected: $70,000 for user_id=12345 trace_id=req-b0cbb1
+2023-10-01T13:02:00Z [INFO] transaction-service: Transaction initiated: tx_id=tx-ghi789 trace_id=req-b0cbb1
+2023-10-01T13:03:30Z [CRITICAL] blockchain-service: Transaction succeeded: tx_id=tx-ghi789 trace_id=req-b0cbb1
+2023-10-01T13:04:00Z [INFO] auth-service: User session ended for user_id=12345 trace_id=req-b0cbb1
+2023-10-01T13:30:00Z [WARN] monitoring-service: Alert triggered: Multiple high-value transactions detected in quick succession trace_id=req-3fd2cd
+2023-10-01T13:31:00Z [ERROR] security-service: Failed to notify security team: Error 500 - Internal Server Error trace_id=req-3fd2cd
+2023-10-01T13:32:00Z [INFO] retry-service: Retrying alert notification attempt=1 trace_id=req-3fd2cd
+2023-10-01T13:33:00Z [CRITICAL] security-service: Alert notification succeeded: Multiple high-value transactions trace_id=req-3fd2cd

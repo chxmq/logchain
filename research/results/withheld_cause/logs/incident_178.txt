@@ -1,0 +1,17 @@
+2023-10-05T14:22:01Z [WARN] payment-gateway: Timeout while processing request trace_id=req-0ff9f0  
+2023-10-05T14:22:05Z [INFO] billing-service: Retrying transaction after failure trace_id=req-fdddcb  
+2023-10-05T14:22:10Z [ERROR] payment-gateway: High latency detected in response time trace_id=req-0ff9f0  
+2023-10-05T14:22:15Z [CRITICAL] api-server: HTTP 504 Gateway Timeout from downstream service trace_id=req-fdddcb  
+2023-10-05T14:22:20Z [WARN] database-proxy: Queue depth exceeded threshold for transactions trace_id=req-7846dc  
+2023-10-05T14:22:25Z [ERROR] payment-gateway: Failed to connect to backend service trace_id=req-7846dc  
+2023-10-05T14:22:30Z [CRITICAL] api-server: Health check failed for billing-service trace_id=req-fc4f29  
+2023-10-05T14:22:35Z [WARN] payment-gateway: Multiple retries on transaction trace_id=req-2179c3  
+2023-10-05T14:22:40Z [ERROR] database-proxy: Connection timeout to primary database trace_id=req-0119bb  
+2023-10-05T14:22:45Z [CRITICAL] payment-gateway: Failed to acquire lock for transaction trace_id=req-0ff9f0  
+2023-10-05T14:22:50Z [ERROR] billing-service: Transaction failed with error code 1001 trace_id=req-fdddcb  
+2023-10-05T14:22:55Z [WARN] api-server: Increased latency in API response times detected trace_id=req-e610ab  
+2023-10-05T14:23:00Z [CRITICAL] payment-gateway: Failed to commit transaction trace_id=req-7846dc  
+2023-10-05T14:23:05Z [ERROR] database-proxy: Connection error while executing query trace_id=req-0119bb  
+2023-10-05T14:23:10Z [WARN] billing-service: Multiple transaction failures in a short period trace_id=req-7e0bab  
+2023-10-05T14:23:15Z [CRITICAL] api-server: High error rate detected for payment-gateway trace_id=req-fc4f29  
+2023-10-05T14:23:20Z [ERROR] payment-gateway: Unable to establish connection with database trace_id=req-2179c3

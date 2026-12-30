@@ -1,0 +1,15 @@
+2023-03-20T00:00:05Z [INFO] auth-service: authentication failed for 'john.doe' service-name=auth-service trace_id=req-abc
+2023-03-20T00:00:10Z [INFO] search-service: search query timed out for 'hello world' service-name=search-service trace_id=req-abc
+2023-03-20T00:00:12Z [WARN] pubsub-service: failed to publish message to topic 'news' with error code 503 service-name=pubsub-service trace_id=req-abc
+2023-03-20T00:00:15Z [ERROR] content-service: unable to retrieve article with id '123' service-name=content-service trace_id=req-abc
+2023-03-20T00:00:20Z [INFO] metrics-service: latency exceeded threshold for metric 'api latency' service-name=metrics-service trace_id=req-abc
+2023-03-20T00:00:25Z [CRITICAL] health-check: health check for 'healthcheck-1' failed with status code 500 service-name=health-check trace_id=req-abc
+2023-03-20T00:00:30Z [ERROR] cache-service: cache store is full with 1000 items service-name=cache-service trace_id=req-abc
+2023-03-20T00:00:35Z [INFO] notification-service: failed to send notification to 'john.doe' with error code 400 service-name=notification-service trace_id=req-abc
+2023-03-20T00:00:40Z [INFO] search-service: search query returned incorrect results for 'hello world' service-name=search-service trace_id=req-abc
+2023-03-20T00:00:45Z [ERROR] auth-service: authentication failed for 'jane.doe' service-name=auth-service trace_id=req-abc
+2023-03-20T00:00:50Z [INFO] pubsub-service: failed to publish message to topic 'sports' with error code 503 service-name=pubsub-service trace_id=req-abc
+2023-03-20T00:00:55Z [CRITICAL] auth-service: authentication failed for 'bob.smith' with 403 error service-name=auth-service trace_id=req-def
+2023-03-20T00:01:00Z [INFO] metrics-service: latency exceeded threshold for metric 'api latency' service-name=metrics-service trace_id=req-def
+2023-03-20T00:01:05Z [ERROR] content-service: unable to retrieve article with id '456' service-name=content-service trace_id=req-def
+2023-03-20T00:01:10Z [INFO] search-service: search query returned incorrect results for 'hello world' service-name=search-service trace_id=req-def

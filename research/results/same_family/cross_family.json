@@ -1,0 +1,16 @@
+{
+  "n": 50,
+  "pipeline_failures_excluded": 0,
+  "same_family_mean": 0.12,
+  "cross_family_mean": 0.1264,
+  "mean_delta": -0.0064,
+  "wilcoxon_p": 0.8185779803657116,
+  "generator_same": "llama3.2:3b",
+  "generator_cross": "qwen2.5-coder:32b",
+  "all_gates_passed": false,
+  "gate_passing": {
+    "n": 42,
+    "mean_delta": -0.0076,
+    "wilcoxon_p": 0.8140026652058239
+  }
+}

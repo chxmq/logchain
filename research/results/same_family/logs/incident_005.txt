@@ -1,0 +1,22 @@
+2025-10-28T18:34:05Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:34:15Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:34:20Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:34:30Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:34:40Z [WARN] service-pg: Query wait time: 1000ms, request ID: req-5a96
+2025-10-28T18:34:45Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:34:55Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:35:00Z [CRITICAL] service-pg: Query timeout: 30000ms, request ID: req-5a96
+2025-10-28T18:35:10Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:35:15Z [ERROR] service-pg: Query error: "cannot access shared memory" request ID: req-5a96
+2025-10-28T18:35:20Z [ERROR] service-pg: Query error: "cannot access shared memory" request ID: req-5a96
+2025-10-28T18:35:25Z [ERROR] service-pg: Query error: "cannot access shared memory" request ID: req-5a96
+2025-10-28T18:35:30Z [CRITICAL] service-pg: Query timeout: 30000ms, request ID: req-5a96
+2025-10-28T18:35:35Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:35:40Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:35:45Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:35:50Z [CRITICAL] service-pg: Query timeout: 30000ms, request ID: req-5a96
+2025-10-28T18:36:00Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:36:05Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:36:10Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96
+2025-10-28T18:36:15Z [CRITICAL] service-pg: Query timeout: 30000ms, request ID: req-5a96
+2025-10-28T19:00:00Z [INFO] service-pg: Query timeout: 300ms, request ID: req-5a96

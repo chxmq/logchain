@@ -1,0 +1,20 @@
+2016-06-12T00:00:00Z [ERROR] web-server: Failed to connect to database at 192.168.1.10:3306 timeout=5s trace_id=req-1efc27  
+2016-06-12T00:00:05Z [WARN] worker-queue: Queue depth exceeded threshold (current: 250, limit: 200) trace_id=req-dddaea  
+2016-06-12T00:00:10Z [ERROR] api-gateway: HTTP 503 Service Unavailable from service=web-server trace_id=req-1efc27  
+2016-06-12T00:00:15Z [CRITICAL] notification-service: Health-check failed, status_code=504 Gateway Timeout trace_id=req-83616d  
+2016-06-12T00:00:20Z [ERROR] web-server: Failed to connect to database at 192.168.1.10:3306 timeout=5s trace_id=req-0f5878  
+2016-06-12T00:00:25Z [WARN] worker-queue: Retry attempt 3/5 failed for task_id=task-1234 trace_id=req-dddaea  
+2016-06-12T00:00:30Z [ERROR] api-gateway: HTTP 503 Service Unavailable from service=web-server trace_id=req-0f5878  
+2016-06-12T00:00:35Z [CRITICAL] notification-service: Failed to send alert, error_code=E_TIMEOUT trace_id=req-83616d  
+2016-06-12T00:00:40Z [ERROR] web-server: Failed to connect to database at 192.168.1.10:3306 timeout=5s trace_id=req-48f501  
+2016-06-12T00:00:45Z [WARN] worker-queue: Task task-1234 timed out, retrying... trace_id=req-dddaea  
+2016-06-12T00:00:50Z [ERROR] api-gateway: HTTP 503 Service Unavailable from service=web-server trace_id=req-48f501  
+2016-06-12T00:00:55Z [CRITICAL] notification-service: Health-check failed, status_code=504 Gateway Timeout trace_id=req-83616d  
+2016-06-12T00:01:00Z [ERROR] web-server: Failed to connect to database at 192.168.1.10:3306 timeout=5s trace_id=req-9fbb95  
+2016-06-12T00:01:05Z [WARN] worker-queue: Retry attempt 4/5 failed for task_id=task-1234 trace_id=req-dddaea  
+2016-06-12T00:01:10Z [ERROR] api-gateway: HTTP 503 Service Unavailable from service=web-server trace_id=req-9fbb95  
+2016-06-12T00:01:15Z [CRITICAL] notification-service: Failed to send alert, error_code=E_TIMEOUT trace_id=req-83616d  
+2016-06-12T00:01:20Z [ERROR] web-server: Failed to connect to database at 192.168.1.10:3306 timeout=5s trace_id=req-417949  
+2016-06-12T00:01:25Z [WARN] worker-queue: Retry attempt 5/5 failed for task_id=task-1234, marking as failed trace_id=req-dddaea  
+2016-06-12T00:01:30Z [ERROR] api-gateway: HTTP 503 Service Unavailable from service=web-server trace_id=req-417949  
+2016-06-12T00:01:35Z [CRITICAL] notification-service: Health-check failed, status_code=504 Gateway Timeout trace_id=req-83616d

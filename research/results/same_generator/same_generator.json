@@ -1,0 +1,109 @@
+{
+  "n_generated": 200,
+  "generator": "qwen2.5-coder:32b",
+  "seed": 42,
+  "bootstrap": 10000,
+  "format_gate_pass": 200,
+  "E": {
+    "same_generator": 0.2676,
+    "gated": 0.0336
+  },
+  "by_judge": {
+    "claude": {
+      "pipeline": {
+        "n": 200,
+        "same_generator_mean": 0.2874,
+        "gated_mean": 0.1401,
+        "difference": 0.1473,
+        "difference_ci95": [
+          0.1235,
+          0.1727
+        ],
+        "ratio": 2.052,
+        "ratio_ci95": [
+          1.86,
+          2.265
+        ]
+      },
+      "random_line": {
+        "n": 200,
+        "random_same_generator_mean": 0.0535,
+        "random_gated_mean": 0.0236,
+        "difference": 0.0299,
+        "difference_ci95": [
+          0.0215,
+          0.0389
+        ],
+        "ratio": 2.27,
+        "ratio_ci95": [
+          1.84,
+          2.806
+        ]
+      }
+    },
+    "llama": {
+      "pipeline": {
+        "n": 200,
+        "same_generator_mean": 0.3795,
+        "gated_mean": 0.1585,
+        "difference": 0.221,
+        "difference_ci95": [
+          0.1855,
+          0.257
+        ],
+        "ratio": 2.394,
+        "ratio_ci95": [
+          2.084,
+          2.781
+        ]
+      },
+      "random_line": {
+        "n": 200,
+        "random_same_generator_mean": 0.17,
+        "random_gated_mean": 0.0625,
+        "difference": 0.1075,
+        "difference_ci95": [
+          0.081,
+          0.136
+        ],
+        "ratio": 2.72,
+        "ratio_ci95": [
+          2.173,
+          3.413
+        ]
+      }
+    },
+    "qwen": {
+      "pipeline": {
+        "n": 200,
+        "same_generator_mean": 0.507,
+        "gated_mean": 0.2845,
+        "difference": 0.2225,
+        "difference_ci95": [
+          0.1893,
+          0.2565
+        ],
+        "ratio": 1.782,
+        "ratio_ci95": [
+          1.624,
+          1.966
+        ]
+      },
+      "random_line": {
+        "n": 200,
+        "random_same_generator_mean": 0.303,
+        "random_gated_mean": 0.1918,
+        "difference": 0.1112,
+        "difference_ci95": [
+          0.0808,
+          0.1425
+        ],
+        "ratio": 1.58,
+        "ratio_ci95": [
+          1.392,
+          1.8
+        ]
+      }
+    }
+  }
+}

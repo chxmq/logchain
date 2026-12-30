@@ -1,0 +1,16 @@
+2023-10-10T12:00:00Z [INFO] github-access-service: User 'jdoe' failed to authenticate with GitHub organization trace_id=req-6084a7
+2023-10-10T12:00:05Z [ERROR] github-access-service: GitHub API returned 403 Forbidden for user 'jdoe' trace_id=req-6084a7
+2023-10-10T12:00:10Z [WARN] github-access-service: Retry attempt 1 for user 'jdoe' failed with 403 Forbidden trace_id=req-6084a7
+2023-10-10T12:00:20Z [ERROR] github-access-service: Retry attempt 2 for user 'jdoe' failed with 403 Forbidden trace_id=req-6084a7
+2023-10-10T12:00:30Z [CRITICAL] github-access-service: User 'jdoe' unable to access GitHub organization after multiple retries trace_id=req-6084a7
+2023-10-10T12:00:35Z [INFO] github-access-service: User 'asmith' failed to authenticate with GitHub organization trace_id=req-a5c7ae
+2023-10-10T12:00:40Z [ERROR] github-access-service: GitHub API returned 403 Forbidden for user 'asmith' trace_id=req-a5c7ae
+2023-10-10T12:00:50Z [WARN] github-access-service: Retry attempt 1 for user 'asmith' failed with 403 Forbidden trace_id=req-a5c7ae
+2023-10-10T12:01:00Z [ERROR] github-access-service: Retry attempt 2 for user 'asmith' failed with 403 Forbidden trace_id=req-a5c7ae
+2023-10-10T12:01:10Z [CRITICAL] github-access-service: User 'asmith' unable to access GitHub organization after multiple retries trace_id=req-a5c7ae
+2023-10-10T12:01:20Z [WARN] ci-cd-pipeline: Failed to fetch latest code from GitHub repository, retrying... trace_id=req-08df75
+2023-10-10T12:01:40Z [ERROR] ci-cd-pipeline: GitHub API returned 403 Forbidden while fetching code trace_id=req-08df75
+2023-10-10T12:02:00Z [CRITICAL] ci-cd-pipeline: CI/CD pipeline failed due to access issues with GitHub trace_id=req-08df75
+2023-10-10T12:02:15Z [WARN] devops-dashboard: Health check for GitHub access failed trace_id=req-0d19b2
+2023-10-10T12:02:20Z [ERROR] devops-dashboard: GitHub access health check returned 503 Service Unavailable trace_id=req-0d19b2
+2023-10-10T12:02:30Z [CRITICAL] devops-dashboard: Critical failure in GitHub access health check, alerting sent trace_id=req-0d19b2

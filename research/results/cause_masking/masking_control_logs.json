@@ -1,0 +1,8 @@
+{
+  "n": 200,
+  "replaced_per_log_cause_arm": 20.875,
+  "replaced_per_log_here": 20.25,
+  "logs_with_equal_count": 183,
+  "logs_within_two": 192,
+  "largest_shortfall": 33
+}

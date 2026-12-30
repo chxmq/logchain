@@ -1,0 +1,23 @@
+2019-05-04T14:30:00Z [WARN] certificate-manager: Certificate validation failed for add-on signature verification error=expired trace_id=req-5fb304
+2019-05-04T14:31:00Z [ERROR] extension-loader: Failed to load extension 'uBlock0': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-5fb304
+2019-05-04T14:32:00Z [CRITICAL] extension-loader: Extension loading failed for 15000 add-ons trace_id=req-5fb304
+2019-05-04T14:33:00Z [INFO] health-check: Add-on health check failed status=503 trace_id=req-945316
+2019-05-04T14:34:00Z [ERROR] certificate-manager: Certificate validation failed for add-on signature verification error=expired trace_id=req-fbc39a
+2019-05-04T14:35:00Z [ERROR] extension-loader: Failed to load extension 'NoScript': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-fbc39a
+2019-05-04T14:36:00Z [WARN] extension-loader: Extension loading retrying for 'uBlock0' attempt=1 trace_id=req-5fb304
+2019-05-04T14:37:00Z [ERROR] extension-loader: Failed to load extension 'uBlock0': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-5fb304
+2019-05-04T14:38:00Z [CRITICAL] health-check: Add-on health check failed status=503 trace_id=req-727623
+2019-05-04T14:39:00Z [ERROR] certificate-manager: Certificate validation failed for add-on signature verification error=expired trace_id=req-2969f8
+2019-05-04T14:40:00Z [ERROR] extension-loader: Failed to load extension 'LastPass': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-2969f8
+2019-05-04T14:41:00Z [WARN] extension-loader: Extension loading retrying for 'NoScript' attempt=1 trace_id=req-fbc39a
+2019-05-04T14:42:00Z [ERROR] extension-loader: Failed to load extension 'NoScript': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-fbc39a
+2019-05-04T14:43:00Z [INFO] health-check: Add-on health check failed status=503 trace_id=req-294029
+2019-05-04T14:44:00Z [ERROR] certificate-manager: Certificate validation failed for add-on signature verification error=expired trace_id=req-d7328c
+2019-05-04T14:45:00Z [ERROR] extension-loader: Failed to load extension 'Dark Reader': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-d7328c
+2019-05-04T14:46:00Z [WARN] extension-loader: Extension loading retrying for 'LastPass' attempt=1 trace_id=req-2969f8
+2019-05-04T14:47:00Z [ERROR] extension-loader: Failed to load extension 'LastPass': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-2969f8
+2019-05-04T14:48:00Z [CRITICAL] alert-system: Add-on loading failure alert triggered severity=high trace_id=req-26af5a
+2019-05-04T14:49:00Z [ERROR] extension-loader: Failed to load extension 'uBlock0': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-5fb304
+2019-05-04T14:50:00Z [ERROR] extension-loader: Failed to load extension 'NoScript': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-fbc39a
+2019-05-04T14:51:00Z [ERROR] extension-loader: Failed to load extension 'LastPass': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-2969f8
+2019-05-04T14:52:00Z [ERROR] extension-loader: Failed to load extension 'Dark Reader': SSL_ERROR_EXPIRED_CERTIFICATE trace_id=req-d7328c

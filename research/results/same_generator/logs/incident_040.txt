@@ -1,0 +1,16 @@
+2016-06-12T00:00:00Z [WARN] backup-service: Detected unusual access patterns on S3 bucket 'sentry-backups' trace_id=req-143e7a
+2016-06-12T00:01:05Z [ERROR] web-app: Failed to retrieve backup file 'backup_20160611.tar.gz': 403 Forbidden trace_id=req-82b1e2
+2016-06-12T00:01:10Z [ERROR] backup-service: S3 download failed for 'backup_20160611.tar.gz': Error 403 trace_id=req-5276be
+2016-06-12T00:02:15Z [ERROR] web-app: Failed to retrieve backup file 'backup_20160611.tar.gz': 403 Forbidden trace_id=req-82b1e2
+2016-06-12T00:02:25Z [CRITICAL] alerting-service: Health check failed for backup-service: S3 access errors trace_id=req-60d2ae
+2016-06-12T00:03:30Z [WARN] backup-service: Detected unusual access patterns on S3 bucket 'sentry-backups' trace_id=req-59b0aa
+2016-06-12T00:04:35Z [ERROR] web-app: Failed to retrieve backup file 'backup_20160610.tar.gz': 403 Forbidden trace_id=req-f87bd0
+2016-06-12T00:04:45Z [ERROR] backup-service: S3 download failed for 'backup_20160610.tar.gz': Error 403 trace_id=req-4c5af4
+2016-06-12T00:05:50Z [CRITICAL] alerting-service: Health check failed for backup-service: S3 access errors trace_id=req-d106f9
+2016-06-12T00:06:00Z [ERROR] web-app: Failed to retrieve backup file 'backup_20160610.tar.gz': 403 Forbidden trace_id=req-f87bd0
+2016-06-12T00:07:05Z [ERROR] web-app: Failed to retrieve backup file 'backup_20160609.tar.gz': 403 Forbidden trace_id=req-fc5ba7
+2016-06-12T00:07:15Z [ERROR] backup-service: S3 download failed for 'backup_20160609.tar.gz': Error 403 trace_id=req-fcb139
+2016-06-12T00:08:20Z [CRITICAL] alerting-service: Health check failed for backup-service: S3 access errors trace_id=req-acdb3c
+2016-06-12T00:09:25Z [ERROR] web-app: Failed to retrieve backup file 'backup_20160609.tar.gz': 403 Forbidden trace_id=req-fc5ba7
+2016-06-12T00:10:30Z [ERROR] web-app: Failed to retrieve backup file 'backup_20160608.tar.gz': 403 Forbidden trace_id=req-47b514
+2016-06-12T00:10:40Z [ERROR] backup-service: S3 download failed for 'backup_20160608.tar.gz': Error 403 trace_id=req-e5d0c3

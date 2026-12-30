@@ -1,0 +1,19 @@
+2023-10-05T14:23:15Z [ERROR] lambda-service: Error executing function arn:aws:lambda:us-east-1:123456789012:function:MyFunction error_code=LambdaExecutionError trace_id=req-3c4b6a
+2023-10-05T14:23:16Z [WARN] api-gateway: Request failed with HTTP status code 504 timeout_ms=30000 trace_id=req-3c4b6a
+2023-10-05T14:23:17Z [INFO] s3-service: Increased retry count for bucket my-bucket operation=list_objects retries=3 trace_id=req-6dc39b
+2023-10-05T14:24:18Z [ERROR] dynamodb-service: Conditional check failed on table Orders operation=put_item error_code=ConditionalCheckFailedException trace_id=req-51e945
+2023-10-05T14:24:19Z [CRITICAL] cloudwatch-alarm: High latency detected in API Gateway metric_name=Latency p95_ms=6000 threshold_ms=4000 trace_id=
+2023-10-05T14:25:20Z [ERROR] lambda-service: Error executing function arn:aws:lambda:us-east-1:123456789012:function:MyFunction error_code=LambdaExecutionError trace_id=req-3c4b6a
+2023-10-05T14:25:21Z [WARN] api-gateway: Request failed with HTTP status code 504 timeout_ms=30000 trace_id=req-3c4b6a
+2023-10-05T14:26:22Z [ERROR] s3-service: Error retrieving object from bucket my-bucket key=my-object error_code=AccessDenied trace_id=req-6dc39b
+2023-10-05T14:27:23Z [WARN] dynamodb-service: Increased retry count for table Orders operation=get_item retries=4 trace_id=req-51e945
+2023-10-05T14:28:24Z [CRITICAL] cloudwatch-alarm: High error rate detected in Lambda Service metric_name=Errors p95=0.2 threshold=0.1 trace_id=
+2023-10-05T14:29:25Z [ERROR] lambda-service: Error executing function arn:aws:lambda:us-east-1:123456789012:function:MyFunction error_code=LambdaExecutionError trace_id=req-3c4b6a
+2023-10-05T14:30:26Z [WARN] api-gateway: Request failed with HTTP status code 504 timeout_ms=30000 trace_id=req-3c4b6a
+2023-10-05T14:31:27Z [ERROR] s3-service: Error retrieving object from bucket my-bucket key=my-object error_code=AccessDenied trace_id=req-6dc39b
+2023-10-05T14:32:28Z [WARN] dynamodb-service: Increased retry count for table Orders operation=get_item retries=5 trace_id=req-51e945
+2023-10-05T14:33:29Z [CRITICAL] cloudwatch-alarm: High queue depth detected in SQS Queue metric_name=ApproximateNumberOfMessagesVisible value=1000 threshold=500 trace_id=
+2023-10-05T14:34:30Z [ERROR] lambda-service: Error executing function arn:aws:lambda:us-east-1:123456789012:function:MyFunction error_code=LambdaExecutionError trace_id=req-3c4b6a
+2023-10-05T14:35:31Z [WARN] api-gateway: Request failed with HTTP status code 504 timeout_ms=30000 trace_id=req-3c4b6a
+2023-10-05T14:36:32Z [ERROR] s3-service: Error retrieving object from bucket my-bucket key=my-object error_code=AccessDenied trace_id=req-6dc39b
+2023-10-05T14:37:33Z [WARN] dynamodb-service: Increased retry count for table Orders operation=get_item retries=6 trace_id=req-51e945

@@ -1,0 +1,19 @@
+2023-10-05T13:45:00Z [INFO] network-monitor: Detected increased latency from gateway-us-central to edge-123 latency=200ms trace_id=req-44973f
+2023-10-05T13:45:05Z [WARN] traffic-manager: Experiencing packet loss on path from gateway-us-central to edge-123 packet_loss=5% trace_id=req-44973f
+2023-10-05T13:45:10Z [ERROR] load-balancer: Connection timeout from gateway-us-central to edge-456 timeout=10s trace_id=req-fd9bd0
+2023-10-05T13:45:15Z [CRITICAL] health-check: Failed health-check on gateway-us-central to edge-789 status=502 trace_id=req-82b80e
+2023-10-05T13:45:20Z [ERROR] network-monitor: Queue depth exceeded on gateway-us-central to edge-123 queue_depth=500 trace_id=req-44973f
+2023-10-05T13:45:25Z [WARN] traffic-manager: High retry rates detected on path from gateway-us-central to edge-456 retries=10 trace_id=req-fd9bd0
+2023-10-05T13:45:30Z [CRITICAL] health-check: Gateway-us-central health check failed for multiple edges status=503 trace_id=req-aea9f0
+2023-10-05T13:45:35Z [ERROR] load-balancer: Connection timeout from gateway-us-central to edge-789 timeout=15s trace_id=req-82b80e
+2023-10-05T13:45:40Z [WARN] network-monitor: Latency spike from gateway-us-central to edge-123 latency=300ms trace_id=req-44973f
+2023-10-05T13:45:45Z [ERROR] traffic-manager: Packet loss increased on path from gateway-us-central to edge-123 packet_loss=10% trace_id=req-44973f
+2023-10-05T13:45:50Z [CRITICAL] health-check: Edge-789 health check failed due to gateway-us-central failure status=504 trace_id=req-82b80e
+2023-10-05T13:45:55Z [ERROR] network-monitor: Queue depth on gateway-us-central to edge-456 continues to grow queue_depth=600 trace_id=req-fd9bd0
+2023-10-05T13:46:00Z [WARN] traffic-manager: High retry rates on path from gateway-us-central to edge-456 retries=15 trace_id=req-fd9bd0
+2023-10-05T13:46:05Z [CRITICAL] health-check: Multiple edges reporting gateway-us-central failure status=502 trace_id=req-aea9f0
+2023-10-05T13:46:10Z [ERROR] load-balancer: Connection timeout from gateway-us-central to edge-123 timeout=20s trace_id=req-44973f
+2023-10-05T13:46:15Z [WARN] network-monitor: Latency from gateway-us-central to edge-789 remains high latency=250ms trace_id=req-82b80e
+2023-10-05T13:46:20Z [ERROR] traffic-manager: Packet loss on path from gateway-us-central to edge-789 packet_loss=8% trace_id=req-82b80e
+2023-10-05T13:46:25Z [CRITICAL] health-check: Gateway-us-central health check failed for edge-123 status=503 trace_id=req-44973f
+2023-10-05T13:46:30Z [ERROR] network-monitor: Queue depth on gateway-us-central to edge-123 exceeds threshold queue_depth=700 trace_id=req-44973f

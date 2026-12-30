@@ -1,0 +1,22 @@
+Here are 20 log lines showing observable symptoms of the incident:
+
+1. 2013-07-19T00:00:05Z [INFO] account-credit: HTTP/1.1 200 OK trace_id=req-48a2
+2. 2013-07-19T00:00:10Z [WARN] account-credit: queue-depth 500 for account-123456 trace_id=req-48a2
+3. 2013-07-19T00:00:15Z [ERROR] account-credit: service-error 5001 occurred on service account-credit-1 trace_id=req-48a2
+4. 2013-07-19T00:00:20Z [INFO] account-credit: HTTP/1.1 200 OK trace_id=req-48a2
+5. 2013-07-19T00:00:25Z [CRITICAL] account-credit: queue-depth 1000 for account-123456 trace_id=req-48a2
+6. 2013-07-19T00:00:30Z [ERROR] account-credit: service-error 5002 occurred on service account-credit-2 trace_id=req-48a2
+7. 2013-07-19T00:00:35Z [INFO] account-credit: HTTP/1.1 200 OK trace_id=req-48a2
+8. 2013-07-19T00:00:40Z [WARN] account-credit: latency 500ms for account-123456 trace_id=req-48a2
+9. 2013-07-19T00:00:45Z [ERROR] account-credit: service-error 5003 occurred on service account-credit-3 trace_id=req-48a2
+10. 2013-07-19T00:00:50Z [INFO] account-credit: HTTP/1.1 200 OK trace_id=req-48a2
+11. 2013-07-19T00:01:00Z [CRITICAL] account-credit: retry-after 1m for account-123456 trace_id=req-48a2
+12. 2013-07-19T00:01:05Z [ERROR] account-credit: service-error 5004 occurred on service account-credit-4 trace_id=req-48a2
+13. 2013-07-19T00:01:10Z [INFO] account-credit: HTTP/1.1 200 OK trace_id=req-48a2
+14. 2013-07-19T00:01:15Z [WARN] account-credit: HTTP/1.1 429 Too Many Requests for account-123456 trace_id=req-48a2
+15. 2013-07-19T00:01:20Z [CRITICAL] account-credit: retry-after 2m for account-123456 trace_id=req-48a2
+16. 2013-07-19T00:01:25Z [ERROR] account-credit: service-error 5005 occurred on service account-credit-5 trace_id=req-48a2
+17. 2013-07-19T00:01:30Z [INFO] account-credit: HTTP/1.1 200 OK trace_id=req-48a2
+18. 2013-07-19T00:01:35Z [INFO] account-credit: HTTP/1.1 200 OK trace_id=req-4b1a
+19. 2013-07-19T00:01:40Z [CRITICAL] account-credit: retry-after 3m for account-123456 trace_id=req-4b1a
+20. 2013-07-19T00:01:45Z [ERROR] account-credit: service-error 5006 occurred on service account-credit-6 trace_id=req-4b1a

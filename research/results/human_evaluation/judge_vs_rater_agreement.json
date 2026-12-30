@@ -1,0 +1,277 @@
+{
+  "n_items": 150,
+  "n_incidents": 50,
+  "n_raters": 3,
+  "boot_n": 10000,
+  "seed": 42,
+  "statistic": "Spearman rho; incident-level percentile bootstrap",
+  "single_ratings_0_1_2": [
+    227,
+    182,
+    41
+  ],
+  "judges": {
+    "claude": {
+      "difference": {
+        "observed": -0.114695,
+        "ci95": [
+          -0.231435,
+          0.018645
+        ],
+        "includes_zero": true
+      },
+      "difference_matched": {
+        "observed": -0.130636,
+        "ci95": [
+          -0.276036,
+          0.025679
+        ],
+        "includes_zero": true
+      },
+      "rater_to_rater": 0.458481,
+      "judge_to_rater": 0.573176,
+      "rater_to_mean_of_others": 0.535398,
+      "judge_to_mean_of_raters": 0.666034,
+      "rater_pairs": [
+        0.601973,
+        0.394911,
+        0.378559
+      ],
+      "judge_with_each_rater": [
+        0.639879,
+        0.647648,
+        0.432001
+      ],
+      "score_bands": {
+        "below 0.1": {
+          "n": 49,
+          "at_least_partly_correct": 8,
+          "correct": 0
+        },
+        "0.1 to 0.5": {
+          "n": 96,
+          "at_least_partly_correct": 60,
+          "correct": 5
+        },
+        "0.5 or more": {
+          "n": 5,
+          "at_least_partly_correct": 5,
+          "correct": 4
+        }
+      },
+      "mean_score": 0.1504,
+      "by_condition": {
+        "zero_shot": {
+          "n": 50,
+          "rater_mean_rating": 0.653333,
+          "judge_mean_score": 0.1694,
+          "rater_to_rater_rho": 0.42691,
+          "judge_to_rater_rho": 0.495848
+        },
+        "baseline": {
+          "n": 50,
+          "rater_mean_rating": 0.546667,
+          "judge_mean_score": 0.14,
+          "rater_to_rater_rho": 0.412925,
+          "judge_to_rater_rho": 0.568509
+        },
+        "rag": {
+          "n": 50,
+          "rater_mean_rating": 0.56,
+          "judge_mean_score": 0.1418,
+          "rater_to_rater_rho": 0.512368,
+          "judge_to_rater_rho": 0.615459
+        }
+      }
+    },
+    "llama": {
+      "difference": {
+        "observed": -0.095678,
+        "ci95": [
+          -0.215016,
+          0.046714
+        ],
+        "includes_zero": true
+      },
+      "difference_matched": {
+        "observed": -0.105999,
+        "ci95": [
+          -0.249368,
+          0.062206
+        ],
+        "includes_zero": true
+      },
+      "rater_to_rater": 0.458481,
+      "judge_to_rater": 0.554159,
+      "rater_to_mean_of_others": 0.535398,
+      "judge_to_mean_of_raters": 0.641397,
+      "rater_pairs": [
+        0.601973,
+        0.394911,
+        0.378559
+      ],
+      "judge_with_each_rater": [
+        0.583737,
+        0.670872,
+        0.407869
+      ],
+      "score_bands": {
+        "below 0.1": {
+          "n": 56,
+          "at_least_partly_correct": 8,
+          "correct": 0
+        },
+        "0.1 to 0.5": {
+          "n": 75,
+          "at_least_partly_correct": 47,
+          "correct": 1
+        },
+        "0.5 or more": {
+          "n": 19,
+          "at_least_partly_correct": 18,
+          "correct": 8
+        }
+      },
+      "mean_score": 0.180667,
+      "by_condition": {
+        "zero_shot": {
+          "n": 50,
+          "rater_mean_rating": 0.653333,
+          "judge_mean_score": 0.196,
+          "rater_to_rater_rho": 0.42691,
+          "judge_to_rater_rho": 0.558118
+        },
+        "baseline": {
+          "n": 50,
+          "rater_mean_rating": 0.546667,
+          "judge_mean_score": 0.15,
+          "rater_to_rater_rho": 0.412925,
+          "judge_to_rater_rho": 0.505887
+        },
+        "rag": {
+          "n": 50,
+          "rater_mean_rating": 0.56,
+          "judge_mean_score": 0.196,
+          "rater_to_rater_rho": 0.512368,
+          "judge_to_rater_rho": 0.575467
+        }
+      }
+    },
+    "qwen": {
+      "difference": {
+        "observed": -0.161315,
+        "ci95": [
+          -0.237163,
+          -0.077953
+        ],
+        "includes_zero": false
+      },
+      "difference_matched": {
+        "observed": -0.185124,
+        "ci95": [
+          -0.285343,
+          -0.083631
+        ],
+        "includes_zero": false
+      },
+      "rater_to_rater": 0.458481,
+      "judge_to_rater": 0.619796,
+      "rater_to_mean_of_others": 0.535398,
+      "judge_to_mean_of_raters": 0.720522,
+      "rater_pairs": [
+        0.601973,
+        0.394911,
+        0.378559
+      ],
+      "judge_with_each_rater": [
+        0.670052,
+        0.676537,
+        0.512799
+      ],
+      "score_bands": {
+        "below 0.1": {
+          "n": 20,
+          "at_least_partly_correct": 0,
+          "correct": 0
+        },
+        "0.1 to 0.5": {
+          "n": 89,
+          "at_least_partly_correct": 35,
+          "correct": 0
+        },
+        "0.5 or more": {
+          "n": 41,
+          "at_least_partly_correct": 38,
+          "correct": 9
+        }
+      },
+      "mean_score": 0.312333,
+      "by_condition": {
+        "zero_shot": {
+          "n": 50,
+          "rater_mean_rating": 0.653333,
+          "judge_mean_score": 0.354,
+          "rater_to_rater_rho": 0.42691,
+          "judge_to_rater_rho": 0.609229
+        },
+        "baseline": {
+          "n": 50,
+          "rater_mean_rating": 0.546667,
+          "judge_mean_score": 0.254,
+          "rater_to_rater_rho": 0.412925,
+          "judge_to_rater_rho": 0.580952
+        },
+        "rag": {
+          "n": 50,
+          "rater_mean_rating": 0.56,
+          "judge_mean_score": 0.329,
+          "rater_to_rater_rho": 0.512368,
+          "judge_to_rater_rho": 0.639669
+        }
+      }
+    }
+  },
+  "flaws_left_out": {
+    "n_items": 92,
+    "n_incidents": 46,
+    "judges": {
+      "claude": {
+        "rater_to_rater": 0.363846,
+        "judge_to_rater": 0.519347,
+        "difference": {
+          "observed": -0.1555,
+          "ci95": [
+            -0.284184,
+            -0.011429
+          ],
+          "includes_zero": false
+        }
+      },
+      "llama": {
+        "rater_to_rater": 0.363846,
+        "judge_to_rater": 0.540314,
+        "difference": {
+          "observed": -0.176467,
+          "ci95": [
+            -0.290315,
+            -0.044013
+          ],
+          "includes_zero": false
+        }
+      },
+      "qwen": {
+        "rater_to_rater": 0.363846,
+        "judge_to_rater": 0.567912,
+        "difference": {
+          "observed": -0.204065,
+          "ci95": [
+            -0.294859,
+            -0.103931
+          ],
+          "includes_zero": false
+        }
+      }
+    }
+  },
+  "source": "ratings: experiments/human_evaluation/rating_sheet_rater_*.csv with answer_key.json; judge scores: results/human_evaluation/judged_claude.jsonl, results/human_evaluation/judged_llama.jsonl, results/human_evaluation/judged_qwen.jsonl"
+}

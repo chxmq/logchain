@@ -7,12 +7,22 @@ If an experiment fails, it logs the error and continues to the next one.
 Results are saved in timestamped folders for each experiment run.
 
 Usage:
-    python run_all_experiments.py [--resume-from EXPERIMENT_NUM] [--skip SKIP_LIST]
-    
+    python research/run_all.py [--resume-from EXPERIMENT_NUM] [--skip SKIP_LIST]
+
 Examples:
-    python run_all_experiments.py                    # Run all experiments
-    python run_all_experiments.py --resume-from 5    # Resume from experiment 5
-    python run_all_experiments.py --skip 4,7          # Skip experiments 4 and 7
+    python research/run_all.py                    # Run all experiments
+    python research/run_all.py --list-only        # The sixteen experiments
+    python research/run_all.py --resume-from 5    # Resume from experiment 5 (in run order)
+    python research/run_all.py --skip 4,7         # Skip experiments 4 and 7
+
+Not run from here, because each needs several model endpoints or one run per
+judge family: the model phases of experiments/withheld_cause (driver: its
+run_all.sh), experiments/same_generator, experiments/same_family, and of
+experiments/cause_masking, experiments/repeat_generation and experiments/meaning_check
+(see their docstrings), experiments/outside_datasets
+(needs the two downloaded datasets; see its README), and the two tools every such run shares:
+tools/write_narratives.py (the pipeline narratives, stored in full) and
+tools/judge_tables.py (one judging session per judge and table).
 """
 
 import os
@@ -26,7 +36,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from datetime import datetime
 from typing import List, Dict, Optional
-from research.check_prerequisites import check_experiment_prereqs
+
+# `python research/run_all.py` puts research/ on sys.path; there is no
+# `research` package to import from.
+from check_prerequisites import check_experiment_prereqs
 
 # Project root
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -34,78 +47,167 @@ EXPERIMENTS_DIR = PROJECT_ROOT / "research" / "experiments"
 RESULTS_BASE = PROJECT_ROOT / "research" / "results"
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11435")
 
-# Experiment configuration
+# The sixteen experiments.  Each runs its steps (script, arguments) in order from its own folder.
 EXPERIMENTS = [
     {
         "num": 1,
-        "name": "Batch Inference",
-        "dir": "batch_inference",
-        "script": "run_experiment.py",
-        "description": "Tests batch sizes 1, 8, 16, 32 for LLM parsing performance",
-        "estimated_time_min": 30,
-        "requires": ["ollama", "llama3.2:3b"],
+        "name": "Positive control",
+        "dir": "positive_control",
+        "steps": [("analyze_inflation.py", []),   # read the scores stored under research/results/;
+                  ("compute_dose_response.py", [])],  # the narratives and the judging: tools/write_narratives.py, tools/judge_tables.py
+        "description": "The pipeline on the leaky and gated logs, all arms and readers judged in one session per judge; inflation ratios and differences with bootstrap CIs",
+        "estimated_time_min": 1,
+        "requires": [],
     },
-    # Experiments 02-04 retired to experiments/archive/ (July 2026):
-    # retired — see archive/experiments/README.md for rationale.
     {
-        "num": 5,
-        "name": "Noise Sensitivity",
-        "dir": "noise_sensitivity",
-        "script": "run_experiment.py",
-        "description": "Tests RAG retrieval accuracy at multiple noise levels",
+        "num": 2,
+        "name": "Simple readers",
+        "dir": "simple_readers",
+        "steps": [("run_experiment.py", [])],
+        "description": "Reasoning-free line extractors on the same leaky/gated pairs",
+        "estimated_time_min": 30,
+        "requires": ["real_incidents data"],
+        "optional": ["ANTHROPIC_API_KEY"],
+    },
+    {
+        "num": 3,
+        "name": "Larger readers",
+        "dir": "larger_readers",
+        "steps": [("run_experiment.py", ["--system", "claude"]),  # Claude Haiku 5.5, Anthropic API
+                  ("run_experiment.py", ["--system", "llama"])],  # Llama-3.3-70B, open weights (LLAMA_HOST)
+        "description": "Zero-shot RCA by two larger models on the same leaky/gated pairs",
+        "estimated_time_min": 60,
+        "requires": ["real_incidents data"],
+        "optional": ["ANTHROPIC_API_KEY", "LLAMA_HOST"],
+    },
+    {
+        "num": 4,
+        "name": "Self-retrieval",
+        "dir": "self_retrieval",
+        "steps": [("run_experiment.py", [])],
+        "description": "Knowledge-base self-retrieval accuracy under decoy contamination",
         "estimated_time_min": 45,
         "requires": ["ollama", "nomic-embed-text", "chromadb", "real_incidents data"],
     },
     {
+        "num": 5,
+        "name": "Same generator",
+        "dir": "same_generator",
+        "steps": [],  # its phases need three model endpoints: run them from the folder (see its README)
+        "description": "Answer-conditioned logs from the gated arm's generator; the primary estimate of the inflation",
+        "estimated_time_min": 0,
+        "requires": [],
+    },
+    {
         "num": 6,
-        "name": "Parser Accuracy",
-        "dir": "parser_accuracy",
-        "script": "run_experiment.py",
-        "description": "Tests LLM parsing accuracy on LogHub datasets (BGL, HDFS)",
-        "estimated_time_min": 240,  # ~4 hours
-        "requires": ["ollama", "llama3.2:3b", "loghub data"],
+        "name": "Withheld cause",
+        "dir": "withheld_cause",
+        "steps": [("run_experiment.py", ["--phase", "agg"])],  # the model phases run from its run_all.sh
+        "description": "Logs generated from a context that never contains the root cause (aggregation of the stored phases)",
+        "estimated_time_min": 1,
+        "requires": [],
     },
     {
         "num": 7,
-        "name": "Multi-Judge Validation",
-        "dir": "multi_judge_validation",
-        "script": "run_experiment.py",
-        "script_args": ["--judge", "all"],  # Run with all judges: qwen, gpt, groq
-        "description": "Cross-validates RCA accuracy using multiple LLM judges",
-        "estimated_time_min": 180,  # ~3 hours
-        "requires": ["ollama", "qwen3:32b", "real_incidents data"],
-        "optional": ["OPENAI_API_KEY", "GROQ_API_KEY"],
+        "name": "Same family",
+        "dir": "same_family",
+        "steps": [],  # generation, a judging session over both arms, aggregation: run them from the folder (see its docstring)
+        "description": "Same-family vs cross-family generated logs, same pipeline",
+        "estimated_time_min": 0,
+        "requires": [],
     },
     {
         "num": 8,
-        "name": "RAG Real-World",
-        "dir": "rag_real_world",
-        "script": "run_experiment.py",
-        "script_args": ["--judge", "all"],  # Run with all judges: qwen, gpt, groq
-        "description": "Compares baseline vs RAG accuracy on real-world incidents",
-        "estimated_time_min": 90,
-        "requires": ["ollama", "llama3.2:3b", "chromadb", "real_incidents data"],
+        "name": "Accuracy",
+        "dir": "accuracy",
+        "steps": [("run_experiment.py", ["--judge", "all"])],  # qwen, claude, llama (Llama 3.3 70B, LLAMA_HOST)
+        "description": "Pipeline RCA accuracy on the gated benchmark under three LLM judges",
+        "estimated_time_min": 180,
+        "requires": ["ollama", "qwen3:32b", "real_incidents data"],
+        "optional": ["ANTHROPIC_API_KEY", "LLAMA_HOST"],
     },
     {
         "num": 9,
-        "name": "Latency Profiling",
-        "dir": "latency_profiling",
-        "script": "run_experiment.py",
-        "description": "Measures end-to-end latency breakdown",
-        "estimated_time_min": 10,
-        "requires": ["ollama", "llama3.2:3b", "chromadb"],
+        "name": "Baselines",
+        "dir": "baselines",
+        "steps": [("run_experiment.py", ["--judge", "all"]),
+                  ("run_conditions.py", [])],
+        "description": "Zero-shot vs pipeline vs pipeline+RAG on all 250 incidents, cross-judged",
+        "estimated_time_min": 270,
+        "requires": ["ollama", "llama3.2:3b", "chromadb", "real_incidents data"],
+        "optional": ["ANTHROPIC_API_KEY", "LLAMA_HOST"],
     },
     {
         "num": 10,
-        "name": "RCAEval Real-Log Evaluation",
+        "name": "RCAEval",
         "dir": "rcaeval",
-        "script": "run_experiment.py",
+        "steps": [("run_experiment.py", [])],
         "description": "Service-ranking Avg@5 on RCAEval real telemetry (no LLM; "
-                       "requires datasets extracted per research/data/rcaeval/README.md)",
+                       "requires the archives named in research/data/rcaeval/README.md)",
         "estimated_time_min": 45,
-        "requires": ["rcaeval data extracted"],
+        "requires": ["rcaeval zips"],
+    },
+    {
+        "num": 11,
+        "name": "Human evaluation",
+        "dir": "human_evaluation",
+        "steps": [("analyze_human_eval.py", []), ("judge_vs_rater_agreement.py", [])],
+        "description": "Agreement among three raters and between raters and the LLM judges",
+        "estimated_time_min": 2,
+        "requires": [],
+    },
+    {
+        "num": 12,
+        "name": "Parser",
+        "dir": "parser",
+        "steps": [("run_experiment.py", []),
+                  ("latency_profiling.py", [])],
+        "description": "LLM parsing accuracy on LogHub (BGL, HDFS) and the end-to-end latency breakdown",
+        "estimated_time_min": 250,
+        "requires": ["ollama", "llama3.2:3b", "chromadb", "loghub data"],
+    },
+    {
+        "num": 13,
+        "name": "Cause masking",
+        "dir": "cause_masking",
+        "steps": [("run_experiment.py", ["--phase", "agg"]),  # masking, narratives and judging run from the folder (see its README)
+                  ("other_words_control.py", ["--phase", "agg"])],
+        "description": "The leaky logs with the cause's words masked, about as many other words masked, or the cause's lines removed: the share of the leaky-minus-gated gap each removes",
+        "estimated_time_min": 1,
+        "requires": [],
+    },
+    {
+        "num": 14,
+        "name": "Outside datasets",
+        "dir": "outside_datasets",
+        "steps": [],  # needs the two downloaded datasets as arguments: run it from the folder (see its README)
+        "description": "The evidence audit (E, the gate, banned phrases, shuffled pairing) on SLS-Bench and CloudAnoBench, next to the leaky, gated and real logs",
+        "estimated_time_min": 1,
+        "requires": [],
+    },
+    {
+        "num": 15,
+        "name": "Repeated generation",
+        "dir": "repeat_generation",
+        "steps": [("run_experiment.py", ["--phase", "agg"])],  # logs, narratives and judging run from the folder (see its docstring)
+        "description": "Three new draws of the leaky logs of 50 incidents: does the gap depend on one draw?",
+        "estimated_time_min": 1,
+        "requires": [],
+    },
+    {
+        "num": 16,
+        "name": "Meaning check",
+        "dir": "meaning_check",
+        "steps": [("run_experiment.py", ["--phase", "agg"])],  # the 850 Claude calls run from the folder (see its docstring)
+        "description": "Claude Haiku 5.5 asked whether a log states its cause in other words; not sensitive enough to conclude from",
+        "estimated_time_min": 1,
+        "requires": [],
     },
 ]
+
+# No experiment here needs the output of another one's run; each reads the stored results.
+RUN_ORDER = [8, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16]
+assert sorted(RUN_ORDER) == [e["num"] for e in EXPERIMENTS] == list(range(1, 17))
 
 @dataclass
 class RunReport:
@@ -142,140 +244,93 @@ def check_prerequisites(exp: Dict) -> tuple[bool, List[str]]:
 
 
 def run_experiment(exp: Dict, results_dir: Path) -> Dict:
-    """Run a single experiment."""
+    """Run every step of one experiment; stop at its first failing step."""
     exp_num = exp["num"]
     exp_name = exp["name"]
     exp_dir = EXPERIMENTS_DIR / exp["dir"]
-    script_path = exp_dir / exp["script"]
-    
+
     log(f"\n{'='*80}")
     log(f"EXPERIMENT {exp_num}: {exp_name}")
     log(f"{'='*80}")
     log(f"Description: {exp['description']}")
     log(f"Estimated time: {exp['estimated_time_min']} minutes")
     log(f"Directory: {exp_dir}")
-    
-    # Check prerequisites
+
+    if not exp["steps"]:
+        log("Nothing to run here (see the README or the script's docstring in the folder)")
+        return {"num": exp_num, "name": exp_name, "status": "skipped",
+                "reason": "no script", "duration_seconds": 0}
+
     log("Checking prerequisites...")
     prerequisites_ok, missing = check_prerequisites(exp)
-    
     if not prerequisites_ok:
         error_msg = f"Prerequisites not met: {', '.join(missing)}"
         log(f"❌ SKIPPING: {error_msg}", "ERROR")
-        return {
-            "num": exp_num,
-            "name": exp_name,
-            "status": "skipped",
-            "error": error_msg,
-            "duration_seconds": 0,
-        }
-    
+        return {"num": exp_num, "name": exp_name, "status": "skipped",
+                "error": error_msg, "duration_seconds": 0}
     log("✓ Prerequisites met")
-    
-    # Create experiment-specific results directory
+
     exp_results_dir = results_dir / exp["dir"]
     exp_results_dir.mkdir(parents=True, exist_ok=True)
-    
+    start_time = time.time()
     try:
-        # Run experiment script
-        script_args = exp.get("script_args", [])
-        log(f"Running: python {script_path} {' '.join(script_args) if script_args else ''}")
-        start_time = time.time()
-        
-        # No timeout - let experiments run to completion
-        cmd = [sys.executable, str(script_path)] + script_args
-        
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            cwd=exp_dir,
-            env={**os.environ, "PYTHONPATH": str(PROJECT_ROOT), "SMOKE_TEST": "1" if os.environ.get("SMOKE_TEST") else ""},
-        )
-        
+        for i, (script, script_args) in enumerate(exp["steps"], 1):
+            script_path = exp_dir / script
+            log(f"Running: python {script_path} {' '.join(script_args)}")
+            # No timeout - let experiments run to completion
+            result = subprocess.run(
+                [sys.executable, str(script_path)] + script_args,
+                capture_output=True,
+                text=True,
+                cwd=exp_dir,
+                env={**os.environ, "PYTHONPATH": str(PROJECT_ROOT), "SMOKE_TEST": "1" if os.environ.get("SMOKE_TEST") else ""},
+            )
+            tag = f"{i}_{Path(script).stem}"
+            (exp_results_dir / f"{tag}.stdout.txt").write_text(result.stdout)
+            (exp_results_dir / f"{tag}.stderr.txt").write_text(result.stderr)
+            if result.returncode != 0:
+                duration = time.time() - start_time
+                error_msg = f"{script} exited with code {result.returncode}"
+                log(f"❌ FAILED: {error_msg}", "ERROR")
+                log(f"Stderr: {result.stderr[:500]}", "ERROR")
+                (exp_results_dir / "error.json").write_text(json.dumps({
+                    "step": tag,
+                    "returncode": result.returncode,
+                    "stderr": result.stderr,
+                    "stdout": result.stdout[:1000],  # First 1000 chars
+                }, indent=2))
+                return {"num": exp_num, "name": exp_name, "status": "failed", "error": error_msg,
+                        "duration_seconds": duration, "returncode": result.returncode}
+
         duration = time.time() - start_time
-        
-        # Save stdout/stderr
-        stdout_file = exp_results_dir / "stdout.txt"
-        stderr_file = exp_results_dir / "stderr.txt"
-        stdout_file.write_text(result.stdout)
-        stderr_file.write_text(result.stderr)
-        
-        if result.returncode == 0:
-            log(f"✓ Experiment {exp_num} completed successfully in {duration/60:.1f} minutes")
-            
-            # Copy experiment results if they exist
-            exp_data_dir = exp_dir / "data"
-            if exp_data_dir.exists():
-                import shutil
-                for result_file in exp_data_dir.glob("*"):
-                    if result_file.is_file() and not result_file.name.startswith("."):
-                        shutil.copy2(result_file, exp_results_dir / result_file.name)
-                        log(f"  Copied result file: {result_file.name}")
-            
-            return {
-                "num": exp_num,
-                "name": exp_name,
-                "status": "success",
-                "duration_seconds": duration,
-                "output_files": [f.name for f in exp_results_dir.glob("*") if f.is_file()],
-            }
-        else:
-            error_msg = f"Script exited with code {result.returncode}"
-            log(f"❌ FAILED: {error_msg}", "ERROR")
-            log(f"Stderr: {result.stderr[:500]}", "ERROR")
-            
-            # Save error details
-            error_file = exp_results_dir / "error.json"
-            error_file.write_text(json.dumps({
-                "returncode": result.returncode,
-                "stderr": result.stderr,
-                "stdout": result.stdout[:1000],  # First 1000 chars
-            }, indent=2))
-            
-            return {
-                "num": exp_num,
-                "name": exp_name,
-                "status": "failed",
-                "error": error_msg,
-                "duration_seconds": duration,
-                "returncode": result.returncode,
-            }
-    
-    except subprocess.TimeoutExpired:
-        duration = time.time() - start_time
-        error_msg = f"Experiment timed out after {duration/60:.1f} minutes"
-        log(f"❌ TIMEOUT: {error_msg}", "ERROR")
-        return {
-            "num": exp_num,
-            "name": exp_name,
-            "status": "timeout",
-            "error": error_msg,
-            "duration_seconds": duration,
-        }
-    
+        log(f"✓ Experiment {exp_num} completed successfully in {duration/60:.1f} minutes")
+
+        # Copy experiment results if they exist
+        exp_data_dir = exp_dir / "data"
+        if exp_data_dir.exists():
+            import shutil
+            for result_file in exp_data_dir.glob("*"):
+                if result_file.is_file() and not result_file.name.startswith("."):
+                    shutil.copy2(result_file, exp_results_dir / result_file.name)
+                    log(f"  Copied result file: {result_file.name}")
+
+        return {"num": exp_num, "name": exp_name, "status": "success", "duration_seconds": duration,
+                "output_files": [f.name for f in exp_results_dir.glob("*") if f.is_file()]}
+
     except Exception as e:
-        duration = time.time() - start_time if 'start_time' in locals() else 0
+        duration = time.time() - start_time
         error_msg = f"Unexpected error: {str(e)}"
         error_trace = traceback.format_exc()
         log(f"❌ ERROR: {error_msg}", "ERROR")
         log(f"Traceback: {error_trace}", "ERROR")
-        
-        # Save error details
-        error_file = exp_results_dir / "error.json"
-        error_file.write_text(json.dumps({
+        (exp_results_dir / "error.json").write_text(json.dumps({
             "error": str(e),
             "traceback": error_trace,
         }, indent=2))
-        
-        return {
-            "num": exp_num,
-            "name": exp_name,
-            "status": "error",
-            "error": error_msg,
-            "duration_seconds": duration,
-        }
-    
+        return {"num": exp_num, "name": exp_name, "status": "error", "error": error_msg,
+                "duration_seconds": duration}
+
+
 def save_summary(results_dir: Path):
     """Save run summary."""
     SUMMARY.end_time = datetime.now().isoformat()
@@ -310,7 +365,7 @@ def main():
     parser.add_argument(
         "--resume-from",
         type=int,
-        help="Resume from experiment number (skip previous experiments)",
+        help="Resume from experiment number (skip the ones before it in run order)",
     )
     parser.add_argument(
         "--skip",
@@ -360,11 +415,12 @@ def main():
     experiments_to_run = []
     start_idx = 0
     
+    by_num = {exp["num"]: exp for exp in EXPERIMENTS}
     if args.resume_from:
-        start_idx = next((i for i, exp in enumerate(EXPERIMENTS) if exp["num"] == args.resume_from), 0)
-        log(f"Resuming from experiment {args.resume_from} (index {start_idx})")
+        start_idx = RUN_ORDER.index(args.resume_from) if args.resume_from in RUN_ORDER else 0
+        log(f"Resuming from experiment {args.resume_from} (position {start_idx + 1} in run order {RUN_ORDER})")
     
-    for i, exp in enumerate(EXPERIMENTS):
+    for i, exp in enumerate(by_num[n] for n in RUN_ORDER):
         if i < start_idx:
             continue
         if exp["num"] in skip_list:

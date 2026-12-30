@@ -1,0 +1,15 @@
+2018-06-27T00:00:05Z [INFO] redis-svc: Service restart initiated trace_id=req-4071
+2018-06-27T00:00:06Z [INFO] redis-svc: Service started successfully trace_id=req-4071
+2018-06-27T00:00:07Z [WARN] redis-svc: Client error 504: Service not available trace_id=req-4071
+2018-06-27T00:00:08Z [WARN] redis-svc: Client error 504: Service not available trace_id=req-4071
+2018-06-27T00:00:10Z [ERROR] redis-svc: Queue depth exceeded 1000, retrying trace_id=req-4071
+2018-06-27T00:00:11Z [ERROR] redis-svc: Queue depth exceeded 1000, retrying trace_id=req-4071
+2018-06-27T00:00:12Z [CRITICAL] redis-svc: Service unavailable, retrying in 5 seconds trace_id=req-4071
+2018-06-27T00:00:13Z [CRITICAL] redis-svc: Service unavailable, retrying in 5 seconds trace_id=req-4071
+2018-06-27T00:00:15Z [ERROR] redis-svc: HTTP request timed out, retrying trace_id=req-4071
+2018-06-27T00:00:16Z [ERROR] redis-svc: HTTP request timed out, retrying trace_id=req-4071
+2018-06-27T00:00:18Z [CRITICAL] redis-svc: Service failed, retrying in 10 seconds trace_id=req-4071
+2018-06-27T00:00:20Z [CRITICAL] redis-svc: Service failed, retrying in 10 seconds trace_id=req-4071
+2018-06-27T00:00:22Z [ERROR] redis-svc: Error 408: Request timeout, retrying trace_id=req-4072
+2018-06-27T00:00:24Z [ERROR] redis-svc: Error 408: Request timeout, retrying trace_id=req-4072
+2018-06-27T00:00:26Z [CRITICAL] redis-svc: Service unavailable, retrying in 15 seconds trace_id=req-4072

@@ -1,0 +1,21 @@
+2021-01-01T00:00:00Z [INFO] git-service: Starting git push for user john_doe repo=project-x trace_id=req-29751c
+2021-01-01T00:00:05Z [WARN] git-service: Push failed with error: remote: error: failed to push some refs to 'https://git.heroku.com/project-x.git' trace_id=req-29751c
+2021-01-01T00:00:05Z [ERROR] git-service: Failed to execute git push: fatal: the remote end hung up unexpectedly trace_id=req-29751c
+2021-01-01T00:00:10Z [ERROR] deploy-service: Deployment failed for project-x: Configuration variable 'API_KEY' not found trace_id=req-29751c
+2021-01-01T00:00:15Z [CRITICAL] deploy-service: Deployment process aborted due to missing configuration variables trace_id=req-29751c
+2021-01-01T00:00:20Z [ERROR] health-check-service: Health check failed for project-x: timeout waiting for response trace_id=req-2cfeb2
+2021-01-01T00:00:25Z [WARN] alert-service: Firing alert for health check failure on project-x trace_id=req-d60efc
+2021-01-01T00:01:00Z [INFO] git-service: Starting git push for user jane_smith repo=project-y trace_id=req-556680
+2021-01-01T00:01:05Z [WARN] git-service: Push failed with error: remote: error: failed to push some refs to 'https://git.heroku.com/project-y.git' trace_id=req-556680
+2021-01-01T00:01:05Z [ERROR] git-service: Failed to execute git push: fatal: the remote end hung up unexpectedly trace_id=req-556680
+2021-01-01T00:01:10Z [ERROR] deploy-service: Deployment failed for project-y: Configuration variable 'DB_URL' not found trace_id=req-556680
+2021-01-01T00:01:15Z [CRITICAL] deploy-service: Deployment process aborted due to missing configuration variables trace_id=req-556680
+2021-01-01T00:01:20Z [ERROR] health-check-service: Health check failed for project-y: timeout waiting for response trace_id=req-2ee1e9
+2021-01-01T00:01:25Z [WARN] alert-service: Firing alert for health check failure on project-y trace_id=req-8cf253
+2021-01-01T00:02:00Z [INFO] git-service: Starting git push for user alice_jones repo=project-z trace_id=req-177db7
+2021-01-01T00:02:05Z [WARN] git-service: Push failed with error: remote: error: failed to push some refs to 'https://git.heroku.com/project-z.git' trace_id=req-177db7
+2021-01-01T00:02:05Z [ERROR] git-service: Failed to execute git push: fatal: the remote end hung up unexpectedly trace_id=req-177db7
+2021-01-01T00:02:10Z [ERROR] deploy-service: Deployment failed for project-z: Configuration variable 'SECRET_KEY' not found trace_id=req-177db7
+2021-01-01T00:02:15Z [CRITICAL] deploy-service: Deployment process aborted due to missing configuration variables trace_id=req-177db7
+2021-01-01T00:02:20Z [ERROR] health-check-service: Health check failed for project-z: timeout waiting for response trace_id=req-91af2d
+2021-01-01T00:02:25Z [WARN] alert-service: Firing alert for health check failure on project-z trace_id=req-91a51b

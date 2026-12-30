@@ -7,14 +7,11 @@ Utility for managing the real-world incident dataset used in LogChain experiment
 Commands:
   python manage.py stats           Show dataset statistics
   python manage.py validate        Validate all incident data files
-  python manage.py generate-logs   Generate synthetic logs for incidents missing them
-  python manage.py export          Export dataset summary to JSON
   python manage.py collect         Collect incident links from GitHub/SRE Weekly
   python manage.py setup           Setup environment and clone repos
 """
 
 import os
-import sys
 import json
 import argparse
 import subprocess
@@ -32,12 +29,8 @@ class IncidentDataset:
     """Manages the real-world incident dataset."""
     
     REQUIRED_FILES = ["logs.txt", "postmortem.md", "metadata.json", "ground_truth.json"]
-    SYNTHETIC_LOGS_FILE = "synthetic_logs.txt"
-    POSTMORTEM_CONTEXT_LIMIT = 2000
-    PROMPT_CONTEXT_LIMIT = 500
-    SRE_WEEKLY_USER_AGENT = "LogChain-ResearchCollector/1.0 (+https://github.com/KTS-o7/graph-rca)"
+    SRE_WEEKLY_USER_AGENT = "LogChain-ResearchCollector/1.0 (+https://github.com/chxmq/logchain)"
     POSTMORTEMS_REPO_URL = "https://github.com/danluu/post-mortems"
-    POSTMORTEMS_REPO_PIN = "9f2a9d8d21d6b068f0d2f8e5bb56d4e5d2ac98ab"  # example pinned commit
     
     def __init__(self, base_dir: Optional[Path] = None):
         self.base_dir = base_dir or Path(__file__).parent
@@ -74,7 +67,6 @@ class IncidentDataset:
                 self.POSTMORTEMS_REPO_URL,
                 str(pm_dir)
             ], check=True)
-        subprocess.run(["git", "checkout", self.POSTMORTEMS_REPO_PIN], cwd=pm_dir, check=True)
         
         print("✅ Setup complete!")
     
@@ -170,52 +162,6 @@ class IncidentDataset:
         print(f"✅ Found {len(incidents)} total incidents, saved to {output_file}")
     
     # =========================================================================
-    # INCIDENT CREATION
-    # =========================================================================
-    
-    def create_incident(
-        self,
-        incident_id: str,
-        logs: Optional[str] = None,
-        postmortem: Optional[str] = None,
-        metadata: Optional[Dict] = None,
-        ground_truth: Optional[Dict] = None
-    ):
-        """Create a complete incident entry."""
-        incident_dir = self.base_dir / f"incident_{incident_id}"
-        incident_dir.mkdir(exist_ok=True)
-        
-        print(f"\n📁 Creating incident_{incident_id}...")
-        
-        if logs:
-            (incident_dir / "logs.txt").write_text(logs)
-            print(f"  ✓ Saved logs.txt")
-        
-        if postmortem:
-            (incident_dir / "postmortem.md").write_text(postmortem)
-            print(f"  ✓ Saved postmortem.md")
-        
-        if metadata:
-            with open(incident_dir / "metadata.json", 'w') as f:
-                json.dump(metadata, f, indent=2)
-            print(f"  ✓ Saved metadata.json")
-        
-        if ground_truth:
-            # Validate required fields
-            required = ["root_cause", "category"]
-            for field in required:
-                if field not in ground_truth:
-                    raise ValueError(f"Missing required field: {field}")
-            ground_truth["incident_id"] = incident_id
-            
-            with open(incident_dir / "ground_truth.json", 'w') as f:
-                json.dump(ground_truth, f, indent=2)
-            print(f"  ✓ Saved ground_truth.json")
-        
-        print(f"✅ Incident {incident_id} created successfully")
-        return incident_dir
-    
-    # =========================================================================
     # STATISTICS & VALIDATION
     # =========================================================================
     
@@ -226,7 +172,6 @@ class IncidentDataset:
         categories = []
         companies = []
         missing_files = Counter()
-        synthetic_logs_count = 0
         
         for inc_dir in self.incidents:
             is_complete = True
@@ -243,11 +188,10 @@ class IncidentDataset:
                     with open(gt_path) as f:
                         gt = json.load(f)
                     categories.append(gt.get("category", "Unknown"))
-                    companies.append(gt.get("company", "Unknown"))
                 except Exception:
                     pass
-            if (inc_dir / self.SYNTHETIC_LOGS_FILE).exists():
-                synthetic_logs_count += 1
+            if (inc_dir / "metadata.json").exists():
+                companies.append(json.loads((inc_dir / "metadata.json").read_text())["company"].strip().lower())
         
         return {
             "total_incidents": total,
@@ -256,7 +200,6 @@ class IncidentDataset:
             "categories": dict(Counter(categories).most_common()),
             "companies_count": len(set(companies)),
             "missing_files": dict(missing_files),
-            "synthetic_logs_incidents": synthetic_logs_count,
         }
     
     def validate(self) -> List[Dict]:
@@ -294,107 +237,6 @@ class IncidentDataset:
         
         return issues
     
-    # =========================================================================
-    # LOG GENERATION
-    # =========================================================================
-    
-    def generate_logs(self, model: str = "llama3.2:3b"):
-        """DEPRECATED — this generator put the ground-truth root cause in
-        the prompt, producing answer-leaking logs (the v1 leakage problem).
-        Use research/tools/regenerate_symptom_logs.py, which generates
-        symptom-only logs gated by the leakage validator."""
-        raise SystemExit(
-            "DEPRECATED: manage.py generate-logs produces answer-leaking logs.\n"
-            "Use: python research/tools/regenerate_symptom_logs.py (symptom-only, "
-            "leakage-gated), then fix_log_artifacts.py and check_log_leakage.py."
-        )
-        try:
-            import ollama
-        except ImportError:
-            print("❌ Install ollama package: pip install ollama")
-            return
-        
-        client = ollama.Client(host=os.environ.get("OLLAMA_HOST", "http://localhost:11435"))
-        
-        for inc_dir in self.incidents:
-            logs_path = inc_dir / "logs.txt"
-            synthetic_logs_path = inc_dir / self.SYNTHETIC_LOGS_FILE
-
-            if logs_path.exists() and logs_path.stat().st_size > 50:
-                continue
-            
-            gt_path = inc_dir / "ground_truth.json"
-            pm_path = inc_dir / "postmortem.md"
-            
-            if not gt_path.exists() or not pm_path.exists():
-                print(f"  {inc_dir.name}: Missing ground_truth or postmortem, skipping")
-                continue
-            
-            print(f"  {inc_dir.name}: Generating logs...")
-            
-            try:
-                with open(gt_path) as f:
-                    gt = json.load(f)
-                with open(pm_path) as f:
-                    postmortem = f.read()[:self.POSTMORTEM_CONTEXT_LIMIT]
-                
-                prompt = f"""Generate realistic log entries (15-20 lines) for this incident.
-Include timestamps, service names, log levels, and messages showing incident progression.
-
-Category: {gt.get('category', 'Unknown')}
-Root Cause: {gt.get('root_cause', 'Unknown')}
-Context: {postmortem[:self.PROMPT_CONTEXT_LIMIT]}
-
-Output ONLY log lines, no markdown or explanations:"""
-
-                response = client.generate(
-                    model=model,
-                    prompt=prompt,
-                    options={"temperature": 0.7}
-                )
-                
-                log_content = response["response"].strip()
-                if log_content.startswith("```"):
-                    log_content = "\n".join(log_content.split("\n")[1:-1])
-                
-                synthetic_logs_path.write_text(log_content)
-                print(f"  {inc_dir.name}: ✓ Saved synthetic logs ({len(log_content)} chars) to {self.SYNTHETIC_LOGS_FILE}")
-                
-            except Exception as e:
-                print(f"  {inc_dir.name}: ✗ Failed: {e}")
-    
-    # =========================================================================
-    # EXPORT
-    # =========================================================================
-    
-    def export(self) -> Dict:
-        """Export dataset summary."""
-        incidents = []
-        
-        for inc_dir in self.incidents:
-            inc_data = {"id": inc_dir.name}
-            
-            gt_path = inc_dir / "ground_truth.json"
-            if gt_path.exists():
-                try:
-                    with open(gt_path) as f:
-                        gt = json.load(f)
-                    inc_data.update({
-                        "category": gt.get("category"),
-                        "root_cause": gt.get("root_cause"),
-                        "company": gt.get("company"),
-                    })
-                except Exception:
-                    pass
-            
-            inc_data["has_logs"] = (inc_dir / "logs.txt").exists()
-            inc_data["has_synthetic_logs"] = (inc_dir / self.SYNTHETIC_LOGS_FILE).exists()
-            inc_data["has_postmortem"] = (inc_dir / "postmortem.md").exists()
-            
-            incidents.append(inc_data)
-        
-        return {"total": len(incidents), "incidents": incidents}
-
 
 def main():
     parser = argparse.ArgumentParser(
@@ -407,8 +249,6 @@ Examples:
   python manage.py setup                    # Clone GitHub postmortems repo
   python manage.py collect --source github  # Extract GitHub incident links
   python manage.py collect --source sre     # Scrape SRE Weekly
-  python manage.py generate-logs            # Generate missing logs with LLM
-  python manage.py export                   # Export summary to JSON
 """
     )
     
@@ -429,17 +269,6 @@ Examples:
                                help="Source to collect from")
     collect_parser.add_argument("--pages", type=int, default=10,
                                help="Pages to scrape from SRE Weekly")
-    
-    # Generate logs
-    gen_parser = subparsers.add_parser("generate-logs", help="Generate synthetic logs")
-    gen_parser.add_argument("--model", default="llama3.2:3b", help="LLM model")
-    
-    # Export
-    subparsers.add_parser("export", help="Export dataset summary")
-    
-    # Create incident
-    create_parser = subparsers.add_parser("create", help="Create new incident")
-    create_parser.add_argument("incident_id", help="Incident ID (e.g., 201)")
     
     args = parser.parse_args()
     
@@ -485,23 +314,6 @@ Examples:
         if args.source in ["sre", "all"]:
             dataset.collect_sre_weekly(pages=args.pages)
     
-    elif args.command == "generate-logs":
-        print(f"Generating logs with model: {args.model}")
-        dataset.generate_logs(model=args.model)
-        print("\n✓ Log generation complete")
-    
-    elif args.command == "export":
-        data = dataset.export()
-        output_path = dataset.base_dir / "dataset_summary.json"
-        with open(output_path, "w") as f:
-            json.dump(data, f, indent=2)
-        print(f"✓ Exported to {output_path}")
-    
-    elif args.command == "create":
-        print(f"Creating incident_{args.incident_id}")
-        print("Use the IncidentDataset.create_incident() method programmatically")
-        print("or manually create the directory with required files.")
-
 
 if __name__ == "__main__":
     main()
