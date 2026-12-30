@@ -12,25 +12,31 @@ Some LLM-RCA benchmarks use logs that a language model wrote *from* the document
 
 ### 1. Answer leakage inflates RCA scores 2.5–4×
 
-The **identical pipeline** scores a mean judge similarity of **0.52** on answer-leaking logs but **0.14** on regenerated, symptom-only logs for the same 200 incidents — a **3.70× inflation** (bootstrap 95% CI [3.35, 4.07], Claude Haiku 5.5 as judge; 2.50× to 3.97× across three judges). Only the logs differ. The two sets also differ in who wrote them and how, so we hold that fixed too: with the same writer and the same inputs, leaving out the instruction to hide the cause (and its check) still adds **0.15 to 0.22** (1.78× to 2.39×). Masking the root cause's words in the leaky logs removes **52% to 65%** of the gap; masking about as many other words removes about 3% at most. Scores rise with the leakage dose (Spearman ρ = 0.46, p < 10⁻¹⁰).
+The **identical pipeline** scores a mean judge similarity of **0.52** on answer-leaking logs but **0.14** on regenerated, symptom-only logs for the same 200 incidents — a **3.70× inflation** (bootstrap 95% CI [3.35, 4.07], Claude Haiku 5.5 as judge; 2.50× to 3.97× across three judges). The incidents and the pipeline are the same; the logs differ, also in who wrote them and how. So we hold that fixed too: with the same writer and the same inputs, leaving out the instruction to hide the cause (and its check) still adds **0.15 to 0.22** (1.78× to 2.39×). Masking the root cause's words in the leaky logs removes **52% to 65%** of the gap; masking about as many other words removes about 3% at most. Scores rise with the leakage dose (Spearman ρ = 0.43–0.46 across the judges).
 
-![Leakage: answer-leaking vs symptom-only log distributions](docs/results/leakage-inflation.png)
+Passing the check is not enough: of the 200 logs whose writer was not told to hide the cause, 142 pass it and still score **0.11 to 0.19** higher than the gated logs.
 
-*Blue: repaired symptom-only logs (mean evidence-explicitness 0.03). Orange: the answer-leaking generation (mean 0.57). An automated gate (`research/tools/check_log_leakage.py`) enforces the boundary in CI.*
+![Share of the cause's words in leaky and gated logs, and score against that share for three judges](docs/results/leakage-inflation.png)
+
+*(a) Share of the root cause's content words that the logs contain (E), one line per incident: mean 0.57 in the leaky logs (orange), 0.03 in the gated, symptom-only logs (blue). (b–d) Score on the leaky logs against E, with group means and 95% intervals. An automated gate (`research/tools/check_log_leakage.py`) enforces the 0.35 limit in CI.*
 
 ### 2. Rewriting the answer from the most similar other incident lowers the score
 
 Across **750 incident–judge pairs**, rewriting the pipeline's answer with the most similar other incident lowered similarity in **347** cases and raised it in **132** (pooled per-incident delta −0.036, Wilcoxon p = 6.1×10⁻⁹, same sign under all three judge families). The loss comes from one kind of pairing: −0.061 for the 157 synthetic-log incidents whose neighbor is a real-log incident, +0.006 for the other 93. One document is the neighbor of 81 of the 250 incidents. We release per-incident deltas and distances.
 
-![RAG per-incident deltas, sorted](docs/results/rag-helped-vs-hurt.png)
+![Number of incidents by change in score with retrieval, for three judges](docs/results/rag-helped-vs-hurt.png)
+
+*Number of incidents by change in score, 250 per judge. The light gray column holds changes of at most 0.05, so the counts in the graph are smaller than those above, which count every change.*
 
 ### 3. On real logs, the faulty service is found mostly where error lines come from it or name it
 
 On **360 real-telemetry failure cases** (117 distinct fault injections) from the public RCAEval benchmark — scored against the known faulty service, no LLM judges anywhere — ranking services by how many more symptom lines (errors, warnings, and lines with words such as "timeout") come from them or name them after the fault reaches **0.58 Avg@5 on code-level faults** (random order of the same candidates: 0.39) but only 0.26 on resource faults (CPU/memory/disk; random order: 0.19), where the faulty service rarely writes an error of its own. Ranking by the correlation structure alone is no better than random order over all cases (0.26 and 0.26). These are not leaderboard scores: a ranker that reads no log and only knows which services the benchmark ever breaks reaches 0.80 on code faults.
 
-![RCAEval results by fault class](docs/results/real-log-validation.png)
+![RCAEval results by fault class, with the chance level](docs/results/real-log-validation.png)
 
-### Honest numbers, stated plainly
+*Mention: the ranking by symptom lines. Structural: the ranking by correlation structure alone. Thick black lines: random order of the same candidates. Thin lines: 95% interval of the difference from random order.*
+
+### Results in plain numbers
 
 - On the repaired benchmark, mean judge similarity is **0.15–0.31** across three independent judge families (Claude Haiku 5.5, Qwen3-32B, Llama-3.3-70B; inter-judge Spearman ρ = 0.78–0.84).
 - The 3B on-prem pipeline **trails zero-shot prompting of those three models by 0.044** mean similarity (pooled per incident, p = 4.1×10⁻⁵): by 0.158 on the 50 real-log incidents and by 0.015 on the 200 synthetic-log ones.
