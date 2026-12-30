@@ -22,7 +22,9 @@ server {
         proxy_set_header X-Request-ID $request_id;
         # Stream uploads through so the API can cut an oversized one off early.
         proxy_request_buffering off;
-        proxy_read_timeout 180s;
+        # Longer than the UI's 240 s deadline for a resolution, so the UI's own
+        # timeout and cancel apply instead of a bare gateway error.
+        proxy_read_timeout 250s;
         proxy_send_timeout 60s;
     }
 

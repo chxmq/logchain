@@ -14,6 +14,7 @@ from app.config import (
     OLLAMA_PARSE_TEMPERATURE,
     OLLAMA_PARSE_SEED,
     OLLAMA_NUM_CTX,
+    OLLAMA_PARSE_MAX_TOKENS,
     OLLAMA_HEADERS,
 )
 from app._ollama import response_text
@@ -754,6 +755,7 @@ class LogParser:
                 temperature=OLLAMA_PARSE_TEMPERATURE,
                 seed=OLLAMA_PARSE_SEED,
                 num_ctx=OLLAMA_NUM_CTX,
+                **({"num_predict": OLLAMA_PARSE_MAX_TOKENS} if OLLAMA_PARSE_MAX_TOKENS else {}),
             )
             self.system_prompt = PARSER_SYSTEM_PROMPT
         except (ConnectionError, ConnectionRefusedError) as e:
@@ -769,28 +771,6 @@ class LogParser:
                 f"Failed to initialize LogParser. Error: {str(e)}"
             ) from e
         
-    def parse_log_from_file(self, log_file: str) -> LogChain:
-        """
-        Parse log entries from a file for CLI/experiment callers.
-
-        Production FastAPI routes use parse_log_async directly to avoid nesting
-        asyncio.run inside the server event loop.
-        """
-        try:
-            with open(log_file, "r", encoding="utf-8", errors="replace") as f:
-                log_data = f.read()
-
-            if not log_data.strip():
-                raise ValueError("Empty log file")
-
-            return self.parse_log(log_data)
-
-        except ValueError:
-            # Re-raise validation errors as-is
-            raise
-        except Exception as e:
-            raise RuntimeError(f"Failed to parse log file: {str(e)}") from e
-
     def parse_log(self, log_data: str) -> LogChain:
         """Sync entry point — used by CLI/experiment scripts only.
 

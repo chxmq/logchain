@@ -127,4 +127,6 @@ class Repository(ABC):
     # --- erasure --------------------------------------------------------------------
     @abstractmethod
     async def delete_tenant_data(self, tenant_id: str) -> dict[str, int]:
-        """Delete everything stored for a tenant; return counts by kind."""
+        """Delete a tenant's analyses, documents and chunks; return counts by
+        kind.  Usage counters stay: they hold no content, expire within days,
+        and erasing them would hand back the day's allowance."""

@@ -44,19 +44,6 @@ def test_correlated_events_are_chained(service):
     assert by_line[5]["parents"] == [by_line[4]["seq"]]
 
 
-def test_pasted_text_is_accepted(service):
-    headers = service.session()
-    response = service.client.post("/api/analyses", headers=headers, data={"text": INCIDENT})
-    assert response.status_code == 202
-    assert service.wait(headers, response.json()["analysis_id"])["status"] == "completed"
-
-
-def test_file_and_text_together_is_rejected(service):
-    response = service.client.post("/api/analyses", headers=service.session(),
-                                   files={"file": ("a.log", b"x", "text/plain")}, data={"text": "y"})
-    assert response.status_code == 400
-
-
 def test_gzip_upload(service):
     done = service.analyse(service.session(), gzip.compress(INCIDENT.encode()), name="app.log.gz")
     assert done["status"] == "completed"
@@ -294,6 +281,27 @@ def test_daily_analysis_quota(make_service):
     assert int(refused.headers["retry-after"]) > 0
 
 
+def test_erasing_data_does_not_restore_the_daily_quota(make_service):
+    service = make_service(tenant_daily_analyses=1)
+    headers = service.session()
+    service.analyse(headers, INCIDENT)
+    assert service.client.delete("/api/data", headers=headers).status_code == 200
+    assert service.upload(headers, INCIDENT).status_code == 429
+
+
+def test_new_sessions_from_one_network_share_its_model_calls(make_service):
+    service = make_service(daily_llm_calls=100, ip_daily_llm_calls=2)
+    first = service.analyse(service.session(), INCIDENT)["result"]           # one parse call + the summary
+    assert first["parse"]["llm_status"] == "ok" and len(service.llm.calls) == 2
+    second = service.analyse(service.session(), INCIDENT)["result"]          # a fresh session does not reset it
+    assert second["parse"]["llm_status"] == "budget_exhausted"
+    docs = service.client.post("/api/docs", headers=service.session(),       # nor does another way in
+                               files=[("files", ("runbook.md", b"Restart the pool.", "text/markdown"))])
+    assert docs.status_code == 200 and docs.json()["rejected"][0]["reason"].startswith("today's model budget")
+    assert len(service.llm.calls) == 2 and service.runtime.usage.llm_calls_today == 2
+    assert not any("testclient" in key for key in service.repo._usage)       # the address itself is never stored
+
+
 def test_global_model_budget_degrades_to_rules_instead_of_failing(make_service):
     service = make_service(daily_llm_calls=1)
     done = service.analyse(service.session(), INCIDENT)
@@ -323,6 +331,24 @@ def test_a_job_whose_worker_died_is_reported_as_interrupted(service):
     doc["updated_at"] -= timedelta(minutes=5)
     body = service.client.get(f"/api/analyses/{analysis_id}", headers=headers).json()
     assert body["status"] == "failed" and body["error"]["code"] == "interrupted"
+
+
+def test_a_queued_job_keeps_reporting_in_and_can_be_cancelled(make_service, monkeypatch):
+    from datetime import timedelta
+
+    from app.pipeline import analysis
+    monkeypatch.setattr(analysis, "HEARTBEAT_SECONDS", 0.05)
+    monkeypatch.setattr(analysis, "STALE_AFTER", timedelta(seconds=0.3))
+    service = make_service(max_concurrent_analyses=1, max_queued_analyses=5, tenant_max_active_analyses=10)
+    service.llm.delay = 1.0                                       # the first job holds the only slot
+    headers = service.session()
+    service.upload(headers, INCIDENT)
+    queued = service.upload(headers, INCIDENT).json()["analysis_id"]
+    time.sleep(0.6)                                               # twice the staleness window
+    body = service.client.get(f"/api/analyses/{queued}", headers=headers).json()
+    assert body["status"] == "queued" and body["error"] is None
+    service.client.post(f"/api/analyses/{queued}/cancel", headers=headers)
+    assert service.wait(headers, queued)["status"] == "cancelled"
 
 
 def test_a_failed_progress_write_does_not_fail_the_analysis(service):

@@ -132,6 +132,15 @@ describe("Results", () => {
     await user.click(screen.getByRole("checkbox", { name: /errors only/i }));
     expect(within(table).getAllByRole("row")).toHaveLength(3);
   });
+
+  it("never shows the placeholder date of a time-only line, even across midnight", () => {
+    const stamps = ["1900-01-01T23:59:58", "1900-01-02T00:00:03", "1900-01-02T00:00:07"];
+    const timeline = result().timeline.map((event, i) => ({ ...event, ts_quality: "time_only" as const, timestamp: stamps[i] ?? null }));
+    render(<Results analysis={analysis("a", { result: result({ timeline }) })} />);
+    const table = screen.getByRole("table");
+    expect(within(table).getByText("23:59:58")).toBeInTheDocument();
+    expect(within(table).queryByText(/1900-/)).toBeNull();
+  });
 });
 
 describe("SafeMarkdown", () => {

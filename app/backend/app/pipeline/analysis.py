@@ -156,7 +156,9 @@ class AnalysisService:
         self.shutting_down = False
 
     # --- submit ------------------------------------------------------------------
-    async def submit(self, principal: Principal, filename: str | None, data: bytes, window_mode: str = "auto") -> dict[str, Any]:
+    async def submit(
+        self, principal: Principal, filename: str | None, data: bytes, window_mode: str = "auto"
+    ) -> dict[str, Any]:
         settings = self.settings
         if window_mode not in WINDOW_MODES:
             raise ApiError(400, "bad_window", f"window must be one of: {', '.join(WINDOW_MODES)}")
@@ -259,11 +261,15 @@ class AnalysisService:
     async def _run(self, analysis_id: str, tenant_id: str, data: bytes, window_mode: str) -> None:
         ctx = LLMContext(tenant_id=tenant_id, job_id=analysis_id)
         token = llm_context.set(ctx)
+        # Before the wait for a slot: a queued job must report in too, or it
+        # looks like one whose worker died.  Cancelling it while queued then
+        # lands in the handler below and is recorded.
         heartbeat = asyncio.create_task(self._heartbeat(analysis_id))
-        started = time.monotonic()
         try:
-            async with asyncio.timeout(self.settings.analysis_timeout_s):
-                result = await self._pipeline(analysis_id, data, window_mode, ctx)
+            async with self.jobs.slot(analysis_id):
+                started = time.monotonic()
+                async with asyncio.timeout(self.settings.analysis_timeout_s):
+                    result = await self._pipeline(analysis_id, data, window_mode, ctx)
             result["timings_ms"]["total"] = int((time.monotonic() - started) * 1000)
             await self._finish(analysis_id, "completed", result=result)
             logger.info("analysis %s completed in %.1fs (%d model calls)", analysis_id,

@@ -69,6 +69,9 @@ class LLMContext:
 
 
 llm_context: ContextVar[LLMContext | None] = ContextVar("llm_context", default=None)
+# The caller's network pseudonym, set per request by the security middleware.
+# Tasks a request starts (an analysis job, a resolution) inherit it.
+llm_network: ContextVar[str] = ContextVar("llm_network", default="")
 
 
 @dataclass
@@ -114,7 +117,7 @@ class LLMGateway:
     # --- core call ------------------------------------------------------------
     async def _call(self, purpose: str, timeout: float, make_request) -> Any:
         ctx = llm_context.get()
-        if not await self._usage.charge_llm():
+        if not await self._usage.charge_llm(network=llm_network.get()):
             if ctx is not None:
                 ctx.budget_exhausted = True
             self._metrics.inc("logchain_llm_calls_total", purpose=purpose, outcome="budget_exhausted")

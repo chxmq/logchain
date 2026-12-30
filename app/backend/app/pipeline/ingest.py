@@ -97,13 +97,16 @@ class Ingested:
 
 def _gunzip(data: bytes, limit: int) -> bytes:
     """Decompress at most ``limit`` bytes; a larger payload is refused rather
-    than inflated (a few kilobytes of gzip can expand to gigabytes)."""
-    decompressor = zlib.decompressobj(wbits=31)
+    than inflated (a few kilobytes of gzip can expand to gigabytes).  Every
+    member is read: ``gzip -c >> app.log.gz`` appends a new one each time."""
     out = bytearray()
     try:
-        out += decompressor.decompress(data, limit + 1)
-        while decompressor.unconsumed_tail and len(out) <= limit:
-            out += decompressor.decompress(decompressor.unconsumed_tail, limit + 1 - len(out))
+        while data[:2] == GZIP_MAGIC and len(out) <= limit:
+            decompressor = zlib.decompressobj(wbits=31)
+            out += decompressor.decompress(data, limit + 1 - len(out))
+            while decompressor.unconsumed_tail and len(out) <= limit:
+                out += decompressor.decompress(decompressor.unconsumed_tail, limit + 1 - len(out))
+            data = decompressor.unused_data
     except zlib.error as e:
         raise IngestError("bad_gzip", "The file looks gzip-compressed but could not be decompressed") from e
     if len(out) > limit:

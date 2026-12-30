@@ -13,7 +13,7 @@ import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.application import create_app  # noqa: E402
-from app.models import DAG, Context, DAGNode, LogChain, LogEntry, SummaryResponse  # noqa: E402
+from app.models import DAG, Context, DAGNode, LogChain, LogEntry  # noqa: E402
 from app.settings import Settings  # noqa: E402
 from app.storage.memory import MemoryRepository  # noqa: E402
 from tests.fakes import FakeOllama  # noqa: E402
@@ -54,17 +54,6 @@ def make_context():
             dag_id="dag-1",
             root_cause="DB pool exhausted",
             causal_chain=["DB pool exhausted", "Query timeout"],
-        )
-    return _make
-
-
-@pytest.fixture
-def make_summary():
-    def _make() -> SummaryResponse:
-        return SummaryResponse(
-            summary=["Restart connection pool"],
-            root_cause_expln="The DB connection pool was exhausted.",
-            severity="High",
         )
     return _make
 

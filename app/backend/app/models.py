@@ -5,7 +5,6 @@ Contains all data models for:
 - Log parsing (LogEntry, LogChain)
 - DAG construction (DAGNode, DAG)
 - Context extraction (Context)
-- RAG responses (SummaryResponse, SolutionQuery)
 """
 
 import re
@@ -164,21 +163,3 @@ class Context(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), description="Context creation timestamp")
     root_cause: str = Field(description="Root cause of the issue")
     causal_chain: list[str] = Field(description="Causal chain of the issue")
-
-
-# ---------------------------------------------------------------------------
-# RAG Responses
-# ---------------------------------------------------------------------------
-
-class SummaryResponse(BaseModel):
-    summary: list[str] = Field(description="list of summary points extracted from logs")
-    root_cause_expln: str = Field(description="Explanation of the identified root cause")
-    severity: str = Field(description="Severity level of the issue")
-    parse_failed: bool = Field(default=False, description="True if structured response parsing failed")
-
-
-class SolutionQuery(BaseModel):
-    context: str = Field(description="Context information for the query")
-    query: str = Field(description="Generated or provided query text")
-    response: str = Field(description="Solution response from the LLM")
-    sources: list[str] = Field(default_factory=list, description="List of documentation sources used")

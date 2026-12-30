@@ -163,14 +163,6 @@ class GraphGenerator:
             logger.warning("Root cause heuristic failed, using fallback: %s", e)
             return self._fallback_root_cause()
     
-    def _build_causal_chain(self) -> str:
-        """Build a textual representation of the causal chain from DAG."""
-        chain_parts = []
-        for i, node in enumerate(self.dag_nodes):
-            entry = node.log_entry
-            chain_parts.append(f"{i+1}. [{entry.level}] {entry.timestamp}: {entry.message}")
-        return "\n".join(chain_parts)
-    
     def _identify_root_cause_candidates(self) -> list:
         """Identify potential root cause candidates by severity.
 

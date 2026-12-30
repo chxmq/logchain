@@ -246,6 +246,15 @@ def test_a_gzip_bomb_is_refused_without_being_inflated():
     assert error.value.code == "too_large"
 
 
+def test_every_member_of_an_appended_gzip_file_is_read():
+    data = gzip.compress(b"10:00:00 INFO part one\n") + gzip.compress(b"10:00:09 ERROR part two\n")
+    decoded, _, compressed = ingest.decode_bytes(data, max_decompressed=1 << 20)
+    assert compressed and decoded.splitlines() == ["10:00:00 INFO part one", "10:00:09 ERROR part two"]
+    with pytest.raises(IngestError) as error:
+        ingest.decode_bytes(data, max_decompressed=30)       # one cap across all members (23 + 24 bytes)
+    assert error.value.code == "too_large"
+
+
 @pytest.mark.parametrize("data, code", [
     (b"", "empty"), (b"  \n\n ", "empty"), (bytes(range(256)) * 20, "not_text"), (b"\x00" * 500, "not_text"),
     (b"\x1f\x8bnot really gzip", "bad_gzip"), (b"\xff\xfe\x00\xd8", "bad_encoding"),

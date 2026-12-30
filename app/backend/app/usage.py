@@ -30,6 +30,10 @@ def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _network_scope(network: str) -> str:
+    return f"n_{network}"
+
+
 class UsageTracker:
     def __init__(
         self,
@@ -38,15 +42,21 @@ class UsageTracker:
         daily_llm_calls: int,
         metrics: Metrics,
         clock: Callable[[], datetime] = _utcnow,
+        network_daily_llm_calls: int = 0,
     ) -> None:
         self._repo = repo
         self._limit = daily_llm_calls
+        self._network_limit = network_daily_llm_calls
         self._metrics = metrics
         self._clock = clock
         self._lock = asyncio.Lock()
         self._day = ""
         self._base = 0          # calls already recorded in the database today
         self._pending = 0       # calls made by this process, not yet recorded
+        # network -> [recorded today, not yet recorded].  shortcut: one small
+        # entry per network seen today, cleared at midnight UTC; bound it if a
+        # deployment ever sees hundreds of thousands of networks a day.
+        self._networks: dict[str, list[int]] = {}
         self._last_flush = time.monotonic()
 
     @staticmethod
@@ -63,28 +73,35 @@ class UsageTracker:
         return max(1, int((tomorrow - now).total_seconds()))
 
     # --- global model-call budget ------------------------------------------------
-    async def charge_llm(self, calls: int = 1) -> bool:
-        """Reserve model calls against today's global budget.
+    async def charge_llm(self, calls: int = 1, network: str = "") -> bool:
+        """Reserve model calls against today's global budget and, when
+        ``network`` (a pseudonym for the caller's address) is given, against
+        that network's daily share.
 
-        Returns False once the budget is spent; callers then fall back to the
-        model-free path rather than failing.  The count is kept in memory and
+        Returns False once either is spent; callers then fall back to the
+        model-free path rather than failing.  The counts are kept in memory and
         written back in batches, so a database blip never blocks a model call
         and the hot path does not pay a round trip per call.
         """
-        if self._limit <= 0:
+        network = network if self._network_limit > 0 else ""
+        if self._limit <= 0 and not network:
             return True
         async with self._lock:
             now = self._clock()
             day = self._day_of(now)
             if day != self._day:
                 await self._flush_locked()
-                self._day, self._base, self._pending = day, 0, 0
-                try:
-                    self._base = (await self._repo.get_usage(GLOBAL_SCOPE, day)).get("llm_calls", 0)
-                except StorageUnavailable:
-                    logger.warning("usage: could not read today's model-call total; counting from zero")
-            if self._base + self._pending + calls > self._limit:
+                self._day, self._base, self._pending = day, await self._recorded(GLOBAL_SCOPE, day), 0
+                self._networks.clear()
+            if self._limit > 0 and self._base + self._pending + calls > self._limit:
                 return False
+            if network:
+                if network not in self._networks:
+                    self._networks[network] = [await self._recorded(_network_scope(network), day), 0]
+                counts = self._networks[network]
+                if sum(counts) + calls > self._network_limit:
+                    return False
+                counts[1] += calls
             self._pending += calls
             self._metrics.set_gauge("logchain_llm_budget_used", self._base + self._pending)
             due = self._pending >= _FLUSH_EVERY_CALLS or time.monotonic() - self._last_flush >= _FLUSH_EVERY_SECONDS
@@ -96,17 +113,27 @@ class UsageTracker:
         async with self._lock:
             await self._flush_locked()
 
-    async def _flush_locked(self) -> None:
-        if not self._pending or not self._day:
-            self._last_flush = time.monotonic()
-            return
+    async def _recorded(self, scope: str, day: str) -> int:
         try:
-            total = await self._repo.incr_usage(
-                GLOBAL_SCOPE, self._day, "llm_calls", self._pending, self._expiry(self._clock())
-            )
+            return (await self._repo.get_usage(scope, day)).get("llm_calls", 0)
         except StorageUnavailable:
-            return      # keep counting in memory; try again on the next call
-        self._base, self._pending = total, 0
+            logger.warning("usage: could not read today's model-call total; counting from zero")
+            return 0
+
+    async def _flush_locked(self) -> None:
+        if self._day:
+            expires = self._expiry(self._clock())
+            try:
+                if self._pending:
+                    total = await self._repo.incr_usage(GLOBAL_SCOPE, self._day, "llm_calls", self._pending, expires)
+                    self._base, self._pending = total, 0
+                for network, counts in self._networks.items():
+                    if counts[1]:
+                        total = await self._repo.incr_usage(
+                            _network_scope(network), self._day, "llm_calls", counts[1], expires)
+                        counts[:] = [total, 0]
+            except StorageUnavailable:
+                return      # keep counting in memory; try again on the next call
         self._last_flush = time.monotonic()
 
     @property

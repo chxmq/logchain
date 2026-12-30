@@ -26,6 +26,7 @@ from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.errors import PayloadTooLarge, StorageUnavailable
+from app.llm import llm_network
 from app.logging_setup import request_id_var, valid_request_id
 from app.security.identity import KeyRing, Principal, SessionSigner, bearer_token
 from app.security.ratelimit import rate_key_for_ip
@@ -200,6 +201,10 @@ class SecurityMiddleware:
         elif is_api:
             principal = await self._authenticate(headers, ip_key)
             state["principal"] = principal
+            if principal.kind == "session" and settings.ip_daily_llm_calls:
+                # A new session costs nothing, so model calls are also counted
+                # per network; the counters only ever see this keyed hash.
+                llm_network.set((await self.runtime.get_signer()).pseudonym(ip_key))
             self._limit("read" if method in {"GET", "HEAD"} else "write", "t:" + principal.tenant_id)
         else:
             self._limit("read", ip_key)

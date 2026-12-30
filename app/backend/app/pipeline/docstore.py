@@ -21,7 +21,7 @@ from typing import Any
 
 import numpy as np
 
-from app.llm import LLMError, LLMGateway
+from app.llm import LLMBudgetExceeded, LLMError, LLMGateway
 from app.metrics import Metrics
 from app.pipeline.textsplit import split_text
 from app.settings import Settings
@@ -30,6 +30,8 @@ from app.storage.base import DuplicateDocument, Repository
 logger = logging.getLogger(__name__)
 
 ALLOWED_EXTENSIONS = (".md", ".markdown", ".txt", ".rst")
+EMBEDDING_DOWN = "the embedding service is unavailable; try again shortly"
+BUDGET_SPENT = "today's model budget is spent; try again after 00:00 UTC"
 _STALE_INDEXING = timedelta(minutes=10)
 _UNSAFE_NAME_RE = re.compile(r"[\x00-\x1f\x7f<>\"|?*]")
 
@@ -147,7 +149,7 @@ class DocStore:
             except LLMError as e:
                 await self._repo.delete_doc(tenant_id, doc_id)
                 logger.warning("docs: embedding failed (%s)", type(e).__name__)
-                endpoint_down = "the embedding service is unavailable; try again shortly"
+                endpoint_down = BUDGET_SPENT if isinstance(e, LLMBudgetExceeded) else EMBEDDING_DOWN
                 rejected.append({"name": name, "reason": endpoint_down})
                 continue
             except Exception:

@@ -18,7 +18,7 @@ from fastapi.responses import PlainTextResponse
 
 from app.api import schemas
 from app.errors import ApiError, StorageUnavailable
-from app.pipeline.docstore import ALLOWED_EXTENSIONS
+from app.pipeline.docstore import ALLOWED_EXTENSIONS, EMBEDDING_DOWN
 from app.runtime import Runtime
 from app.security.identity import Principal, bearer_token
 
@@ -157,21 +157,13 @@ async def metrics(request: Request) -> PlainTextResponse:
 async def create_analysis(
     request: Request,
     response: Response,
-    file: UploadFile | None = File(None, description="A log file (plain text or gzip)"),
-    text: str | None = Form(None, description="Log text, as an alternative to a file"),
+    file: UploadFile = File(..., description="A log file (plain text or gzip)"),
     window: str = Form("auto", description="Which part of a long log to analyse: auto, head or tail"),
 ) -> dict:
     """Queue a log for analysis.  Returns at once; poll the returned id."""
     runtime = _runtime(request)
-    if (file is None) == (text is None):
-        raise ApiError(400, "bad_request", "Send exactly one of: a 'file' upload or a 'text' field")
-    if file is not None:
-        data = await _read_capped(file, runtime.settings.max_upload_bytes)
-        name = file.filename
-    else:
-        data = (text or "").encode("utf-8")
-        name = "pasted-log.txt"
-    view = await runtime.analyses.submit(_principal(request), name, data, window)
+    data = await _read_capped(file, runtime.settings.max_upload_bytes)
+    view = await runtime.analyses.submit(_principal(request), file.filename, data, window)
     response.headers["Location"] = f"/api/analyses/{view['analysis_id']}"
     return view
 
@@ -250,7 +242,7 @@ async def upload_docs(request: Request, files: list[UploadFile] = File(...)) -> 
         uploads.append((upload.filename, chunk))
     result = await runtime.docstore.add(_principal(request).tenant_id, uploads)
     if not result["indexed"] and not result["skipped"] and result["rejected"] and all(
-        "embedding service" in r["reason"] for r in result["rejected"]
+        r["reason"] == EMBEDDING_DOWN for r in result["rejected"]
     ):
         raise ApiError(503, "llm_unavailable", "The embedding service is unavailable; try again shortly",
                        headers={"Retry-After": "15"})

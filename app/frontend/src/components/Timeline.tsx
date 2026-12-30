@@ -11,7 +11,10 @@ interface TimelineProps {
 function clock(event: TimelineEvent, showDate: boolean): string {
   if (!event.timestamp) return "—";
   // The ISO string as the server normalised it; no local-timezone shifting.
-  return showDate ? event.timestamp.slice(0, 19).replace("T", " ") : event.timestamp.slice(11, 19);
+  // A time-only line's date is a placeholder, so it is never shown (as in the server's summary).
+  return showDate && event.ts_quality !== "time_only"
+    ? event.timestamp.slice(0, 19).replace("T", " ")
+    : event.timestamp.slice(11, 19);
 }
 
 /**
@@ -23,7 +26,10 @@ export const Timeline = memo(function Timeline({ events, rootSeq }: TimelineProp
   const [errorsOnly, setErrorsOnly] = useState(false);
   const rows = useMemo(() => (errorsOnly ? events.filter((event) => event.candidate) : events), [events, errorsOnly]);
   const showDate = useMemo(
-    () => new Set(events.map((event) => event.timestamp?.slice(0, 10)).filter(Boolean)).size > 1,
+    () =>
+      new Set(
+        events.filter((event) => event.timestamp && event.ts_quality !== "time_only").map((event) => event.timestamp?.slice(0, 10)),
+      ).size > 1,
     [events],
   );
   const errorCount = useMemo(() => events.filter((event) => event.candidate).length, [events]);

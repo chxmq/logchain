@@ -51,7 +51,8 @@ class Runtime:
             "auth_fail": RateLimiter(settings.rate_auth_fail_per_min),
         }
         self.repo = repo or build_repository(settings)
-        self.usage = UsageTracker(self.repo, daily_llm_calls=settings.daily_llm_calls, metrics=self.metrics)
+        self.usage = UsageTracker(self.repo, daily_llm_calls=settings.daily_llm_calls, metrics=self.metrics,
+                                  network_daily_llm_calls=settings.ip_daily_llm_calls)
         self.llm = LLMGateway(settings, self.usage, self.metrics, client=llm_client)
         # The parsing core, unchanged, with its model calls routed through the
         # gateway so they share its concurrency cap, budget and credentials.

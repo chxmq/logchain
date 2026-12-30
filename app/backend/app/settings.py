@@ -107,7 +107,11 @@ def _api_keys(env: Mapping[str, str]) -> dict[str, str]:
     return keys
 
 
-def _headers(env: Mapping[str, str]) -> dict[str, str]:
+def ollama_headers(env: Mapping[str, str]) -> dict[str, str]:
+    """Extra HTTP headers for an authenticated model endpoint: ``OLLAMA_HEADERS``
+    (a JSON object), plus ``MODAL_KEY`` + ``MODAL_SECRET`` as shorthand for
+    Modal's proxy-auth headers.  Also used by ``app.config`` for the research
+    scripts, so both read credentials the same way."""
     headers: dict[str, str] = {}
     raw = env.get("OLLAMA_HEADERS", "").strip()
     if raw:
@@ -172,6 +176,10 @@ class Settings:
     # --- budgets (0 = unlimited) ------------------------------------------------
     tenant_daily_analyses: int = 0
     tenant_daily_resolutions: int = 0
+    # Public mode only: model calls per network address per day.  A new
+    # session costs nothing, so without this one client can open sessions
+    # until the service-wide budget is gone.
+    ip_daily_llm_calls: int = 0
     daily_llm_calls: int = 0
     tenant_max_analyses: int = 50
     tenant_max_docs: int = 100
@@ -269,6 +277,7 @@ class Settings:
         chunk_overlap = _int(env, "RAG_CHUNK_OVERLAP", base.rag_chunk_overlap, minimum=0)
         if chunk_overlap >= chunk_size:
             raise SettingsError("RAG_CHUNK_OVERLAP must be smaller than RAG_CHUNK_SIZE")
+        daily_llm_calls = _int(env, "DAILY_LLM_CALLS", 5000 if public else 0)
 
         return cls(
             api_keys=keys,
@@ -299,14 +308,17 @@ class Settings:
             # A public demo is rationed by default; a private deployment is not.
             tenant_daily_analyses=_int(env, "TENANT_DAILY_ANALYSES", 20 if public else 0),
             tenant_daily_resolutions=_int(env, "TENANT_DAILY_RESOLUTIONS", 40 if public else 0),
-            daily_llm_calls=_int(env, "DAILY_LLM_CALLS", 5000 if public else 0),
+            # A third: one address cannot spend the day alone, and several
+            # people behind one office or carrier address still fit.
+            ip_daily_llm_calls=_int(env, "IP_DAILY_LLM_CALLS", daily_llm_calls // 3 if public else 0),
+            daily_llm_calls=daily_llm_calls,
             tenant_max_analyses=_int(env, "TENANT_MAX_ANALYSES", base.tenant_max_analyses, minimum=1),
             tenant_max_docs=_int(env, "TENANT_MAX_DOCS", 20 if public else base.tenant_max_docs, minimum=1),
             tenant_max_chunks=_int(env, "TENANT_MAX_CHUNKS", 500 if public else base.tenant_max_chunks, minimum=1),
             analysis_retention_hours=_int(env, "ANALYSIS_RETENTION_HOURS", 72 if public else base.analysis_retention_hours),
             doc_retention_hours=_int(env, "DOC_RETENTION_HOURS", 24 * 7 if public else 0),
             ollama_host=(env.get("OLLAMA_HOST", base.ollama_host).strip() or base.ollama_host).rstrip("/"),
-            ollama_headers=_headers(env),
+            ollama_headers=ollama_headers(env),
             ollama_model=env.get("OLLAMA_MODEL", base.ollama_model).strip() or base.ollama_model,
             embedding_model=embedding_model,
             parse_timeout_s=_float(env, "OLLAMA_TIMEOUT", base.parse_timeout_s, minimum=1.0),

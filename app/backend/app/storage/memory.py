@@ -234,6 +234,4 @@ class MemoryRepository(Repository):
             for key in keys:
                 del table[key]
             counts[name] = len(keys)
-        for key in [k for k, v in self._usage.items() if v["scope"] == tenant_id]:
-            del self._usage[key]
         return counts

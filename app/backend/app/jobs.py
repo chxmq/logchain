@@ -6,6 +6,9 @@ work it cannot do.  Here an upload returns immediately with an id; at most
 ``max_concurrent`` analyses run, at most ``max_queued`` wait, and anything
 beyond that is refused up front with a retry hint.
 
+A job's task starts at once and waits for a worker slot inside itself
+(``slot``), so it can report that it is alive while it is still queued.
+
 Jobs live in this process.  A restart abandons them; the database row stops
 receiving heartbeats and is reported as interrupted (see
 ``AnalysisService``).  Running several workers is safe — status and
@@ -16,7 +19,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Awaitable, Callable
+from contextlib import asynccontextmanager
+from typing import Any, AsyncIterator, Callable, Coroutine
 
 from app.errors import QueueFull
 from app.metrics import Metrics
@@ -44,23 +48,26 @@ class JobManager:
     def has_capacity(self) -> bool:
         return not self._closing and len(self._tasks) < self._capacity
 
-    def submit(self, job_id: str, work: Callable[[], Awaitable[None]]) -> None:
+    def submit(self, job_id: str, work: Callable[[], Coroutine[Any, Any, None]]) -> None:
+        """Start ``work`` now.  It counts against the queue at once and must
+        hold ``slot(job_id)`` while it does the expensive part."""
         if not self.has_capacity():
             raise QueueFull()
-
-        async def runner() -> None:
-            async with self._semaphore:
-                self._running.add(job_id)
-                self._gauges()
-                try:
-                    await work()
-                finally:
-                    self._running.discard(job_id)
-
-        task = asyncio.create_task(runner(), name=f"analysis-{job_id}")
+        task = asyncio.create_task(work(), name=f"analysis-{job_id}")
         self._tasks[job_id] = task
         task.add_done_callback(lambda t, job_id=job_id: self._done(job_id, t))
         self._gauges()
+
+    @asynccontextmanager
+    async def slot(self, job_id: str) -> AsyncIterator[None]:
+        """Wait for one of the ``max_concurrent`` worker slots and hold it."""
+        async with self._semaphore:
+            self._running.add(job_id)
+            self._gauges()
+            try:
+                yield
+            finally:
+                self._running.discard(job_id)
 
     def _done(self, job_id: str, task: asyncio.Task[None]) -> None:
         self._tasks.pop(job_id, None)

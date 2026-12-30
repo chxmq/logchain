@@ -29,6 +29,8 @@ def test_defaults_for_a_public_demo_are_rationed():
     settings = Settings.from_env({})
     assert settings.auth_mode == "session"
     assert (settings.tenant_daily_analyses, settings.daily_llm_calls) == (20, 5000)
+    assert settings.ip_daily_llm_calls == 1666
+    assert Settings.from_env({"DAILY_LLM_CALLS": "3000"}).ip_daily_llm_calls == 1000    # follows the service budget
     assert settings.analysis_retention_hours == 72 and settings.doc_retention_hours == 168
     assert settings.enable_api_docs is False and settings.pipeline_profile == "hardened"
     assert settings.embedding_query_prefix == "search_query: "
@@ -38,6 +40,7 @@ def test_a_private_deployment_is_not_rationed_and_keeps_its_documents():
     settings = Settings.from_env({"API_KEY": API_KEY})
     assert settings.auth_mode == "key" and settings.api_keys == {"default": API_KEY}
     assert (settings.tenant_daily_analyses, settings.daily_llm_calls, settings.doc_retention_hours) == (0, 0, 0)
+    assert settings.ip_daily_llm_calls == 0
 
 
 def test_named_keys_and_overrides():
@@ -241,7 +244,8 @@ async def test_embedding_shape_errors_are_reported():
 
 async def test_global_budget_survives_a_restart_and_resets_at_midnight():
     repo = MemoryRepository()
-    clock = [datetime(2026, 11, 24, 23, 0, tzinfo=timezone.utc)]
+    # today, not a fixed date: the store drops expired rows by the real clock
+    clock = [datetime.now(timezone.utc).replace(hour=23, minute=0, second=0, microsecond=0)]
     first = UsageTracker(repo, daily_llm_calls=5, metrics=Metrics(), clock=lambda: clock[0])
     assert [await first.charge_llm() for _ in range(3)] == [True] * 3
     await first.flush()
@@ -252,6 +256,18 @@ async def test_global_budget_survives_a_restart_and_resets_at_midnight():
 
     clock[0] += timedelta(hours=2)                                                                  # next UTC day
     assert await second.charge_llm() is True and second.llm_calls_today == 1
+
+
+async def test_each_network_gets_its_own_share_of_the_day():
+    repo = MemoryRepository()
+    tracker = UsageTracker(repo, daily_llm_calls=10, network_daily_llm_calls=2, metrics=Metrics())
+    assert [await tracker.charge_llm(network="a") for _ in range(3)] == [True, True, False]
+    assert await tracker.charge_llm(network="b") is True
+    assert tracker.llm_calls_today == 3                         # a refused call costs the service budget nothing
+    await tracker.flush()
+    restarted = UsageTracker(repo, daily_llm_calls=10, network_daily_llm_calls=2, metrics=Metrics())
+    assert await restarted.charge_llm(network="a") is False     # the share lives in the database
+    assert await restarted.charge_llm() is True                 # calls with no network are not capped by it
 
 
 async def test_budget_keeps_counting_when_the_database_is_down():
@@ -291,11 +307,12 @@ async def test_jobs_run_with_bounded_concurrency_and_queue():
     def work(name):
         async def body():
             nonlocal running, peak
-            running += 1
-            peak = max(peak, running)
-            await release.wait()
-            running -= 1
-            finished.append(name)
+            async with jobs.slot(name):
+                running += 1
+                peak = max(peak, running)
+                await release.wait()
+                running -= 1
+                finished.append(name)
         return body
 
     for name in "abcd":
@@ -318,7 +335,8 @@ async def test_cancel_and_shutdown():
     def work(name):
         async def body():
             try:
-                await asyncio.sleep(10)
+                async with jobs.slot(name):
+                    await asyncio.sleep(10)
             except asyncio.CancelledError:
                 seen.append(name)
                 raise

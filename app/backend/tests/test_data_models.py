@@ -3,7 +3,6 @@ from datetime import datetime
 from app.models import Context
 from app.models import DAG, DAGNode
 from app.models import LogEntry, LogChain
-from app.models import SummaryResponse, SolutionQuery
 
 # ---------------------------------------------------------------------------
 # LogEntry Tests
@@ -105,36 +104,6 @@ def test_context_with_chain():
     context = Context(dag_id="dag-1", root_cause="DB timeout", causal_chain=["step1", "step2"])
     assert context.causal_chain[0] == "step1"
 
-
-# ---------------------------------------------------------------------------
-# SummaryResponse Tests
-# ---------------------------------------------------------------------------
-
-def test_summary_response_with_empty_summary():
-    summary = SummaryResponse(summary=[], root_cause_expln="No issues found",
-                              severity="Low")
-    assert len(summary.summary) == 0
-
-
-# ---------------------------------------------------------------------------
-# SolutionQuery Tests
-# ---------------------------------------------------------------------------
-
-def test_solution_query_with_sources():
-    query = SolutionQuery(
-        context="Error occurred in system",
-        query="How to fix?",
-        response="Try restarting the service",
-        sources=["runbook.md", "sla.txt"]
-    )
-    assert query.context == "Error occurred in system"
-    assert query.sources == ["runbook.md", "sla.txt"]
-
-
-def test_solution_query_sources_default():
-    query = SolutionQuery(context="Error", query="Fix?", response="Check logs")
-    assert query.context == "Error"
-    assert query.sources == []
 
 def test_timestamp_accepts_dot_separated_dates():
     """BGL-style dot dates (2005.06.03T15:42:50) must parse — common in HPC logs."""

@@ -93,6 +93,11 @@ class SessionSigner:
             return None
         return sid
 
+    def pseudonym(self, value: str) -> str:
+        """A stable stand-in for ``value`` (a network address) that cannot be
+        reversed without the secret, so per-network counters never store it."""
+        return hmac.new(self._secret, b"net:" + value.encode(), hashlib.sha256).hexdigest()[:32]
+
     @staticmethod
     def principal(sid: str) -> Principal:
         return Principal(tenant_id=f"s_{sid}", kind="session", label=sid[:6])

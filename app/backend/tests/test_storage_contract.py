@@ -196,7 +196,7 @@ async def test_erasing_a_tenant_leaves_the_others_untouched(repo):
         await repo.incr_usage(tenant, "2026-11-24", "analyses", 1, now() + timedelta(days=1))
     assert await repo.delete_tenant_data("t1") == {"analyses": 1, "docs": 1, "chunks": 2}
     assert await repo.list_analyses("t1", 10) == [] and await repo.doc_usage("t1") == (0, 0)
-    assert await repo.get_usage("t1", "2026-11-24") == {}
+    assert await repo.get_usage("t1", "2026-11-24") == {"analyses": 1}      # allowances survive erasure
     assert len(await repo.list_analyses("t2", 10)) == 1 and await repo.doc_usage("t2") == (1, 2)
     assert await repo.get_usage("t2", "2026-11-24") == {"analyses": 1}
 

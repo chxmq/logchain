@@ -244,5 +244,4 @@ class MongoRepository(Repository):
         analyses = await self._analyses.delete_many({"tenant_id": tenant_id})
         chunks = await self._chunks.delete_many({"tenant_id": tenant_id})
         docs = await self._docs.delete_many({"tenant_id": tenant_id})
-        await self._usage.delete_many({"scope": tenant_id})
         return {"analyses": analyses.deleted_count, "docs": docs.deleted_count, "chunks": chunks.deleted_count}
